@@ -39,7 +39,7 @@ export default function Products() {
                     to="/products"
                     className="hidden items-center gap-2 text-sm tracking-wide text-accent-dark md:inline-flex"
                   >
-                    View full catalogue
+                    Shop All
                     <span className="h-px w-8 bg-accent-dark" />
                   </Link>
                 </Magnetic>
@@ -60,7 +60,7 @@ export default function Products() {
               to="/products"
               className="inline-flex items-center gap-2 rounded-full border border-accent-dark px-6 py-3 text-sm tracking-wide text-accent-dark transition-colors hover:bg-accent-dark hover:text-bg"
             >
-              View full catalogue
+              Shop All
               <span className="transition-transform">→</span>
             </Link>
           </div>

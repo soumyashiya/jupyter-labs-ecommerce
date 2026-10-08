@@ -1,16 +1,26 @@
 import { useEffect } from 'react'
 import { ScrollTrigger } from '../lib/gsap'
 
-import Difference from './sections/Difference'
+// TEMPORARILY HIDDEN — "The Jupyter Labs Standard" (#difference). Restore this
+// import together with the <Difference /> render below and its Learn-menu link
+// in lib/content.ts.
+// import Difference from './sections/Difference'
 import Craft from './sections/Craft'
-import Marquee from './sections/Marquee'
+// REMOVED FROM THE PAGE — the scrolling marquee band. Restore this import
+// together with the <Marquee /> render below.
+// import Marquee from './sections/Marquee'
 import Products from './sections/Products'
 import Science from './sections/Science'
 import Benefits from './sections/Benefits'
 import Lifestyle from './sections/Lifestyle'
+import BatchVerification from './sections/BatchVerification'
 import Testimonials from './sections/Testimonials'
 import WhyChoose from './sections/WhyChoose'
-import About from './sections/About'
+import Faq from './sections/Faq'
+// HIDDEN — the "Our Mission · Since 2019" band (#about). Restore this import
+// together with the <About /> render below, and point the hero's "Learn More"
+// CTA back at "#about" in sections/Hero.tsx.
+// import About from './sections/About'
 import CTA from './sections/CTA'
 
 /**
@@ -66,16 +76,29 @@ export default function BelowFold() {
 
   return (
     <>
-      <Difference />
+      {/* TEMPORARILY HIDDEN — see the commented import above. */}
+      {/* <Difference /> */}
       <Craft />
-      <Marquee />
-      <About />
+      {/* REMOVED — see the commented import above. */}
+      {/* <Marquee /> */}
+      {/* HIDDEN — see the commented import above. */}
+      {/* <About /> */}
+      {/* Research-area discovery is not here — it has its own page at /research,
+          linked from Learn → Research Areas in the header. */}
       <Products />
       <Science />
       <Benefits />
       <Lifestyle />
+      {/* Batch lookup lands after the testing story (Science) and the
+          batch-documentation story (Benefits, "What ships with every batch"),
+          and immediately before the reviews — explain the testing, then let a
+          visitor check their own lot. */}
+      <BatchVerification />
       <Testimonials />
       <WhyChoose />
+      {/* Last stop before the CTA: objections get answered immediately before
+          the ask, not scrolled past on the way to it. */}
+      <Faq />
       <CTA />
     </>
   )

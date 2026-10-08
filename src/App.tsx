@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { ScrollTrigger } from './lib/gsap'
-import { useSeo } from './lib/useSeo'
+import { useSeo, SITE_URL } from './lib/useSeo'
+import { FAQS } from './lib/content'
 
 import SmoothScroll from './components/SmoothScroll'
 import Preloader from './components/Preloader'
@@ -26,6 +27,18 @@ function App() {
     description:
       'Research-grade peptides HPLC-verified for purity, traceable to the lot, and documented to the milligram.',
     path: '/',
+    // Built from the same list the FAQ section renders, so the markup and the
+    // structured data can never drift apart.
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: FAQS.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
   })
 
   // The below-fold chunk mounts after the hero paints, so ScrollTrigger has to

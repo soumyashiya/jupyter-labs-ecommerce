@@ -214,6 +214,46 @@
     }
   }
 
+  /* ── Full-bleed horizontal rail ──
+     For a scroller that must start on the container-x grid but run off the
+     right edge of the viewport. Plain `px-20` is not enough: past the 1600px
+     cap container-x also picks up an auto centring margin, so a full-width
+     child would start that much further left than the heading above it. The
+     `max(0px, …)` term reproduces exactly that margin and collapses to zero
+     below the cap. `100%` (not 100vw) so the scrollbar width is excluded, the
+     same basis container-x is centred against. */
+  .rail-x {
+    --rail-gutter: 1.25rem;
+    --rail-edge: calc(max(0px, (100% - 1600px) / 2) + var(--rail-gutter));
+    padding-inline: var(--rail-edge);
+    scroll-padding-inline-start: var(--rail-edge);
+  }
+  @media (min-width: 480px) {
+    .rail-x {
+      --rail-gutter: 1.5rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .rail-x {
+      --rail-gutter: 2.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .rail-x {
+      --rail-gutter: 4rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .rail-x {
+      --rail-gutter: 5rem;
+    }
+  }
+  @media (min-width: 1920px) {
+    .rail-x {
+      --rail-gutter: 6rem;
+    }
+  }
+
   /* ── Fluid editorial type scale ──
      Single curve per role, tuned so each role lands inside the responsive
      spec's per-breakpoint range from 320px → 1920px+ (rem = 17px root). */

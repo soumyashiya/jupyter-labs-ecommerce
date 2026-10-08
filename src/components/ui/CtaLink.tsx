@@ -29,7 +29,7 @@ interface Props {
  * Shared call-to-action link.
  *
  * The site already had four hand-rolled variations of the same pill button
- * (Navbar "Shop", Products "View full catalogue" desktop + mobile, Footer
+ * (Navbar "Shop", Products "Shop All" desktop + mobile, Footer
  * "Subscribe"). This centralises that styling so CTAs stay consistent, and
  * routes through react-router so internal navigation never triggers a full
  * browser reload.

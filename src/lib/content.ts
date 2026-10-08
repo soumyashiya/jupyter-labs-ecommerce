@@ -518,23 +518,196 @@ export const TESTIMONIALS = [
 ] as const
 
 /**
+ * Research areas — the homepage discovery grid and the Shop mega-menu render
+ * from this one list, so the two can never drift apart. Layout-only concerns
+ * (grid spans, heights, srcset sizes) stay in the components.
+ *
+ * COMPLIANCE: descriptions name the assay, pathway or analytical context a
+ * compound is supplied as a reference material for — never a human or
+ * veterinary use, therapeutic outcome or body claim.
+ *
+ * Every `href` resolves to a route that already exists (see main.tsx): either
+ * the catalogue at /products or a real product slug from PRODUCTS above.
+ */
+export const RESEARCH_AREAS = [
+  {
+    name: 'Metabolic Research',
+    desc: 'Triple- and dual-agonist reference compounds for in-vitro receptor-signalling and metabolic-pathway assays.',
+    img: '/images/jupyter-labs/research/metabolic-research-molecular-pathways.webp',
+    alt: 'Abstract molecular lattice visualising a metabolic pathway network',
+    href: '/products/retatrutide-40mg',
+    // Moving version of the same artwork, given without an extension — the
+    // component appends .webm/.mp4. `img` stays the poster, so the card paints
+    // instantly and is what reduced-motion visitors and the Shop menu see.
+    video: '/videos/research/metabolic-research-molecular-pathways',
+  },
+  {
+    name: 'Cellular Research',
+    desc: 'Coenzyme reference material for mitochondrial-energetics, enzyme-activity and redox-balance work.',
+    img: '/images/jupyter-labs/research/cellular-research-microscopy.webp',
+    alt: 'Microscopy-inspired visualisation of translucent cellular structures',
+    href: '/products/nad-plus-1000mg',
+    video: '/videos/research/cellular-research-microscopy',
+  },
+  {
+    name: 'Peptide Research',
+    desc: 'The full catalogue of HPLC-verified peptide reference standards, each documented to the lot.',
+    img: '/images/jupyter-labs/research/peptide-research-molecular-structure.webp',
+    alt: 'Helical peptide chain rendered as translucent glass spheres and bonds',
+    href: '/products',
+  },
+  {
+    name: 'Recovery Research',
+    desc: 'Peptide complexes characterised for actin-binding, cell-migration and angiogenesis assay models.',
+    img: '/images/jupyter-labs/research/recovery-research-cellular-matrix.webp',
+    alt: 'Abstract scientific visualisation of woven cellular matrix filaments',
+    href: '/products/bpc-157-tb-500',
+  },
+  {
+    name: 'Formulation Research',
+    desc: 'Copper-peptide complexes supplied for formulation, reconstitution and comparative stability study.',
+    img: '/images/jupyter-labs/research/formulation-research-laboratory.webp',
+    alt: 'Clean laboratory bench with unlabelled glass vials and a precision pipette',
+    href: '/products/glow-70mg',
+  },
+] as const
+
+export type NavLink = { label: string; href: string }
+export type NavColumn = { title: string; links: NavLink[] }
+export type NavItem = {
+  label: string
+  /** Destination when the label itself is clickable. Omit for pure menu triggers. */
+  href?: string
+  /**
+   * Which full-width sub-navigation panel this item opens, if any. Named for the
+   * layout, not the item, since more than one item uses the column layout.
+   * 'catalogue' — research-area cards above the live compound list.
+   * 'columns'   — link columns, optionally beside a featured image card.
+   */
+  panel?: 'catalogue' | 'columns'
+  columns?: NavColumn[]
+  /** Large image card shown alongside a panel's link columns. */
+  featured?: { label: string; desc: string; href: string; img: string; alt: string }
+}
+
+/**
  * Primary navigation.
  *
  * `href` starting with '#' is an in-page section on the homepage (smooth-scrolled,
  * or navigated to as /#id from another route). Anything else is an app route and
  * is rendered as a react-router <Link>. There are no placeholder entries — every
  * href resolves to a real section or a real route.
+ *
+ * Home is deliberately absent: the wordmark is the home link, which is what the
+ * two-tier header pattern expects. Everything the old flat nav exposed is still
+ * reachable — About and Testimonials moved under Learn, Products under Shop.
  */
-export const NAV = [
-  { label: 'Home', href: '#top' },
-  // Now a standalone page, not a scroll to the homepage's #about section. The
-  // section and its anchor still exist — this link just points at the page.
-  { label: 'About', href: '/about' },
-  // The full catalogue page, not the homepage's 3-product teaser section. The
-  // #products section still exists and still links through to /products itself.
-  { label: 'Products', href: '/products' },
-  { label: 'Why Us', href: '#why' },
-  { label: 'Testimonials', href: '#testimonials' },
-  // Now a standalone page with a contact form, not a scroll to the footer.
-  { label: 'Contact', href: '/contact' },
+/**
+ * Homepage FAQ.
+ *
+ * Every answer restates something the site already documents — the product
+ * specifications above (testing, storage, shelf life), the batch lookup, and
+ * the shipping and refund policies — so there is one source of truth and a
+ * visitor is never told something a policy page contradicts. `link` points at
+ * wherever the full version of that answer lives.
+ *
+ * Deliberately *not* the same five questions as /research: that page answers
+ * "how do I choose a compound", this one answers "what happens when I order".
+ *
+ * COMPLIANCE: research-use framing only — no human or veterinary use, no
+ * therapeutic claim.
+ */
+export const FAQS = [
+  {
+    q: 'What are these materials supplied for?',
+    a: 'Everything in the catalogue is supplied as a reference material for laboratory research and in-vitro study only. It is not for human or veterinary use, and not for the diagnosis or treatment of any condition.',
+  },
+  {
+    q: 'Does every order arrive with a certificate of analysis?',
+    a: 'Yes. Each batch is issued an independent Janoshik certificate of analysis covering identity and purity, referenced to the exact lot you receive. Purity is HPLC-verified at 99%+ across the catalogue.',
+  },
+  {
+    q: 'Can I check the batch I was sent?',
+    a: 'Enter the lot number printed on your device into the batch lookup and it returns that batch’s testing record and documentation — so the paperwork can be matched to the material in front of you.',
+    link: { label: 'Verify a batch', to: '#verify' },
+  },
+  {
+    q: 'How should material be stored on arrival?',
+    a: 'Store sealed material at 2–8°C and do not freeze it. Sealed shelf life is 24–36 months; the handling guidance for each compound is printed on its product page alongside the full specification.',
+    link: { label: 'Browse the catalogue', to: '/products' },
+  },
+  {
+    q: 'How quickly will my order arrive?',
+    a: 'UK orders typically arrive the next working day after dispatch. International delivery usually runs 3–10 working days depending on destination and customs handling. Every shipment is tracked, and the tracking number is sent as soon as the parcel leaves the fulfilment centre.',
+    link: { label: 'Shipping policy', to: '/shipping-policy' },
+  },
+  {
+    q: 'What if I need to return something?',
+    a: 'Unopened, unused items in original condition can be returned within 7 days of delivery. Approved refunds are processed back to the original payment method within 5–10 business days.',
+    link: { label: 'Refund policy', to: '/refund-policy' },
+  },
 ] as const
+
+export const NAV: NavItem[] = [
+  // The label is also a link: a visitor who clicks rather than hovers lands on
+  // the catalogue instead of hitting a dead trigger.
+  { label: 'Shop', href: '/products', panel: 'catalogue' },
+  {
+    label: 'Learn',
+    panel: 'columns',
+    columns: [
+      {
+        title: 'The Science',
+        links: [
+          { label: 'Our Process', href: '#science' },
+          // TEMPORARILY HIDDEN — the #difference section is commented out in
+          // BelowFold.tsx, so this link would scroll to nothing. Restore both together.
+          // { label: 'The Jupyter Labs Standard', href: '#difference' },
+          { label: 'How We Make It', href: '#craft' },
+          // Its own route, not a homepage anchor — the grid moved off the
+          // landing page so it can be entered directly.
+          { label: 'Research Areas', href: '/research' },
+        ],
+      },
+      {
+        title: 'Company',
+        links: [
+          { label: 'About Us', href: '/about' },
+          { label: 'Why Us', href: '#why' },
+          { label: 'Press Release', href: '/press-release' },
+          { label: 'Wholesale', href: '/wholesale' },
+          { label: 'Testimonials', href: '#testimonials' },
+        ],
+      },
+    ],
+    featured: {
+      label: 'Inside Jupyter Labs',
+      desc: 'How every batch is sourced, formulated and verified before it reaches your bench.',
+      href: '/about',
+      img: '/images/jupyter-labs/inside-jupyter-labs-scientist.webp',
+      alt: 'A Jupyter Labs scientist at work in the research facility',
+    },
+  },
+  {
+    label: 'Support',
+    href: '/contact',
+    panel: 'columns',
+    columns: [
+      {
+        title: 'Get in Touch',
+        links: [
+          { label: 'Contact Us', href: '/contact' },
+          { label: 'Wholesale Enquiries', href: '/wholesale' },
+        ],
+      },
+      {
+        title: 'Orders',
+        links: [
+          { label: 'Track Order', href: '/track' },
+          { label: 'Shipping Policy', href: '/shipping-policy' },
+          { label: 'Refund Policy', href: '/refund-policy' },
+        ],
+      },
+    ],
+  },
+]

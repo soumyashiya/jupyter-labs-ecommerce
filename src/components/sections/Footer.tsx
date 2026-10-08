@@ -21,6 +21,7 @@ const COLS: { h: string; links: FooterLink[] }[] = [
       { label: 'Tirzepatide 40mg', to: '/products/tirzepatide-40mg' },
       { label: 'Glow 70mg (GHK-Cu)', to: '/products/glow-70mg' },
       { label: 'NAD+ 1,000mg', to: '/products/nad-plus-1000mg' },
+      { label: 'Find your compound', to: '/compound-finder' },
     ],
   },
   {

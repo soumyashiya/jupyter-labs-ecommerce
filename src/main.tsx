@@ -20,6 +20,8 @@ const Register = lazy(() => import('./pages/Register.tsx'))
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword.tsx'))
 const Contact = lazy(() => import('./pages/Contact.tsx'))
 const AboutUs = lazy(() => import('./pages/AboutUs.tsx'))
+const Research = lazy(() => import('./pages/Research.tsx'))
+const CompoundFinder = lazy(() => import('./pages/CompoundFinder.tsx'))
 const Wholesale = lazy(() => import('./pages/Wholesale.tsx'))
 const PressRelease = lazy(() => import('./pages/PressRelease.tsx'))
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy.tsx'))
@@ -91,6 +93,12 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/contact" element={<Contact />} />
               <Route path="/about" element={<AboutUs />} />
               <Route path="/about-us" element={<Navigate to="/about" replace />} />
+              {/* Research areas were a homepage band at /#research until they
+                  got their own page. */}
+              <Route path="/research" element={<Research />} />
+              {/* Guided catalogue finder — three questions about the research,
+                  then real matches from PRODUCTS. See lib/compoundFinder.ts. */}
+              <Route path="/compound-finder" element={<CompoundFinder />} />
               <Route path="/wholesale" element={<Wholesale />} />
               <Route path="/press-release" element={<PressRelease />} />
               <Route path="/refund-policy" element={<RefundPolicy />} />

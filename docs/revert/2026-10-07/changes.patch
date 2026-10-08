@@ -1,0 +1,300 @@
+diff --git a/src/components/sections/Craft.tsx b/src/components/sections/Craft.tsx
+index a7e28e2..d311e56 100644
+--- a/src/components/sections/Craft.tsx
++++ b/src/components/sections/Craft.tsx
+@@ -1,6 +1,5 @@
+-import { useRef } from 'react'
+-import { motion, useScroll, useTransform } from 'framer-motion'
+-import Heading from '../ui/Heading'
++import { useCallback, useEffect, useRef, useState } from 'react'
++import SplitReveal from '../ui/SplitReveal'
+ import Reveal from '../ui/Reveal'
+ import Img from '../ui/Img'
+ 
+@@ -10,73 +9,163 @@ const PILLARS = [
+   { t: 'Precision-Focused Production', d: 'Controlled production runs allow us to maintain close oversight of every peptide pen, helping ensure consistent quality and reliable handling from manufacturing through shipment.' },
+ ]
+ 
++/** Row height. Every card shares it, so the track reads as one band. */
++const H = 'h-[17rem] sm:h-[21rem] lg:h-[24rem]'
++
++/**
++ * "How We Make It" — heading and arrows on one line, then a horizontal track of
++ * oversized cards that runs off the right edge of the container so the next one
++ * always peeks into view.
++ *
++ * Scrolling is the browser's own: the track is a snap container, so the arrows
++ * only need to nudge it by a page and drag/swipe/keyboard all work for free.
++ * The arrows disable at each end from a scroll listener rather than from an
++ * index we would have to keep in sync with the real scroll position.
++ */
+ export default function Craft() {
+-  const ref = useRef<HTMLDivElement>(null)
+-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+-  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '12%'])
++  const track = useRef<HTMLDivElement>(null)
++  const [atStart, setAtStart] = useState(true)
++  const [atEnd, setAtEnd] = useState(false)
++
++  const sync = useCallback(() => {
++    const el = track.current
++    if (!el) return
++    setAtStart(el.scrollLeft <= 4)
++    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4)
++  }, [])
++
++  useEffect(() => {
++    sync()
++    window.addEventListener('resize', sync)
++    return () => window.removeEventListener('resize', sync)
++  }, [sync])
++
++  const page = (dir: 1 | -1) => {
++    const el = track.current
++    if (!el) return
++    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' })
++  }
+ 
+   return (
+-    <section id="craft" className="section-pad relative bg-bg">
++    <section id="craft" className="section-pad relative overflow-hidden bg-bg">
+       <div className="container-x">
+-        <div className="grid items-start gap-14 lg:grid-cols-2 lg:items-stretch">
+-          <div className="order-2 lg:order-1 lg:pt-8">
+-            <Heading
+-              eyebrow="How We Make It"
+-              title={'Crafted with\nuncompromising precision.'}
+-              intro="From the active ingredient to the final seal on every peptide pen, each stage is guided by one uncompromising standard: quality at every step, without shortcuts."
+-            />
+-            <div className="mt-12 space-y-3">
+-              {PILLARS.map((p, i) => (
+-                <Reveal key={p.t} delay={i * 0.08}>
+-                  <div className="group relative overflow-hidden rounded-2xl bg-card/40 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-0.5 hover:bg-card hover:shadow-[0_18px_40px_-22px_rgba(31,41,51,0.25)]">
+-                    <div className="flex items-start gap-5">
+-                      <div className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent-dark to-accent text-bg shadow-[0_8px_20px_-8px_rgba(68,88,82,0.5)] transition-transform duration-500 group-hover:scale-110">
+-                        <span className="font-display text-xs font-medium tracking-tight">0{i + 1}</span>
+-                        <span className="absolute inset-0 rounded-full ring-1 ring-bg/15" />
+-                      </div>
+-                      <div className="flex-1 pt-1">
+-                        <div className="flex items-start justify-between gap-4">
+-                          <h3 className="font-display text-xl font-medium leading-[1.2] text-ink">{p.t}</h3>
+-                          <svg
+-                            width="16"
+-                            height="16"
+-                            viewBox="0 0 16 16"
+-                            fill="none"
+-                            className="mt-1 shrink-0 -translate-x-2 text-accent-dark opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-70"
+-                          >
+-                            <path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+-                          </svg>
+-                        </div>
+-                        <p className="mt-2 text-base leading-[1.5] text-muted">{p.d}</p>
+-                      </div>
+-                    </div>
+-                    <span className="pointer-events-none absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-accent-dark via-accent to-transparent transition-all duration-700 group-hover:w-full" />
+-                  </div>
+-                </Reveal>
++        {/* ── Heading left, arrows right ── */}
++        <div className="flex items-center justify-between gap-8">
++          <div>
++            <Reveal>
++              <p className="eyebrow mb-4 inline-flex items-center gap-2">
++                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
++                How We Make It
++              </p>
++            </Reveal>
++            <SplitReveal
++              as="h2"
++              mode="lines"
++              stagger={0.12}
++              className="type-section max-w-2xl font-display font-medium leading-[1.08] tracking-[-0.015em] text-ink"
++            >
++              {'Crafted with\nuncompromising precision.'}
++            </SplitReveal>
++          </div>
++
++          <Reveal delay={0.1} className="hidden shrink-0 sm:block">
++            <div className="flex items-center gap-3">
++              {([-1, 1] as const).map((dir) => (
++                <button
++                  key={dir}
++                  type="button"
++                  onClick={() => page(dir)}
++                  disabled={dir === -1 ? atStart : atEnd}
++                  aria-label={dir === -1 ? 'Previous stages' : 'Next stages'}
++                  className="grid h-12 w-12 place-items-center rounded-full border border-line text-ink transition-[background-color,border-color,color,opacity] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent-dark hover:bg-accent-dark hover:text-bg disabled:pointer-events-none disabled:opacity-35"
++                >
++                  <svg width="17" height="14" viewBox="0 0 17 14" fill="none" aria-hidden="true" className={dir === -1 ? 'rotate-180' : ''}>
++                    <path d="M1 7h14M10 1l6 6-6 6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
++                  </svg>
++                </button>
+               ))}
+             </div>
+-          </div>
++          </Reveal>
++        </div>
++      </div>
++
++      {/* ── Track. Padded to the container gutter on the left, running past it on
++             the right so the following card is always half-visible. ── */}
++      <div
++        ref={track}
++        onScroll={sync}
++        /* rail-x supplies both the container gutter and the matching
++           scroll-padding — without the latter a snap-start card aligns to the
++           scrollport edge and the left gutter is scrolled away. */
++        className="rail-x mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] sm:gap-5 lg:mt-14 [&::-webkit-scrollbar]:hidden"
++      >
++        {/* Process photograph, carrying the per-batch stat. */}
++        <article className={`relative ${H} w-[20rem] shrink-0 snap-start overflow-hidden rounded-[var(--radius-xl2)] sm:w-[28rem] lg:w-[34rem]`}>
++          <Img
++            src="/images/jupyter-labs/jupyter-labs-peptide-manufacturing-process.webp"
++            alt="Jupyter Labs craftsmanship and laboratory process"
++            sizes="(min-width: 1024px) 34rem, (min-width: 640px) 28rem, 20rem"
++            className="h-full w-full"
++          />
++          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-accent-dark/45 via-transparent to-transparent" />
+ 
+-          <div ref={ref} className="relative order-1 lg:order-2 lg:h-full">
+-            <div className="relative aspect-[8/9] overflow-hidden rounded-[var(--radius-xl2)] lg:aspect-auto lg:h-full lg:min-h-[34rem]">
+-              <motion.div style={{ y }} className="absolute inset-0 scale-110">
+-                <Img src="/images/jupyter-labs/jupyter-labs-peptide-manufacturing-process.webp" alt="Jupyter Labs craftsmanship and laboratory process" className="h-full w-full" />
+-              </motion.div>
+-              <div className="absolute inset-0 bg-gradient-to-t from-accent-dark/30 via-transparent to-transparent" />
++          <div className="absolute left-6 top-6 grid h-[5.5rem] w-[5.5rem] place-items-center rounded-full bg-gradient-to-br from-accent-dark to-accent text-bg shadow-[0_14px_30px_-12px_rgba(15,118,110,0.65)] ring-1 ring-bg/20">
++            <div className="text-center leading-none">
++              <span className="block font-display text-2xl font-light">12</span>
++              <span className="mt-1 block text-[0.6rem] uppercase tracking-[0.14em] opacity-85">checks</span>
+             </div>
+-            <motion.div
+-              initial={{ opacity: 0, y: 30 }}
+-              whileInView={{ opacity: 1, y: 0 }}
+-              viewport={{ once: true }}
+-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+-              className="glass absolute bottom-4 left-4 w-48 rounded-3xl p-6 sm:-bottom-8 sm:-left-4 sm:w-56 lg:-left-10"
+-            >
+-              <div className="font-display text-3xl font-light leading-[1.2] text-accent-dark">12 checks</div>
+-              <p className="mt-2 text-sm text-muted">Quality checks per batch. From the active compound to the final seal on every peptide pen.</p>
+-            </motion.div>
+           </div>
+-        </div>
++
++          <p className="absolute inset-x-6 bottom-6 max-w-sm text-sm leading-[1.5] text-bg/90">
++            Quality checks per batch. From the active compound to the final seal on every peptide pen.
++          </p>
++        </article>
++
++        {/* Stage 01 */}
++        <Pill index={0} {...PILLARS[0]} />
++
++        {/* Quality control */}
++        <article className={`relative ${H} w-[16rem] shrink-0 snap-start overflow-hidden rounded-[var(--radius-xl2)] sm:w-[22rem] lg:w-[26rem]`}>
++          <Img
++            src="/images/jupyter-labs/precision-dosed-peptide-vials.webp"
++            alt="Pipetting a research compound into a sample tray during quality control"
++            sizes="(min-width: 1024px) 26rem, (min-width: 640px) 22rem, 16rem"
++            className="h-full w-full"
++          />
++        </article>
++
++        {/* Stage 02 */}
++        <Pill index={1} {...PILLARS[1]} />
++
++        {/* Closing art */}
++        <article className={`relative ${H} w-[14rem] shrink-0 snap-start overflow-hidden rounded-[var(--radius-xl2)] sm:w-[18rem] lg:w-[21rem]`}>
++          <Img
++            src="/images/jupyter-labs/inside-jupyter-labs-research-facility-3.webp"
++            alt="Molecular model of a peptide chain inside the Jupyter Labs research facility"
++            sizes="(min-width: 1024px) 21rem, (min-width: 640px) 18rem, 14rem"
++            className="h-full w-full"
++          />
++        </article>
++
++        {/* Stage 03 */}
++        <Pill index={2} {...PILLARS[2]} />
+       </div>
+     </section>
+   )
+ }
++
++/**
++ * A stage, as the reference's stadium-shaped text card. The curve eats the
++ * corners, so the copy keeps a wide inset and stays centred inside the shape.
++ */
++function Pill({ index, t, d }: { index: number; t: string; d: string }) {
++  return (
++    <article
++      className={`group flex ${H} w-[20rem] shrink-0 snap-start flex-col items-center justify-center rounded-full bg-bg-deep px-14 text-center transition-colors duration-500 hover:bg-sand/45 sm:w-[27rem] sm:px-16 lg:w-[32rem] lg:px-24`}
++    >
++      <span className="eyebrow mb-4">0{index + 1}</span>
++      <h3 className="font-display text-xl font-medium leading-[1.2] text-ink text-balance sm:text-2xl">{t}</h3>
++      <p className="mt-3 max-w-xs text-sm leading-[1.55] text-muted text-pretty sm:mt-4 sm:text-base">{d}</p>
++    </article>
++  )
++}
+diff --git a/src/components/sections/Hero.tsx b/src/components/sections/Hero.tsx
+index 48a9807..e24e6e7 100644
+--- a/src/components/sections/Hero.tsx
++++ b/src/components/sections/Hero.tsx
+@@ -125,7 +125,9 @@ export default function Hero() {
+               <CtaLink to="/products" variant="solid-light" arrow className="hero-cta">
+                 Explore More
+               </CtaLink>
+-              <CtaLink to="#about" variant="outline-light" className="hero-cta">
++              {/* Was "#about" — that homepage band is hidden, so this points at
++                  the About Us route instead of scrolling to nothing. */}
++              <CtaLink to="/about" variant="outline-light" className="hero-cta">
+                 Learn More
+               </CtaLink>
+             </div>
+diff --git a/src/index.css b/src/index.css
+index c5c8338..9919dc1 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -214,6 +214,46 @@
+     }
+   }
+ 
++  /* ── Full-bleed horizontal rail ──
++     For a scroller that must start on the container-x grid but run off the
++     right edge of the viewport. Plain `px-20` is not enough: past the 1600px
++     cap container-x also picks up an auto centring margin, so a full-width
++     child would start that much further left than the heading above it. The
++     `max(0px, …)` term reproduces exactly that margin and collapses to zero
++     below the cap. `100%` (not 100vw) so the scrollbar width is excluded, the
++     same basis container-x is centred against. */
++  .rail-x {
++    --rail-gutter: 1.25rem;
++    --rail-edge: calc(max(0px, (100% - 1600px) / 2) + var(--rail-gutter));
++    padding-inline: var(--rail-edge);
++    scroll-padding-inline-start: var(--rail-edge);
++  }
++  @media (min-width: 480px) {
++    .rail-x {
++      --rail-gutter: 1.5rem;
++    }
++  }
++  @media (min-width: 768px) {
++    .rail-x {
++      --rail-gutter: 2.5rem;
++    }
++  }
++  @media (min-width: 1024px) {
++    .rail-x {
++      --rail-gutter: 4rem;
++    }
++  }
++  @media (min-width: 1280px) {
++    .rail-x {
++      --rail-gutter: 5rem;
++    }
++  }
++  @media (min-width: 1920px) {
++    .rail-x {
++      --rail-gutter: 6rem;
++    }
++  }
++
+   /* ── Fluid editorial type scale ──
+      Single curve per role, tuned so each role lands inside the responsive
+      spec's per-breakpoint range from 320px → 1920px+ (rem = 17px root). */

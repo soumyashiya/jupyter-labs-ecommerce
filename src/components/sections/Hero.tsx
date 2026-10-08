@@ -125,7 +125,9 @@ export default function Hero() {
               <CtaLink to="/products" variant="solid-light" arrow className="hero-cta">
                 Explore More
               </CtaLink>
-              <CtaLink to="#about" variant="outline-light" className="hero-cta">
+              {/* Was "#about" — that homepage band is hidden, so this points at
+                  the About Us route instead of scrolling to nothing. */}
+              <CtaLink to="/about" variant="outline-light" className="hero-cta">
                 Learn More
               </CtaLink>
             </div>
