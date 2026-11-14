@@ -1,0 +1,473 @@
+- generic [ref=f32e2]:
+  - link "Skip to content" [ref=f32e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f32e4]:
+    - generic [ref=f32e6]:
+      - button "Previous announcement" [ref=f32e7]
+      - paragraph [ref=f32e10]:
+        - link "Check the lot number on your device in the batch lookup" [ref=f32e91] [cursor=pointer]:
+          - /url: /#verify
+      - button "Next announcement" [ref=f32e12]
+    - generic [ref=f32e15]:
+      - link "jupyter labs" [ref=f32e16] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f32e17]:
+        - button "Shop" [ref=f32e19]
+        - button "Learn" [ref=f32e22]
+        - button "Support" [ref=f32e25]
+      - generic [ref=f32e27]:
+        - link "Sign in" [ref=f32e29] [cursor=pointer]:
+          - /url: /signin
+        - link "Cart (0 items)" [ref=f32e33] [cursor=pointer]:
+          - /url: /cart
+  - main [ref=f32e38]:
+    - generic [ref=f32e39]:
+      - generic [ref=f32e40]:
+        - img "A researcher holding an ALLUVI GLOW GHK-Cu pre-filled peptide pen beside its carton" [ref=f32e41]
+        - generic [ref=f32e45]:
+          - paragraph [ref=f32e47]: Research-grade peptides
+          - generic [ref=f32e48]: Trusted by 40,000+ researchers
+          - heading "Smarter peptides for modern research" [level=1] [ref=f32e52]
+          - link "Shop peptides now" [ref=f32e55] [cursor=pointer]:
+            - /url: /products
+            - generic [aria-hidden] [ref=f32e57]: Shop peptides now
+      - region "Quality credentials" [ref=f32e61]:
+        - list [ref=f32e62]:
+          - listitem [ref=f32e63]: HPLC-verified at 99%+ purity
+          - listitem [ref=f32e64]: Independent Janoshik certificate of analysis
+          - listitem [ref=f32e65]: Traceable to the lot
+          - listitem [ref=f32e66]: Shipped at 2–8°C
+          - listitem [ref=f32e67]: For laboratory research use only
+        - paragraph [aria-hidden] [ref=f32e68]: Quality assured
+        - list [ref=f32e70]:
+          - listitem [ref=f32e71]: HPLC-verified at 99%+ purity
+          - listitem [ref=f32e73]: Independent Janoshik certificate of analysis
+          - listitem [ref=f32e75]: Traceable to the lot
+          - listitem [ref=f32e77]: Shipped at 2–8°C
+          - listitem [ref=f32e79]: For laboratory research use only
+          - listitem [ref=f32e81]: HPLC-verified at 99%+ purity
+          - listitem [ref=f32e83]: Independent Janoshik certificate of analysis
+          - listitem [ref=f32e85]: Traceable to the lot
+          - listitem [ref=f32e87]: Shipped at 2–8°C
+          - listitem [ref=f32e89]: For laboratory research use only
+    - generic [ref=f32e93]:
+      - generic [ref=f32e94]:
+        - generic [ref=f32e95]:
+          - paragraph [ref=f32e97]: Browse By
+          - heading "Pick your research area." [level=2] [ref=f32e98]
+        - link "Shop All" [ref=f32e100] [cursor=pointer]:
+          - /url: /products
+          - generic [aria-hidden] [ref=f32e102]: Shop All
+      - generic [ref=f32e106]:
+        - link [ref=f32e108] [cursor=pointer]:
+          - /url: /products/retatrutide-40mg
+          - img "ALLUVI Retatrutide 40 mg carton and pre-filled pen" [ref=f32e111]
+          - generic [ref=f32e113]:
+            - heading "Metabolic Research" [level=3] [ref=f32e114]
+            - paragraph [ref=f32e115]: Triple- and dual-agonist reference compounds for in-vitro receptor-signalling and metabolic-pathway assays.
+        - link [ref=f32e120] [cursor=pointer]:
+          - /url: /products/nad-plus-1000mg
+          - img "ALLUVI NAD+ 1,000 mg carton and pre-filled pen" [ref=f32e123]
+          - generic [ref=f32e125]:
+            - heading "Cellular Research" [level=3] [ref=f32e126]
+            - paragraph [ref=f32e127]: Coenzyme reference material for mitochondrial-energetics, enzyme-activity and redox-balance work.
+        - link [ref=f32e132] [cursor=pointer]:
+          - /url: /products
+          - img "ALLUVI Tirzepatide 40 mg carton and pre-filled pen" [ref=f32e135]
+          - generic [ref=f32e137]:
+            - heading "Peptide Research" [level=3] [ref=f32e138]
+            - paragraph [ref=f32e139]: The full catalogue of HPLC-verified peptide reference standards, each documented to the lot.
+    - generic [ref=f32e143]:
+      - img "An ALLUVI Retatrutide 40 mg carton and pre-filled pen" [ref=f32e144]
+      - generic [ref=f32e146]:
+        - paragraph [ref=f32e148]: Featured compound
+        - heading "Every batch, documented to the milligram." [level=2] [ref=f32e149]
+        - paragraph [ref=f32e151]: Each compound ships as a pre-filled research device with a batch-specific Janoshik certificate of analysis, an MSDS and reconstitution guidance. Purity is HPLC-verified at 99%+ across the catalogue, and the lot number on the device matches the paperwork in the box.
+        - generic [ref=f32e153]:
+          - link "Browse Catalogue" [ref=f32e154] [cursor=pointer]:
+            - /url: /products
+            - generic [aria-hidden] [ref=f32e156]: Browse Catalogue
+          - link "Verify A Batch" [ref=f32e160] [cursor=pointer]:
+            - /url: /#verify
+            - generic [aria-hidden] [ref=f32e162]: Verify A Batch
+    - generic [ref=f32e164]:
+      - generic [ref=f32e166]:
+        - paragraph [ref=f32e168]: Why Jupyter Labs
+        - heading "Proof, in writing. Peptides, in your hand." [level=2] [ref=f32e169]
+        - paragraph [ref=f32e171]: We don’t just market peptides. We document them. Every compound is grounded in scientific literature and supported by batch-specific COA documentation included with every peptide pen.
+      - generic [ref=f32e172]:
+        - link "Sourced Sourced Research compounds are sourced through qualified suppliers and tracked through documented production stages, giving visibility from synthesis to finished peptide pen. Our process" [ref=f32e174] [cursor=pointer]:
+          - /url: /#science
+          - img "Sourced" [ref=f32e177]
+          - generic [ref=f32e178]:
+            - heading "Sourced" [level=3] [ref=f32e179]
+            - generic [ref=f32e180]: Research compounds are sourced through qualified suppliers and tracked through documented production stages, giving visibility from synthesis to finished peptide pen.
+            - generic [ref=f32e181]: Our process
+        - link "Dosed Dosed Clearly specified milligram amounts on every peptide pen, with transparent product documentation for laboratory research. See the catalogue" [ref=f32e184] [cursor=pointer]:
+          - /url: /products
+          - img "Dosed" [ref=f32e187]
+          - generic [ref=f32e188]:
+            - heading "Dosed" [level=3] [ref=f32e189]
+            - generic [ref=f32e190]: Clearly specified milligram amounts on every peptide pen, with transparent product documentation for laboratory research.
+            - generic [ref=f32e191]: See the catalogue
+        - link "Tested Tested Independently HPLC-verified batches with supporting certificates of analysis for transparent quality documentation. Our process" [ref=f32e194] [cursor=pointer]:
+          - /url: /#science
+          - img "Tested" [ref=f32e197]
+          - generic [ref=f32e198]:
+            - heading "Tested" [level=3] [ref=f32e199]
+            - generic [ref=f32e200]: Independently HPLC-verified batches with supporting certificates of analysis for transparent quality documentation.
+            - generic [ref=f32e201]: Our process
+        - link "Crafted Crafted Carefully packaged peptide pens designed to support compound integrity throughout storage and transit. About the lab" [ref=f32e204] [cursor=pointer]:
+          - /url: /about
+          - img "Crafted" [ref=f32e207]
+          - generic [ref=f32e208]:
+            - heading "Crafted" [level=3] [ref=f32e209]
+            - generic [ref=f32e210]: Carefully packaged peptide pens designed to support compound integrity throughout storage and transit.
+            - generic [ref=f32e211]: About the lab
+    - generic [ref=f32e214]:
+      - generic [ref=f32e216]:
+        - paragraph [ref=f32e218]: The Research Standard
+        - heading "What ships with every batch." [level=2] [ref=f32e219]
+        - paragraph [ref=f32e221]: Every Jupyter Labs compound is supplied as a research reference material — verified for purity, independently tested, fully documented and stability-protected from synthesis to storage.
+      - generic [ref=f32e222]:
+        - img "An ALLUVI Retatrutide 40 mg carton and pre-filled pen held by a researcher" [ref=f32e225]
+        - generic [ref=f32e226]:
+          - list [ref=f32e227]:
+            - listitem [ref=f32e228]:
+              - generic [ref=f32e230]:
+                - generic [ref=f32e231]:
+                  - heading [level=3] [ref=f32e232]:
+                    - button "Verified Purity" [expanded] [ref=f32e233]:
+                      - generic [aria-hidden] [ref=f32e234]: "01"
+                  - region "Verified Purity" [ref=f32e236]:
+                    - paragraph [ref=f32e237]: Every batch characterized by HPLC — the milligrams on the label are exactly what arrives at your bench.
+                - generic [ref=f32e239]: +
+            - listitem [ref=f32e240]:
+              - generic [ref=f32e242]:
+                - heading [level=3] [ref=f32e244]:
+                  - button "Independent Testing" [ref=f32e245]:
+                    - generic [aria-hidden] [ref=f32e246]: "02"
+                - generic [ref=f32e249]: +
+            - listitem [ref=f32e250]:
+              - generic [ref=f32e252]:
+                - heading [level=3] [ref=f32e254]:
+                  - button "Full Documentation" [ref=f32e255]:
+                    - generic [aria-hidden] [ref=f32e256]: "03"
+                - generic [ref=f32e259]: +
+            - listitem [ref=f32e260]:
+              - generic [ref=f32e262]:
+                - heading [level=3] [ref=f32e264]:
+                  - button "Stability-Grade Supply" [ref=f32e265]:
+                    - generic [aria-hidden] [ref=f32e266]: "04"
+                - generic [ref=f32e269]: +
+          - link "Browse Catalogue" [ref=f32e272] [cursor=pointer]:
+            - /url: /products
+            - generic [aria-hidden] [ref=f32e274]: Browse Catalogue
+    - generic [ref=f32e278]:
+      - generic [ref=f32e280]:
+        - generic [ref=f32e281]:
+          - paragraph [ref=f32e283]: Science Behind Every Formula
+          - heading "Three stages. No shortcuts." [level=2] [ref=f32e284]
+        - tablist "Formulation stages" [ref=f32e286]:
+          - tab "Discover" [selected] [ref=f32e287]
+          - tab "Formulate" [ref=f32e288]
+          - tab "Validate" [ref=f32e289]
+      - tabpanel "Discover" [ref=f32e291]:
+        - generic [ref=f32e292]:
+          - generic [ref=f32e294]:
+            - text: "01"
+            - generic [ref=f32e295]: / 03
+          - heading "It starts with the evidence" [level=3] [ref=f32e297]
+          - paragraph [ref=f32e299]: Every formulation starts with the science. Our team reviews extensive research and published literature to identify compounds supported by credible, reproducible findings.
+          - generic [ref=f32e301]:
+            - generic [ref=f32e302]: Discover
+            - generic [ref=f32e306]: Formulate
+            - generic [ref=f32e309]: Validate
+        - img "It starts with the evidence" [ref=f32e313]
+    - generic [ref=f32e314]:
+      - generic [ref=f32e317]:
+        - paragraph [ref=f32e319]: From The Bench
+        - heading "Trusted by labs that read the certificate." [level=2] [ref=f32e320]
+        - paragraph [ref=f32e322]: What research buyers, analytical chemists and QA teams say about the documentation, purity verification and service.
+      - generic [ref=f32e323]:
+        - region "Customer testimonials" [ref=f32e324]:
+          - figure [ref=f32e327]:
+            - img "Amara N., Lab Procurement Lead" [ref=f32e329]
+            - generic [ref=f32e330]:
+              - generic "Rated 5 out of 5" [ref=f32e331]
+              - blockquote [ref=f32e342]: “The batch-specific COA arrives with every order and the Janoshik task IDs verify independently. Documentation this clean makes procurement sign-off effortless.”
+              - generic [ref=f32e343]: Amara N. · Lab Procurement Lead
+          - figure [ref=f32e346]:
+            - img "Julien M., Analytical Chemist" [ref=f32e348]
+            - generic [ref=f32e349]:
+              - generic "Rated 5 out of 5" [ref=f32e350]
+              - blockquote [ref=f32e361]: “Purity matches the certificate on our own HPLC re-tests. As a reference material, the lot-to-lot consistency is exactly what method development needs.”
+              - generic [ref=f32e362]: Julien M. · Analytical Chemist
+          - figure [ref=f32e365]:
+            - img "Sofia R., Research Operations" [ref=f32e367]
+            - generic [ref=f32e368]:
+              - generic "Rated 5 out of 5" [ref=f32e369]
+              - blockquote [ref=f32e380]: “Sealed, stability-grade packaging and exact fill volumes — and the documentation was all in order. Straightforward from purchase to paperwork.”
+              - generic [ref=f32e381]: Sofia R. · Research Operations
+          - figure [ref=f32e384]:
+            - img "Daniel K., Laboratory Manager" [ref=f32e386]
+            - generic [ref=f32e387]:
+              - generic "Rated 5 out of 5" [ref=f32e388]
+              - blockquote [ref=f32e399]: “Traceability to the lot and a published certificate for every batch. This is the transparency a research supplier should provide as standard.”
+              - generic [ref=f32e400]: Daniel K. · Laboratory Manager
+          - figure [ref=f32e403]:
+            - img "Lina P., Quality Assurance" [ref=f32e405]
+            - generic [ref=f32e406]:
+              - generic "Rated 5 out of 5" [ref=f32e407]
+              - blockquote [ref=f32e418]: “Identity and content verified independently, MSDS included, storage guidance clear. Everything we need for compliant intake was in the box.”
+              - generic [ref=f32e419]: Lina P. · Quality Assurance
+          - figure [ref=f32e422]:
+            - img "Marcus T., Procurement Director" [ref=f32e424]
+            - generic [ref=f32e425]:
+              - generic "Rated 5 out of 5" [ref=f32e426]
+              - blockquote [ref=f32e437]: “Accurate orders and certificates that verify against the lab portal. A supplier we can document and audit with confidence.”
+              - generic [ref=f32e438]: Marcus T. · Procurement Director
+        - generic [ref=f32e442]:
+          - button "Previous" [disabled] [ref=f32e443]
+          - button "Next" [ref=f32e446]
+    - generic [ref=f32e449]:
+      - generic [ref=f32e450]:
+        - generic [ref=f32e451]:
+          - generic [ref=f32e452]:
+            - paragraph [ref=f32e454]: Featured Compounds
+            - heading "Research peptides. One uncompromising standard." [level=2] [ref=f32e455]
+          - link "Shop All" [ref=f32e457] [cursor=pointer]:
+            - /url: /products
+            - generic [aria-hidden] [ref=f32e459]: Shop All
+        - paragraph [ref=f32e464]: Explore our curated catalogue of research-grade peptides. Every compound is HPLC-verified, independently tested, lot-traceable and packaged under stability-grade conditions to support precision peptide research and modern laboratory studies.
+      - generic [ref=f32e465]:
+        - region "Featured compounds" [ref=f32e466]:
+          - link "BPC-157 & TB-500 BPC-157 & TB-500 $130 Peptide Blend · Reference Standard 99.2% HPLC purity" [ref=f32e469] [cursor=pointer]:
+            - /url: /products/bpc-157-tb-500
+            - img "BPC-157 & TB-500" [ref=f32e472]
+            - generic [ref=f32e473]:
+              - heading "BPC-157 & TB-500" [level=3] [ref=f32e474]
+              - generic [ref=f32e475]: $130
+            - paragraph [ref=f32e476]: Peptide Blend · Reference Standard
+            - paragraph [ref=f32e477]: 99.2% HPLC purity
+          - link "Retatrutide 20mg Retatrutide 20mg $100 Triple Agonist · GIP/GLP-1/Glucagon 99.3% HPLC purity" [ref=f32e480] [cursor=pointer]:
+            - /url: /products/retatrutide-20mg
+            - img "Retatrutide 20mg" [ref=f32e483]
+            - generic [ref=f32e484]:
+              - heading "Retatrutide 20mg" [level=3] [ref=f32e485]
+              - generic [ref=f32e486]: $100
+            - paragraph [ref=f32e487]: Triple Agonist · GIP/GLP-1/Glucagon
+            - paragraph [ref=f32e488]: 99.3% HPLC purity
+          - link "Retatrutide 40mg Retatrutide 40mg $180 Triple Agonist · GIP/GLP-1/Glucagon 99.4% HPLC purity" [ref=f32e491] [cursor=pointer]:
+            - /url: /products/retatrutide-40mg
+            - img "Retatrutide 40mg" [ref=f32e494]
+            - generic [ref=f32e495]:
+              - heading "Retatrutide 40mg" [level=3] [ref=f32e496]
+              - generic [ref=f32e497]: $180
+            - paragraph [ref=f32e498]: Triple Agonist · GIP/GLP-1/Glucagon
+            - paragraph [ref=f32e499]: 99.4% HPLC purity
+          - link "Tirzepatide 40mg Tirzepatide 40mg $100 Dual Agonist · GLP-1/GIP 99.1% HPLC purity" [ref=f32e502] [cursor=pointer]:
+            - /url: /products/tirzepatide-40mg
+            - img "Tirzepatide 40mg" [ref=f32e505]
+            - generic [ref=f32e506]:
+              - heading "Tirzepatide 40mg" [level=3] [ref=f32e507]
+              - generic [ref=f32e508]: $100
+            - paragraph [ref=f32e509]: Dual Agonist · GLP-1/GIP
+            - paragraph [ref=f32e510]: 99.1% HPLC purity
+          - link "Glow 70mg (GHK-Cu) Glow 70mg (GHK-Cu) $100 Copper Peptide · GHK-Cu 99.5% HPLC purity" [ref=f32e513] [cursor=pointer]:
+            - /url: /products/glow-70mg
+            - img "Glow 70mg (GHK-Cu)" [ref=f32e516]
+            - generic [ref=f32e517]:
+              - heading "Glow 70mg (GHK-Cu)" [level=3] [ref=f32e518]
+              - generic [ref=f32e519]: $100
+            - paragraph [ref=f32e520]: Copper Peptide · GHK-Cu
+            - paragraph [ref=f32e521]: 99.5% HPLC purity
+          - link "NAD+ 1,000mg NAD+ 1,000mg $140 Coenzyme · NAD+ Reference 99.0% HPLC purity" [ref=f32e524] [cursor=pointer]:
+            - /url: /products/nad-plus-1000mg
+            - img "NAD+ 1,000mg" [ref=f32e527]
+            - generic [ref=f32e528]:
+              - heading "NAD+ 1,000mg" [level=3] [ref=f32e529]
+              - generic [ref=f32e530]: $140
+            - paragraph [ref=f32e531]: Coenzyme · NAD+ Reference
+            - paragraph [ref=f32e532]: 99.0% HPLC purity
+        - generic [ref=f32e536]:
+          - button "Previous" [disabled] [ref=f32e537]
+          - button "Next" [ref=f32e540]
+    - generic [ref=f32e544]:
+      - generic [ref=f32e545]:
+        - paragraph [ref=f32e547]: About Jupyter Labs
+        - heading "We document, not just market." [level=2] [ref=f32e548]
+        - paragraph [ref=f32e550]: Jupyter Labs exists to make peptide sourcing more transparent for modern research environments, with products built around clear information, documented quality and accountability. Every compound is grounded in published literature and supported by batch-specific documentation included with the order.
+        - blockquote [ref=f32e552]:
+          - paragraph [ref=f32e553]: “The COA is provided with every peptide pen. Clear batch data, transparent testing and no guesswork.”
+          - generic [ref=f32e554]: A Jupyter Labs researcher
+        - link "Our Story" [ref=f32e557] [cursor=pointer]:
+          - /url: /about
+          - generic [aria-hidden] [ref=f32e559]: Our Story
+      - img "An ALLUVI BPC-157 & TB-500 carton and pre-filled pen on a café table" [ref=f32e565]
+    - generic [ref=f32e569]:
+      - generic [ref=f32e570]:
+        - generic [ref=f32e572]:
+          - paragraph [ref=f32e574]: Verify Your Batch
+          - heading "Check the batch in front of you." [level=2] [ref=f32e575]
+          - paragraph [ref=f32e577]: Check the documentation and verification details associated with your Jupyter Labs batch. The number is printed on the carton and on the pen label.
+        - list [ref=f32e578]:
+          - listitem [ref=f32e579]: Independent testing
+          - listitem [ref=f32e583]: Batch documentation
+          - listitem [ref=f32e587]: Research use only
+        - list [ref=f32e592]:
+          - listitem [ref=f32e593]:
+            - generic [ref=f32e595]: Batch
+          - listitem [ref=f32e596]:
+            - generic [ref=f32e598]: Analysis
+          - listitem [ref=f32e599]:
+            - generic [ref=f32e601]: Documentation
+          - listitem [ref=f32e602]:
+            - generic [ref=f32e604]: Verified
+      - generic [ref=f32e606]:
+        - generic [ref=f32e607]:
+          - generic [ref=f32e608]: Batch or lot number
+          - generic [ref=f32e609]:
+            - textbox "Batch or lot number" [ref=f32e611]:
+              - /placeholder: Enter batch number
+            - button "Verify" [ref=f32e612]
+        - paragraph [ref=f32e615]: Independent testing · Batch documentation · Research use only
+        - paragraph [ref=f32e616]: Online batch lookup is not live yet. For documentation on a specific lot, contact us with the batch number and we will send the certificate.
+        - paragraph [ref=f32e617]
+    - generic [ref=f32e622]:
+      - paragraph [ref=f32e624]: Research-Grade Peptides
+      - heading "The science of certainty, in every molecule." [level=2] [ref=f32e625]
+      - paragraph [ref=f32e627]: Every peptide HPLC-verified. Every batch documented. Every milligram clearly specified, uncompromising quality in every peptide pen.
+      - generic [ref=f32e629]:
+        - link "Explore More" [ref=f32e630] [cursor=pointer]:
+          - /url: /products
+          - generic [aria-hidden] [ref=f32e632]: Explore More
+        - link "Contact Us" [ref=f32e636] [cursor=pointer]:
+          - /url: /contact
+          - generic [aria-hidden] [ref=f32e638]: Contact Us
+    - generic [ref=f32e641]:
+      - generic [ref=f32e643]:
+        - paragraph [ref=f32e645]: Questions
+        - heading "Everything you need to know." [level=2] [ref=f32e646]
+        - paragraph [ref=f32e648]: Testing, documentation, storage and delivery — the answers behind every order. Anything not covered here, the lab will answer directly.
+        - link "Contact Support" [ref=f32e651] [cursor=pointer]:
+          - /url: /contact
+          - generic [aria-hidden] [ref=f32e653]: Contact Support
+      - generic [ref=f32e657]:
+        - tablist "Question categories" [ref=f32e659]:
+          - tab "General" [selected] [ref=f32e660]
+          - tab "Documentation" [ref=f32e661]
+          - tab "Orders & Shipping" [ref=f32e662]
+        - tabpanel "General" [ref=f32e663]:
+          - listitem [ref=f32e664]:
+            - heading [level=3] [ref=f32e665]:
+              - button "What are these materials supplied for?" [expanded] [ref=f32e666]:
+                - generic [aria-hidden] [ref=f32e667]: "01"
+            - region "What are these materials supplied for?" [ref=f32e671]:
+              - paragraph [ref=f32e673]: Everything in the catalogue is supplied as a reference material for laboratory research and in-vitro study only. It is not for human or veterinary use, and not for the diagnosis or treatment of any condition.
+          - listitem [ref=f32e674]:
+            - heading [level=3] [ref=f32e675]:
+              - button "How should material be stored on arrival?" [ref=f32e676]:
+                - generic [aria-hidden] [ref=f32e677]: "02"
+    - generic [ref=f32e682]:
+      - generic [ref=f32e683]:
+        - heading "Inside the lab." [level=2] [ref=f32e684]
+        - paragraph [ref=f32e686]: A brief look at how every compound is sourced, formulated and verified before it reaches your bench.
+      - button "Play the Jupyter Labs lab film" [ref=f32e690]
+  - contentinfo [ref=f32e694]:
+    - generic [ref=f32e695]:
+      - generic [ref=f32e696]:
+        - generic [ref=f32e697]:
+          - link "jupyter labs" [ref=f32e698] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=f32e699]: Jupyter Labs does not operate on any social media platforms. Please beware of scam accounts claiming to represent us.
+          - heading "Newsletter" [level=3] [ref=f32e700]
+          - paragraph [ref=f32e701]: Research notes, worth opening.
+          - generic [ref=f32e703]:
+            - generic [ref=f32e704]: Your email address
+            - textbox "Your email address" [ref=f32e705]:
+              - /placeholder: Your email
+            - button "Subscribe" [ref=f32e706]
+        - generic [ref=f32e709]:
+          - heading "Catalogue" [level=3] [ref=f32e710]:
+            - button "Catalogue"
+          - list [ref=f32e711]:
+            - listitem [ref=f32e712]:
+              - link "BPC-157 & TB-500" [ref=f32e713] [cursor=pointer]:
+                - /url: /products/bpc-157-tb-500
+            - listitem [ref=f32e714]:
+              - link "Retatrutide 20mg" [ref=f32e715] [cursor=pointer]:
+                - /url: /products/retatrutide-20mg
+            - listitem [ref=f32e716]:
+              - link "Retatrutide 40mg" [ref=f32e717] [cursor=pointer]:
+                - /url: /products/retatrutide-40mg
+            - listitem [ref=f32e718]:
+              - link "Tirzepatide 40mg" [ref=f32e719] [cursor=pointer]:
+                - /url: /products/tirzepatide-40mg
+            - listitem [ref=f32e720]:
+              - link "Glow 70mg (GHK-Cu)" [ref=f32e721] [cursor=pointer]:
+                - /url: /products/glow-70mg
+            - listitem [ref=f32e722]:
+              - link "NAD+ 1,000mg" [ref=f32e723] [cursor=pointer]:
+                - /url: /products/nad-plus-1000mg
+            - listitem [ref=f32e724]:
+              - link "Find your compound" [ref=f32e725] [cursor=pointer]:
+                - /url: /compound-finder
+        - generic [ref=f32e726]:
+          - heading "Company" [level=3] [ref=f32e727]:
+            - button "Company"
+          - list [ref=f32e728]:
+            - listitem [ref=f32e729]:
+              - link "About Us" [ref=f32e730] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f32e731]:
+              - link "Wholesale" [ref=f32e732] [cursor=pointer]:
+                - /url: /wholesale
+            - listitem [ref=f32e733]:
+              - link "Why Us" [ref=f32e734] [cursor=pointer]:
+                - /url: /#why
+            - listitem [ref=f32e735]:
+              - link "Testimonials" [ref=f32e736] [cursor=pointer]:
+                - /url: /#testimonials
+            - listitem [ref=f32e737]:
+              - link "Contact" [ref=f32e738] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=f32e739]:
+              - link "Shop All" [ref=f32e740] [cursor=pointer]:
+                - /url: /products
+        - generic [ref=f32e741]:
+          - heading "Account" [level=3] [ref=f32e742]:
+            - button "Account"
+          - list [ref=f32e743]:
+            - listitem [ref=f32e744]:
+              - link "Cart" [ref=f32e745] [cursor=pointer]:
+                - /url: /cart
+            - listitem [ref=f32e746]:
+              - link "Track Order" [ref=f32e747] [cursor=pointer]:
+                - /url: /track
+            - listitem [ref=f32e748]:
+              - link "Sign In" [ref=f32e749] [cursor=pointer]:
+                - /url: /signin
+            - listitem [ref=f32e750]:
+              - link "Create Account" [ref=f32e751] [cursor=pointer]:
+                - /url: /register
+        - generic [ref=f32e752]:
+          - heading "Legal" [level=3] [ref=f32e753]:
+            - button "Legal"
+          - list [ref=f32e754]:
+            - listitem [ref=f32e755]:
+              - link "Privacy Policy" [ref=f32e756] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=f32e757]:
+              - link "Terms & Conditions" [ref=f32e758] [cursor=pointer]:
+                - /url: /terms-of-service
+      - generic [ref=f32e759]:
+        - paragraph [ref=f32e760]: © 2026 Jupyter Labs. All rights reserved.
+        - generic [ref=f32e761]:
+          - link "Sign in" [ref=f32e762] [cursor=pointer]:
+            - /url: /signin
+          - link "Create account" [ref=f32e763] [cursor=pointer]:
+            - /url: /register
+          - link "Track order" [ref=f32e764] [cursor=pointer]:
+            - /url: /track
+        - paragraph [ref=f32e765]: For research use only · Not for human consumption

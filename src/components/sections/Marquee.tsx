@@ -27,7 +27,7 @@ export default function Marquee() {
         alt=""
         className="absolute inset-0 -z-20 h-full w-full scale-125 object-cover blur-[48px]"
       />
-      <div className="absolute inset-0 -z-10 bg-accent-dark/25" />
+      <div className="absolute inset-0 -z-10 bg-ink/25" />
       <div className="absolute inset-0 -z-10 grain opacity-15" />
 
       <div className="group flex overflow-hidden" data-cursor>
@@ -41,10 +41,10 @@ export default function Marquee() {
           {items.map((p, i) => (
             <span
               key={i}
-              className="mx-8 font-display text-[clamp(2.25rem,7vw,5.5rem)] font-light leading-none text-white/90 drop-shadow-[0_2px_20px_rgba(0,0,0,0.22)] lg:mx-12"
+              className="mx-8 font-display text-[clamp(2.25rem,7vw,5.5rem)] leading-none text-white/90 drop- lg:mx-12"
             >
               {p}
-              <span className="text-gold">.</span>
+              <span className="text-accent">.</span>
             </span>
           ))}
         </div>

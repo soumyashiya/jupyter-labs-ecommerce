@@ -1,124 +1,73 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
 import SplitReveal from '../ui/SplitReveal'
+import Reveal from '../ui/Reveal'
 import CtaLink from '../ui/CtaLink'
-import { useReducedMotion } from '../../lib/useReducedMotion'
+import { responsive } from '../../lib/responsiveImage'
 
-const EASE = [0.16, 1, 0.3, 1] as const
+const CTA_IMG = '/images/alluvi/alluvi-research-grade-peptides-cta.webp'
 
-const POSTER = '/videos/dna-video-poster.webp'
-
+/**
+ * The closing call to action.
+ *
+ * A full-bleed photograph with the copy over it and a single accent button —
+ * the reference design's closing band, and the one place on the page where the
+ * pink CTA appears rather than the usual ink one. Saving it for the last ask is
+ * what makes it register.
+ *
+ * This slot used to hold looping DNA footage, mounted on an observer so it was
+ * only fetched once the section came near. A still needs none of that: it is a
+ * quarter the weight of the clip it replaces, it decodes with the rest of the
+ * page, and it carries the product rather than an abstract.
+ */
 export default function CTA() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const reduced = useReducedMotion()
-  const [inView, setInView] = useState(false)
-
-  // The video is decoration at the very bottom of the page. Fetching it on load
-  // spends the user's bandwidth on something they may never scroll to, so it is
-  // only mounted once the section is near the viewport. Users who asked for
-  // reduced motion keep the poster and never download it at all.
-  useEffect(() => {
-    const el = sectionRef.current
-    if (!el || reduced) return
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true)
-          io.disconnect()
-        }
-      },
-      { rootMargin: '200px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [reduced])
-
   return (
-    <section ref={sectionRef} id="cta" className="relative overflow-hidden bg-accent-dark text-bg">
-      {/* Background video — DNA / peptide loop. Poster paints immediately; the
-          video fades in over it once decoded, so there is no empty frame. */}
+    <section id="cta" className="relative isolate overflow-hidden bg-ink text-white">
       <img
-        src={POSTER}
+        src={CTA_IMG}
+        {...responsive(CTA_IMG, '100vw')}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
-      {inView && (
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src="/videos/dna-video.mp4"
-          poster={POSTER}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden="true"
-          tabIndex={-1}
-        />
-      )}
 
-      {/* Cinematic overlays */}
-      <div className="absolute inset-0 bg-gradient-to-t from-accent-dark via-accent-dark/45 to-accent-dark/75" />
-      <div className="absolute inset-0 bg-gradient-to-r from-accent-dark/40 via-transparent to-accent-dark/40" />
-      <div className="absolute inset-0 grain opacity-15" />
+      {/* Scrim weighted to the left, where the copy sits: a flat wash dark
+          enough for white type would have taken the photograph down with it. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/25"
+      />
 
-      {/* Section height */}
-      <div className="relative flex min-h-[55vh] items-end pb-14 lg:min-h-[65vh] lg:pb-20">
-        <div className="container-x w-full">
-          <div className="mx-auto max-w-3xl text-center">
-            {/* eyebrow */}
-            <motion.div
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-8%' }}
-              transition={{ duration: 0.9, ease: EASE }}
-              className="flex items-center justify-center gap-3"
-            >
-              <span className="relative grid h-2 w-2 place-items-center">
-                <span className="absolute inset-0 animate-ping rounded-full bg-gold/70" />
-                <span className="relative h-2 w-2 rounded-full bg-gold" />
-              </span>
-              <p className="text-[0.7rem] uppercase tracking-[0.32em] text-gold">Research-Grade Peptides</p>
-            </motion.div>
+      {/* Ranged left, not centred. The reference sets its closing band's copy
+          against the left gutter on the same grid as every section heading
+          above it, so the page ends on the line it has been reading down. */}
+      <div className="container-x flex min-h-[55vh] items-center py-20 lg:min-h-[62vh] lg:py-28">
+        <div className="max-w-2xl">
+          <Reveal>
+            <p className="eyebrow !text-white/80">Order From Jupyter Labs</p>
+          </Reveal>
 
-            {/* Headline — line-by-line rise via SplitReveal */}
-            <SplitReveal
-              as="h2"
-              mode="lines"
-              stagger={0.18}
-              className="mt-6 font-display text-[clamp(2rem,1.15rem+3.5vw,4.1rem)] font-light leading-[1.06] tracking-[-0.025em] text-bg"
-            >
-              {'The science of certainty,\nin every molecule.'}
-            </SplitReveal>
+          <SplitReveal as="h2" delay={0.08} className="type-section-xl mt-1.5 font-display uppercase text-white">
+            Your next batch, fully documented.
+          </SplitReveal>
 
-            {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-8%' }}
-              transition={{ duration: 0.95, delay: 0.55, ease: EASE }}
-              className="mx-auto mt-7 max-w-xl text-base leading-[1.55] text-bg/75 lg:text-lg"
-            >
-              Every peptide HPLC-verified. Every batch documented. Every milligram clearly specified, uncompromising
-              quality in every peptide pen.
-            </motion.p>
+          <Reveal delay={0.18}>
+            <p className="mt-3 max-w-xl text-[16px] leading-[1.4] text-white/80 text-pretty">
+              HPLC-verified at 99%+. Independently tested. Traceable to the lot. Shipped sealed and
+              cold, with the certificate in the box.
+            </p>
+          </Reveal>
 
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-8%' }}
-              transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
-              className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4"
-            >
-              <CtaLink to="/products" variant="solid-light" arrow>
-                Explore More
+          <Reveal delay={0.26}>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <CtaLink to="/products" variant="accent" arrow>
+                Shop the catalogue
               </CtaLink>
               <CtaLink to="/contact" variant="outline-light">
                 Contact Us
               </CtaLink>
-            </motion.div>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

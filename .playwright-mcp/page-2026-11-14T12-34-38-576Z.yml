@@ -1,0 +1,416 @@
+- generic [ref=e2]:
+  - link "Skip to content" [ref=e3] [cursor=pointer]:
+    - /url: "#main"
+  - status [ref=e4]:
+    - generic [ref=e5]:
+      - generic: Free delivery on research orders over $150
+      - generic [aria-hidden]: Every batch independently assayed by Janoshik Analytical
+      - generic [aria-hidden]: Research use only — not for human consumption
+  - banner [ref=e6]:
+    - generic [ref=e7]:
+      - link "Vyra Health home" [ref=e8] [cursor=pointer]:
+        - /url: /
+        - generic "Vyra Health" [ref=e9]: vyra.
+      - generic [ref=e11]:
+        - link "Cart, empty" [ref=e12] [cursor=pointer]:
+          - /url: /cart
+        - button "Open menu" [ref=e17] [cursor=pointer]
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - region "Research-grade peptides." [ref=e24]:
+        - generic [ref=e26]:
+          - img "Research-grade peptide kits ready for laboratory use" [ref=e29]
+          - tablist "Slideshow" [ref=e30]:
+            - tab "Slide 1" [selected] [ref=e31] [cursor=pointer]
+            - tab "Slide 2" [ref=e32] [cursor=pointer]
+        - generic [ref=e35]:
+          - paragraph [ref=e36]: Research-grade peptides.
+          - heading "Not every standard is written on the box." [level=1] [ref=e37]
+          - paragraph [ref=e38]: Pre-filled research pens, sourced from licensed compounding facilities and assayed batch-by-batch by Janoshik Analytical. Supplied for laboratory R&D only.
+          - generic [ref=e39]:
+            - link "Browse research pens" [ref=e40] [cursor=pointer]:
+              - /url: /shop
+            - link "Our lab team" [ref=e45] [cursor=pointer]:
+              - /url: /doctors
+      - region "Verified by" [ref=e47]:
+        - paragraph [ref=e48]: Verified by
+        - list [ref=e50]:
+          - listitem [ref=e51]: Janoshik Analytical
+          - listitem [ref=e52]: Licensed compounding facilities
+          - listitem [ref=e53]: ≥99% verified purity
+          - listitem [ref=e54]: Batch-fingerprinted
+          - listitem [ref=e55]: Sealed on filling
+          - listitem [ref=e56]: Public certificate per batch
+          - listitem [aria-hidden] [ref=e57]: Janoshik Analytical
+          - listitem [aria-hidden] [ref=e58]: Licensed compounding facilities
+          - listitem [aria-hidden] [ref=e59]: ≥99% verified purity
+          - listitem [aria-hidden] [ref=e60]: Batch-fingerprinted
+          - listitem [aria-hidden] [ref=e61]: Sealed on filling
+          - listitem [aria-hidden] [ref=e62]: Public certificate per batch
+      - region "For the part a spec sheet can't prove." [ref=e63]:
+        - generic [ref=e64]:
+          - heading "For the part a spec sheet can't prove." [level=2] [ref=e65]
+          - paragraph [ref=e66]: Meet the research pens, assayed batch by batch.
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - generic: 40mg Tirzepatide
+            - img "Tirzepatide 40mg (R&D Only) — view 1" [ref=e71]
+            - tablist "Slideshow" [ref=e72]:
+              - tab "Slide 1" [selected] [ref=e73] [cursor=pointer]
+              - tab "Slide 2" [ref=e74] [cursor=pointer]
+              - tab "Slide 3" [ref=e75] [cursor=pointer]
+          - link "Researcher reviewing a batch certificate Most popular Tirzepatide" [ref=e76] [cursor=pointer]:
+            - /url: /product/tirzepatide
+            - img "Researcher reviewing a batch certificate" [ref=e78]
+            - generic [ref=e79]: Most popular
+            - paragraph [ref=e81]: Tirzepatide
+        - paragraph [ref=e83]: Daily-use research format, sealed at a licensed facility. Every batch number resolves to a public Janoshik report.
+      - region "Product details" [ref=e84]:
+        - generic [ref=e85]:
+          - generic [ref=e88]:
+            - paragraph [ref=e89]: Made to spec.
+            - paragraph [ref=e90]: Compounded at licensed facilities.
+          - generic [ref=e93]:
+            - paragraph [ref=e94]: Assayed every batch.
+            - paragraph [ref=e95]: Independently, by Janoshik Analytical.
+          - generic [ref=e98]:
+            - paragraph [ref=e99]: Sealed on filling.
+            - paragraph [ref=e100]: Batch-fingerprinted before it ships.
+          - generic [ref=e103]:
+            - paragraph [ref=e104]: Public certificate.
+            - paragraph [ref=e105]: Linked from every product page.
+          - generic [ref=e108]:
+            - paragraph [ref=e109]: Made to spec.
+            - paragraph [ref=e110]: Compounded at licensed facilities.
+          - generic [ref=e113]:
+            - paragraph [ref=e114]: Assayed every batch.
+            - paragraph [ref=e115]: Independently, by Janoshik Analytical.
+          - generic [ref=e118]:
+            - paragraph [ref=e119]: Sealed on filling.
+            - paragraph [ref=e120]: Batch-fingerprinted before it ships.
+          - generic [ref=e123]:
+            - paragraph [ref=e124]: Public certificate.
+            - paragraph [ref=e125]: Linked from every product page.
+      - region "A catalogue you can verify." [ref=e126]:
+        - generic [ref=e127]:
+          - heading "A catalogue you can verify." [level=2] [ref=e128]
+          - paragraph [ref=e129]: Triple-agonist and recovery compounds, documented end to end.
+        - generic [ref=e130]:
+          - generic [ref=e131]:
+            - generic: 20mg Retatrutide
+            - img "Retatrutide 20mg (R&D Only) — view 1" [ref=e134]
+            - tablist "Slideshow" [ref=e135]:
+              - tab "Slide 1" [selected] [ref=e136] [cursor=pointer]
+              - tab "Slide 2" [ref=e137] [cursor=pointer]
+              - tab "Slide 3" [ref=e138] [cursor=pointer]
+          - link "Sealed research pen on the bench New Retatrutide" [ref=e139] [cursor=pointer]:
+            - /url: /product/retatrutide-20mg
+            - img "Sealed research pen on the bench" [ref=e141]
+            - generic [ref=e142]: New
+            - paragraph [ref=e144]: Retatrutide
+        - paragraph [ref=e146]: Concentration, purity and verified content are published per batch — not supplied on request.
+      - region "Tirzepatide 40mg (R&D Only)" [ref=e147]:
+        - generic [ref=e148]:
+          - generic [ref=e150]:
+            - generic: GLP-1 & GIP dual agonist
+            - img "Tirzepatide 40mg (R&D Only) — view 1" [ref=e153]
+            - tablist "Slideshow" [ref=e154]:
+              - tab "Slide 1" [selected] [ref=e155] [cursor=pointer]
+              - tab "Slide 2" [ref=e156] [cursor=pointer]
+              - tab "Slide 3" [ref=e157] [cursor=pointer]
+          - generic [ref=e158]:
+            - link "Most popular" [ref=e159] [cursor=pointer]:
+              - /url: /product/tirzepatide
+            - paragraph [ref=e160]: Tirzepatide 40mg (R&D Only)
+            - paragraph [ref=e161]: 40mg in a pre-filled research device for controlled laboratory R&D.
+            - generic [ref=e162]:
+              - list [ref=e163]:
+                - listitem [ref=e164]: • 99.85% verified purity
+                - listitem [ref=e165]: • 13.35 mg/mL concentration
+                - listitem [ref=e166]: • 3 mL fill volume
+              - list [ref=e167]:
+                - listitem [ref=e168]: • Janoshik Analytical report
+                - listitem [ref=e169]: • Sealed on filling
+                - listitem [ref=e170]: • Batch TR786PAOS
+            - generic [ref=e171]:
+              - paragraph [ref=e172]:
+                - text: From
+                - strong [ref=e173]: $100
+                - text: per kit
+              - link "Shop Tirzepatide" [ref=e174] [cursor=pointer]:
+                - /url: /product/tirzepatide
+      - region "Research supply has spent too long on trust alone." [ref=e179]:
+        - paragraph [ref=e180]: Vyra supplies research peptides for laboratories that need to know exactly what's in the pen. Every blend is compounded to spec, assayed independently and sealed before it ships — so the number on the label is the number in the device.
+        - generic [ref=e181]:
+          - link "Skin & recovery peptide blend Glow 70mg (R&D Only)" [ref=e182] [cursor=pointer]:
+            - /url: /product/glow
+            - generic [ref=e183]:
+              - generic [ref=e184]: Skin & recovery peptide blend
+              - img "Glow 70mg (R&D Only)" [ref=e185]
+          - generic [ref=e186]:
+            - heading "Research supply has spent too long on trust alone." [level=2] [ref=e189]
+            - paragraph [ref=e190]: "Glow 70mg is a skin and recovery peptide blend in a pre-filled research pen. No reconstitution, no guesswork: each batch carries a public Janoshik Analytical report you can open before you open the box."
+            - link "View Glow 70mg" [ref=e191] [cursor=pointer]:
+              - /url: /product/glow
+      - region "The Glow formula." [ref=e192]:
+        - generic [ref=e193]:
+          - heading "The Glow formula." [level=2] [ref=e194]
+          - paragraph [ref=e195]: Three peptides in one sealed research pen, each quantified on the batch report — 70mg in total across a two-pen kit.
+        - list [ref=e196]:
+          - listitem [ref=e197]:
+            - heading "01. GHK-Cu" [level=3] [ref=e200]
+            - paragraph [ref=e201]: Copper tripeptide studied in skin-remodelling and collagen research. 50mg per kit at 7.59 mg/mL.
+          - listitem [ref=e202]:
+            - heading "02. BPC-157" [level=3] [ref=e205]
+            - paragraph [ref=e206]: Fifteen-amino-acid peptide used in tissue-repair models. 10mg per kit at 2.39 mg/mL.
+          - listitem [ref=e207]:
+            - heading "03. TB-500" [level=3] [ref=e210]
+            - paragraph [ref=e211]: Thymosin β4 fragment used in cell-migration research. 10mg per kit at 1.99 mg/mL.
+          - listitem [ref=e212]:
+            - heading "04. Verified ≥99%" [level=3] [ref=e215]
+            - paragraph [ref=e216]: Batch GL0621XSA assayed by Janoshik Analytical, with the report linked publicly.
+      - region "Not new. Just verified." [ref=e217]:
+        - generic [ref=e219]:
+          - heading "Not new. Just verified." [level=2] [ref=e220]
+          - paragraph [ref=e221]: Peptide research isn't new — what's new is being able to check every batch yourself. We pair licensed compounding with independent assays, so each kit arrives with its purity, concentration and verified content already on the public record.
+          - link "Shop research pens" [ref=e222] [cursor=pointer]:
+            - /url: /shop
+        - img "Researchers reviewing a sealed Vyra research pen" [ref=e228]
+      - region "How we do verified research supply." [ref=e229]:
+        - generic [ref=e230]:
+          - heading "How we do verified research supply." [level=2] [ref=e231]
+          - paragraph [ref=e232]: Three checks between the facility and your bench.
+        - list [ref=e233]:
+          - listitem [ref=e234]:
+            - paragraph [ref=e236]: 01. Made to spec.
+            - paragraph [ref=e237]: Compounded at licensed facilities against a fixed formulation and fill volume.
+          - listitem [ref=e238]:
+            - paragraph [ref=e240]: 02. Assayed every batch.
+            - paragraph [ref=e241]: Independently tested by Janoshik Analytical for purity and verified content.
+          - listitem [ref=e242]:
+            - paragraph [ref=e244]: 03. Sealed and shipped.
+            - paragraph [ref=e245]: Batch-fingerprinted, sealed on filling and linked to its public certificate.
+      - region "Not a vial. Not a powder. A sealed pen." [ref=e246]:
+        - generic [ref=e247]:
+          - generic [ref=e248]:
+            - heading "Not a vial. Not a powder. A sealed pen." [level=2] [ref=e249]
+            - paragraph [ref=e250]: Order. Verify. Store.
+          - generic [ref=e251]:
+            - generic [ref=e252]:
+              - generic [aria-hidden] [ref=e253]: "01"
+              - paragraph [ref=e254]: Pick the compound your project requires.
+            - generic [ref=e255]:
+              - generic [aria-hidden] [ref=e256]: "02"
+              - paragraph [ref=e257]: Open the Janoshik link on the box.
+            - generic [ref=e258]:
+              - generic [aria-hidden] [ref=e259]: "03"
+              - paragraph [ref=e260]: Log the batch and store to spec.
+      - region "Hi, we're Vyra." [ref=e261]:
+        - img "The Vyra lab team" [ref=e263]
+        - generic [ref=e265]:
+          - heading "Hi, we're Vyra." [level=2] [ref=e266]
+          - paragraph [ref=e267]: Research supply built for people who read the certificate before they open the box.
+          - link "Our lab team" [ref=e269] [cursor=pointer]:
+            - /url: /doctors
+      - region "NAD+ 1,000mg" [ref=e274]:
+        - generic [ref=e275]:
+          - generic [ref=e277]:
+            - generic: NAD+ coenzyme
+            - img "NAD+ 1,000mg — view 1" [ref=e280]
+            - tablist "Slideshow" [ref=e281]:
+              - tab "Slide 1" [selected] [ref=e282] [cursor=pointer]
+              - tab "Slide 2" [ref=e283] [cursor=pointer]
+              - tab "Slide 3" [ref=e284] [cursor=pointer]
+          - generic [ref=e285]:
+            - link "New" [ref=e286] [cursor=pointer]:
+              - /url: /product/nad-plus
+            - paragraph [ref=e287]: NAD+ 1,000mg
+            - paragraph [ref=e288]: NAD+ research formulation for laboratory analysis and in-vitro studies.
+            - generic [ref=e289]:
+              - list [ref=e290]:
+                - listitem [ref=e291]: • Pre-filled research device
+                - listitem [ref=e292]: • No reconstitution
+                - listitem [ref=e293]: • Sealed format
+              - list [ref=e294]:
+                - listitem [ref=e295]: • Public batch certificate
+                - listitem [ref=e296]: • Made to specification
+                - listitem [ref=e297]: • In vitro use only
+            - generic [ref=e298]:
+              - paragraph [ref=e299]:
+                - text: From
+                - strong [ref=e300]: $140
+                - text: per kit
+              - link "Shop NAD+" [ref=e301] [cursor=pointer]:
+                - /url: /product/nad-plus
+      - region "Numbers that back the label." [ref=e306]:
+        - generic [ref=e307]:
+          - generic [ref=e308]:
+            - heading "Numbers that back the label." [level=2] [ref=e309]
+            - paragraph [ref=e310]: Every kit, every batch.
+          - generic [ref=e311]:
+            - generic [ref=e312]:
+              - generic [aria-hidden] [ref=e313]: ≥99%
+              - paragraph [ref=e314]: Minimum verified purity across released batches.
+            - generic [ref=e315]:
+              - generic [aria-hidden] [ref=e316]: 100%
+              - paragraph [ref=e317]: Batches with a public Janoshik report.
+            - generic [ref=e318]:
+              - generic [aria-hidden] [ref=e319]: 72 hrs
+              - paragraph [ref=e320]: Typical order processing on every new order.
+      - region "Shop the range." [ref=e321]:
+        - generic [ref=e322]:
+          - generic [ref=e323]:
+            - heading "Shop the range." [level=2] [ref=e324]
+            - paragraph [ref=e325]: Every kit assayed batch by batch, with a public report.
+          - generic [ref=e326]:
+            - link "Most popular Tirzepatide 40mg A 40mg Tirzepatide formulation supplied in a pre-filled research device for controlled laboratory R&D applications. From $100" [ref=e328] [cursor=pointer]:
+              - /url: /product/tirzepatide
+              - generic [ref=e329]: Most popular
+              - generic [ref=e330]:
+                - generic [ref=e331]: Tirzepatide 40mg
+                - generic [ref=e332]: A 40mg Tirzepatide formulation supplied in a pre-filled research device for controlled laboratory R&D applications.
+                - generic [ref=e333]: From $100
+            - link "New Glow 70mg A 70mg Glow formulation supplied in a pre-filled research device for controlled laboratory R&D applications. From $100" [ref=e337] [cursor=pointer]:
+              - /url: /product/glow
+              - generic [ref=e338]: New
+              - generic [ref=e339]:
+                - generic [ref=e340]: Glow 70mg
+                - generic [ref=e341]: A 70mg Glow formulation supplied in a pre-filled research device for controlled laboratory R&D applications.
+                - generic [ref=e342]: From $100
+            - link "New NAD+ 1,000mg NAD+ (Nicotinamide Adenine Dinucleotide) research formulation for laboratory analysis and in vitro studies only. From $140" [ref=e346] [cursor=pointer]:
+              - /url: /product/nad-plus
+              - generic [ref=e347]: New
+              - generic [ref=e348]:
+                - generic [ref=e349]: NAD+ 1,000mg
+                - generic [ref=e350]: NAD+ (Nicotinamide Adenine Dinucleotide) research formulation for laboratory analysis and in vitro studies only.
+                - generic [ref=e351]: From $140
+          - link "Shop all" [ref=e354] [cursor=pointer]:
+            - /url: /shop
+      - region "Heard in the lab." [ref=e359]:
+        - heading "Heard in the lab." [level=2] [ref=e360]
+        - list [ref=e361]:
+          - listitem [ref=e362]:
+            - figure "David L. · Glasgow" [ref=e363]:
+              - generic [aria-hidden] [ref=e364]: “
+              - blockquote [ref=e365]: Ordered a Retatrutide kit for a stability study. Concentration on the certificate lined up exactly with what we assayed in-house.
+              - generic [aria-hidden] [ref=e366]: ”
+          - listitem [ref=e368]:
+            - figure "Aisha K. · Birmingham" [ref=e369]:
+              - generic [aria-hidden] [ref=e370]: “
+              - blockquote [ref=e371]: Straightforward procurement, sealed kits, no vague specs. Exactly what our compliance team wants to see on paperwork.
+              - generic [aria-hidden] [ref=e372]: ”
+          - listitem [ref=e374]:
+            - figure "Tom R. · Cardiff" [ref=e375]:
+              - generic [aria-hidden] [ref=e376]: “
+              - blockquote [ref=e377]: Packaging is clearly labelled research use only and every kit ships with the batch report. Zero ambiguity — that's what we needed.
+              - generic [aria-hidden] [ref=e378]: ”
+      - region "We had a chemist in the family." [ref=e380]:
+        - img "Head of Quality Assurance in the lab" [ref=e382]
+        - generic [ref=e384]:
+          - heading "We had a chemist in the family. Now you do too." [level=2] [ref=e385]
+          - paragraph [ref=e386]: Every incoming batch is fingerprinted and checked against its independent assay before release. Nothing ships without a matching report on file — so the number on the label is the number in the pen, and you can check it yourself.
+          - paragraph [ref=e387]: Frankdelia N. · Head of Quality Assurance
+          - link "How it works" [ref=e389] [cursor=pointer]:
+            - /url: /process
+      - region "Good questions." [ref=e394]:
+        - generic [ref=e395]:
+          - generic [ref=e396]:
+            - heading "Good questions." [level=2] [ref=e397]
+            - paragraph [ref=e398]: We thought these might come up.
+          - generic [ref=e399]:
+            - generic [ref=e400]:
+              - button "Who can order these research kits?" [expanded] [ref=e401] [cursor=pointer]
+              - paragraph [ref=e407]: These products are supplied for laboratory research and in-vitro studies only. They are not medicines and are not for human or veterinary consumption. Purchasers must be 18 or older.
+            - button "How do I order?" [ref=e409] [cursor=pointer]
+            - button "Which research kit should I pick?" [ref=e415] [cursor=pointer]
+            - button "What comes in each kit?" [ref=e421] [cursor=pointer]
+            - button "Do you publish batch data?" [ref=e427] [cursor=pointer]
+            - button "Is this a subscription?" [ref=e433] [cursor=pointer]
+          - link "See all FAQs" [ref=e438] [cursor=pointer]:
+            - /url: /faqs
+      - region "Word of mouth." [ref=e443]:
+        - generic [ref=e444]:
+          - heading "Word of mouth. Quite literally." [level=2] [ref=e445]
+          - paragraph [ref=e446]: Backed by 1,247 verified reviews · 4.8 out of 5.
+        - generic [ref=e447]:
+          - figure "“Documentation is what sold us. Batch fingerprint on the box matches the Janoshik report every time — makes our incoming-goods QC trivial.” Hannah P." [ref=e448]:
+            - img "Hannah P., verified researcher" [ref=e449]
+            - generic [ref=e450]:
+              - generic [ref=e451]: “Documentation is what sold us. Batch fingerprint on the box matches the Janoshik report every time — makes our incoming-goods QC trivial.”
+              - generic [ref=e452]: Hannah P.
+          - figure "“Kits arrive sealed and consistent. The public assay link on every batch beats emailing suppliers for a PDF a week later.” Marcus T." [ref=e455]:
+            - img "Marcus T., verified researcher" [ref=e456]
+            - generic [ref=e457]:
+              - generic [ref=e458]: “Kits arrive sealed and consistent. The public assay link on every batch beats emailing suppliers for a PDF a week later.”
+              - generic [ref=e459]: Marcus T.
+          - figure "“Six months of monthly orders — purity numbers hold within tolerance batch after batch. That kind of consistency is rare in this space.” Priya S." [ref=e462]:
+            - img "Priya S., verified researcher" [ref=e463]
+            - generic [ref=e464]:
+              - generic [ref=e465]: “Six months of monthly orders — purity numbers hold within tolerance batch after batch. That kind of consistency is rare in this space.”
+              - generic [ref=e466]: Priya S.
+      - paragraph [ref=e469]:
+        - strong [ref=e470]: "Research use only:"
+        - text: all products are supplied exclusively for laboratory R&D and in-vitro studies. Not for human or veterinary consumption. Not for diagnosis, prevention or treatment of any condition. Products are not medicines. You must be 18 or older to purchase.
+  - contentinfo [ref=e471]:
+    - generic [ref=e472]:
+      - generic [ref=e473]:
+        - generic [ref=e474]:
+          - navigation "Footer" [ref=e475]:
+            - link "Shop" [ref=e476] [cursor=pointer]:
+              - /url: /shop
+            - link "FAQs" [ref=e477] [cursor=pointer]:
+              - /url: /faqs
+            - link "Our lab team" [ref=e478] [cursor=pointer]:
+              - /url: /doctors
+            - link "Affiliates" [ref=e479] [cursor=pointer]:
+              - /url: /affiliates
+            - link "Contact support" [ref=e480] [cursor=pointer]:
+              - /url: /contact
+            - link "Press" [ref=e481] [cursor=pointer]:
+              - /url: /press-release
+          - generic [ref=e482]:
+            - paragraph [ref=e483]: Follow us
+            - generic [ref=e484]:
+              - link "Instagram" [ref=e485] [cursor=pointer]:
+                - /url: https://instagram.com
+              - link "TikTok" [ref=e488] [cursor=pointer]:
+                - /url: https://tiktok.com
+              - link "LinkedIn" [ref=e491] [cursor=pointer]:
+                - /url: https://linkedin.com
+            - link "help@vyrahealth.example" [ref=e494] [cursor=pointer]:
+              - /url: mailto:help@vyrahealth.example
+        - generic [ref=e495]:
+          - heading "Research notes. Incoming." [level=2] [ref=e496]
+          - paragraph [ref=e497]: Batch drops, storage tips and assay updates. One short email a month — no spam.
+          - generic [ref=e498]:
+            - generic [ref=e499]:
+              - textbox "Email address" [ref=e500]:
+                - /placeholder: Your email
+              - button "Subscribe" [ref=e501] [cursor=pointer]
+            - generic [ref=e502] [cursor=pointer]:
+              - checkbox "I agree to receive research updates." [checked] [ref=e503]
+              - text: I agree to receive research updates.
+      - generic [ref=e504]:
+        - generic [ref=e505]:
+          - heading "Product information" [level=4] [ref=e506]
+          - paragraph [ref=e507]: Vyra supplies research-grade peptide compounds prepared at licensed compounding facilities. Every batch is independently assayed by Janoshik Analytical and the certificate is publicly linked from the product page — batch number, purity, concentration and verified content. Kits are supplied pre-filled and sealed for laboratory R&D use.
+        - generic [ref=e508]:
+          - heading "Research use only & disclaimers" [level=4] [ref=e509]
+          - paragraph [ref=e510]:
+            - strong [ref=e511]: Research use only.
+            - text: All products are supplied exclusively for laboratory R&D and in-vitro studies. Not for human or veterinary consumption. Not medicines. This site is a practice / learning project — a UI reconstruction, not a real supplier. No real orders are processed and no payment is taken. You must be 18 or over to purchase.
+      - generic [aria-hidden] [ref=e512]: vyra.
+      - generic [ref=e513]:
+        - generic [ref=e514]: © 2026 Vyra (practice clone). All rights reserved.
+        - link "Privacy policy" [ref=e515] [cursor=pointer]:
+          - /url: /privacy-policy
+        - link "Terms of service" [ref=e516] [cursor=pointer]:
+          - /url: /terms-of-service
+        - link "Refund policy" [ref=e517] [cursor=pointer]:
+          - /url: /refund-policy
+        - link "Shipping policy" [ref=e518] [cursor=pointer]:
+          - /url: /shipping-policy
+        - generic [ref=e519]: English · USD ($)
+  - generic [ref=e520]:
+    - generic [ref=e521]: Need help? Ask our research team
+    - button "Open chat" [ref=e522] [cursor=pointer]

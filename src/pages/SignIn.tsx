@@ -84,7 +84,7 @@ export default function SignIn() {
         <div className="-mt-1 text-right">
           <Link
             to="/forgot-password"
-            className="text-xs uppercase tracking-[0.22em] text-accent-dark hover:text-accent"
+            className="text-xs uppercase text-ink hover:text-accent"
           >
             Forgot password?
           </Link>
@@ -99,7 +99,7 @@ export default function SignIn() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 rounded-full bg-accent-dark px-7 py-3.5 text-sm font-medium text-bg transition-all hover:bg-accent hover:shadow-[0_20px_40px_-20px_rgba(15,118,110,0.6)] disabled:opacity-70"
+          className="mt-2 rounded-full bg-ink px-7 py-3.5 text-[16px] uppercase text-bg transition-all hover:bg-accent disabled:opacity-70"
         >
           {submitting ? 'Signing in…' : 'Sign in'}
         </button>
@@ -108,7 +108,7 @@ export default function SignIn() {
           New to Jupyter Labs?{' '}
           <Link
             to={`/register${returnTo !== '/' ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
-            className="font-medium text-accent-dark hover:text-accent"
+            className="font-medium text-ink hover:text-accent"
           >
             Create an account
           </Link>

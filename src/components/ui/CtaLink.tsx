@@ -1,9 +1,8 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
-import Magnetic from './Magnetic'
 import { scrollToHash } from '../SmoothScroll'
 
-type Variant = 'solid' | 'outline' | 'solid-light' | 'outline-light'
+type Variant = 'solid' | 'outline' | 'solid-light' | 'outline-light' | 'accent'
 
 interface Props {
   /**
@@ -19,43 +18,88 @@ interface Props {
   children: ReactNode
   variant?: Variant
   className?: string
-  /** Trailing arrow/rule flourish, matching the existing section links. */
+  /** Render the divided arrow cell on the trailing edge. */
   arrow?: boolean
-  /** Skip the magnetic wrapper (e.g. inside an already-animated container). */
+  /**
+   * Retained for call-site compatibility. The previous design wrapped every CTA
+   * in a magnetic cursor-follow; this one does not move buttons at all, so the
+   * flag no longer changes anything.
+   */
   plain?: boolean
 }
 
 /**
- * Shared call-to-action link.
+ * The call-to-action button.
  *
- * The site already had four hand-rolled variations of the same pill button
- * (Navbar "Shop", Products "Shop All" desktop + mobile, Footer
- * "Subscribe"). This centralises that styling so CTAs stay consistent, and
- * routes through react-router so internal navigation never triggers a full
- * browser reload.
+ * Reproduces the reference design's button exactly, which is more involved than
+ * it looks. At rest it is a flat, square, dark block with the label on the left
+ * and an arrow on the right, separated by a 1px rule. On hover the label does
+ * not simply change colour — a full-size inverted panel rolls up from below
+ * while the resting label rolls up and fades out, so the button flips from
+ * dark-on-light to light-on-dark in one vertical motion. The arrow stays put
+ * and re-colours to match whatever panel is now behind it.
+ *
+ * The two labels are stacked absolutely and the container clips them, which is
+ * what makes the roll read as a single mechanical movement rather than two
+ * elements crossfading. Both copies carry the same text, so the button's width
+ * is driven by the wider of the two states and never reflows mid-transition.
  *
  * Accessibility: renders a real <a>/<Link>, so it is focusable and activates on
- * Enter with no extra key handling. The global :focus-visible ring in index.css
- * provides the visible focus state; nothing here removes it.
+ * Enter with no extra key handling. The duplicated label is hidden from the
+ * accessibility tree so screen readers announce the text once. The global
+ * :focus-visible ring in index.css provides the visible focus state.
  */
-const BASE =
-  'group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm tracking-wide transition-colors duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]'
 
-const VARIANTS: Record<Variant, string> = {
-  // Primary — teal pill on light backgrounds.
-  solid: 'bg-accent-dark text-bg hover:bg-accent',
-  // Secondary — outlined teal on light backgrounds.
-  outline: 'border border-accent-dark text-accent-dark hover:bg-accent-dark hover:text-bg',
-  // Primary on dark/photographic backgrounds (hero overlay, CTA section).
-  'solid-light': 'bg-bg text-ink hover:bg-gold hover:text-ink',
-  // Secondary on dark/photographic backgrounds. The translucent scrim +
-  // backdrop-blur is not decoration: white-on-photo contrast varies with
-  // whatever is behind the button, and this guarantees a dark enough backing
-  // for the label to stay legible wherever it lands. Same treatment the hero
-  // headline gets from its drop-shadow, and the same idea as the site's
-  // existing `.glass` utility.
-  'outline-light':
-    'border border-bg/60 bg-ink/25 text-bg backdrop-blur-[2px] hover:border-bg hover:bg-bg hover:text-ink',
+/** Rest state → the panel that rolls in on hover. */
+const VARIANTS: Record<Variant, { rest: string; roll: string; rule: string; ruleHover: string }> = {
+  // Primary — the dark block. Inverts to white on hover.
+  solid: {
+    rest: 'bg-ink text-white',
+    roll: 'bg-white text-ink',
+    rule: 'border-white/20',
+    ruleHover: 'group-hover:border-ink/15',
+  },
+  // Primary on photography — white block that inverts to dark.
+  'solid-light': {
+    rest: 'bg-white text-ink',
+    roll: 'bg-ink text-white',
+    rule: 'border-ink/15',
+    ruleHover: 'group-hover:border-white/20',
+  },
+  // The accent CTA. Used sparingly — one per section at most.
+  accent: {
+    rest: 'bg-accent text-white',
+    roll: 'bg-ink text-white',
+    rule: 'border-white/25',
+    ruleHover: 'group-hover:border-white/20',
+  },
+  // Secondary on light backgrounds — hairline box that fills with ink.
+  outline: {
+    rest: 'bg-transparent text-ink border border-line-strong',
+    roll: 'bg-ink text-white',
+    rule: 'border-ink/15',
+    ruleHover: 'group-hover:border-white/20',
+  },
+  // Secondary on photography — hairline box that fills with white.
+  'outline-light': {
+    rest: 'bg-transparent text-white border border-white/50',
+    roll: 'bg-white text-ink',
+    rule: 'border-white/30',
+    ruleHover: 'group-hover:border-ink/15',
+  },
+}
+
+function Arrow() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M4 10h12M11 5l5 5-5 5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="square"
+      />
+    </svg>
+  )
 }
 
 export default function CtaLink({
@@ -64,22 +108,46 @@ export default function CtaLink({
   variant = 'solid',
   className = '',
   arrow = false,
-  plain = false,
 }: Props) {
   const location = useLocation()
   const navigate = useNavigate()
+  const v = VARIANTS[variant]
 
-  const classes = `${BASE} ${VARIANTS[variant]} ${className}`
+  // h-11 (44px) and the 44px arrow cell are the reference's own measurements.
+  const classes = [
+    'group relative inline-flex h-11 items-stretch overflow-hidden',
+    'text-[16px] leading-none uppercase select-none',
+    'transition-colors duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)]',
+    v.rest,
+    arrow ? 'pr-11' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   const content = (
     <>
-      {children}
+      {/* Resting label — rolls up and fades as the panel takes over. */}
+      <span className="flex items-center px-6 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] group-hover:-translate-y-1/2 group-hover:opacity-0">
+        {children}
+      </span>
+
+      {/* Hover panel — parked a full height below, rolls up to cover. */}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-0 flex translate-y-full items-center px-6 transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] group-hover:translate-y-0 ${v.roll}`}
+      >
+        {children}
+      </span>
+
+      {/* Arrow cell — sits above both panels so it never gets covered, and
+          re-colours to whichever panel is currently behind it. */}
       {arrow && (
         <span
           aria-hidden="true"
-          className="transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
+          className={`absolute inset-y-0 right-0 z-10 grid w-11 place-items-center border-l transition-colors duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] ${v.rule} ${v.ruleHover}`}
         >
-          →
+          <Arrow />
         </span>
       )}
     </>
@@ -90,11 +158,9 @@ export default function CtaLink({
 
   if (isExternal) {
     return (
-      <Wrap plain={plain}>
-        <a href={to} target="_blank" rel="noopener noreferrer" className={classes}>
-          {content}
-        </a>
-      </Wrap>
+      <a href={to} target="_blank" rel="noopener noreferrer" className={classes}>
+        {content}
+      </a>
     )
   }
 
@@ -104,35 +170,27 @@ export default function CtaLink({
     // homepage it falls through to a normal navigation to /#id, which Navbar's
     // hash effect then scrolls to.
     return (
-      <Wrap plain={plain}>
-        <a
-          href={`/${to}`}
-          onClick={(e) => {
-            if (location.pathname !== '/') {
-              e.preventDefault()
-              navigate(`/${to}`)
-              return
-            }
+      <a
+        href={`/${to}`}
+        onClick={(e) => {
+          if (location.pathname !== '/') {
             e.preventDefault()
-            scrollToHash(to)
-          }}
-          className={classes}
-        >
-          {content}
-        </a>
-      </Wrap>
+            navigate(`/${to}`)
+            return
+          }
+          e.preventDefault()
+          scrollToHash(to)
+        }}
+        className={classes}
+      >
+        {content}
+      </a>
     )
   }
 
   return (
-    <Wrap plain={plain}>
-      <Link to={to} className={classes}>
-        {content}
-      </Link>
-    </Wrap>
+    <Link to={to} className={classes}>
+      {content}
+    </Link>
   )
-}
-
-function Wrap({ plain, children }: { plain: boolean; children: ReactNode }) {
-  return plain ? <>{children}</> : <Magnetic className="inline-block">{children}</Magnetic>
 }

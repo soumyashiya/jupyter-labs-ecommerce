@@ -1,0 +1,194 @@
+- generic [ref=f31e2]:
+  - link "Skip to content" [ref=f31e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f31e6]:
+    - generic [ref=f31e8]:
+      - button "Previous announcement" [ref=f31e9]
+      - paragraph [ref=f31e12]:
+        - link "Check the lot number on your device in the batch lookup" [ref=f31e13] [cursor=pointer]:
+          - /url: /#verify
+      - button "Next announcement" [ref=f31e14]
+    - generic [ref=f31e17]:
+      - link "jupyter labs" [ref=f31e18] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f31e19]:
+        - button "Shop" [ref=f31e21]
+        - button "Learn" [ref=f31e24]
+        - button "Support" [ref=f31e27]
+      - generic [ref=f31e29]:
+        - link "Sign in" [ref=f31e31] [cursor=pointer]:
+          - /url: /signin
+        - link "Cart (0 items)" [ref=f31e35] [cursor=pointer]:
+          - /url: /cart
+  - main [ref=f31e40]:
+    - generic [ref=f31e43]:
+      - paragraph [ref=f31e45]: Full Catalogue
+      - heading "Every compound. One standard." [level=1] [ref=f31e46]
+      - paragraph [ref=f31e48]: HPLC-verified research peptides, each batch independently tested and documented to the lot. For laboratory R&D use only.
+    - generic [ref=f31e49]:
+      - heading "Product catalogue" [level=2] [ref=f31e50]
+      - generic [ref=f31e51]:
+        - link "BPC-157 & TB-500 BPC-157 & TB-500 $130 Peptide Blend · Reference Standard 99.2% HPLC purity" [ref=f31e53] [cursor=pointer]:
+          - /url: /products/bpc-157-tb-500
+          - img "BPC-157 & TB-500" [ref=f31e56]
+          - generic [ref=f31e57]:
+            - heading "BPC-157 & TB-500" [level=3] [ref=f31e58]
+            - generic [ref=f31e59]: $130
+          - paragraph [ref=f31e60]: Peptide Blend · Reference Standard
+          - paragraph [ref=f31e61]: 99.2% HPLC purity
+        - link "Retatrutide 20mg Retatrutide 20mg $100 Triple Agonist · GIP/GLP-1/Glucagon 99.3% HPLC purity" [ref=f31e63] [cursor=pointer]:
+          - /url: /products/retatrutide-20mg
+          - img "Retatrutide 20mg" [ref=f31e66]
+          - generic [ref=f31e67]:
+            - heading "Retatrutide 20mg" [level=3] [ref=f31e68]
+            - generic [ref=f31e69]: $100
+          - paragraph [ref=f31e70]: Triple Agonist · GIP/GLP-1/Glucagon
+          - paragraph [ref=f31e71]: 99.3% HPLC purity
+        - link "Retatrutide 40mg Retatrutide 40mg $180 Triple Agonist · GIP/GLP-1/Glucagon 99.4% HPLC purity" [ref=f31e73] [cursor=pointer]:
+          - /url: /products/retatrutide-40mg
+          - img "Retatrutide 40mg" [ref=f31e76]
+          - generic [ref=f31e77]:
+            - heading "Retatrutide 40mg" [level=3] [ref=f31e78]
+            - generic [ref=f31e79]: $180
+          - paragraph [ref=f31e80]: Triple Agonist · GIP/GLP-1/Glucagon
+          - paragraph [ref=f31e81]: 99.4% HPLC purity
+        - link "Tirzepatide 40mg Tirzepatide 40mg $100 Dual Agonist · GLP-1/GIP 99.1% HPLC purity" [ref=f31e83] [cursor=pointer]:
+          - /url: /products/tirzepatide-40mg
+          - img "Tirzepatide 40mg" [ref=f31e86]
+          - generic [ref=f31e87]:
+            - heading "Tirzepatide 40mg" [level=3] [ref=f31e88]
+            - generic [ref=f31e89]: $100
+          - paragraph [ref=f31e90]: Dual Agonist · GLP-1/GIP
+          - paragraph [ref=f31e91]: 99.1% HPLC purity
+        - link "Glow 70mg (GHK-Cu) Glow 70mg (GHK-Cu) $100 Copper Peptide · GHK-Cu 99.5% HPLC purity" [ref=f31e93] [cursor=pointer]:
+          - /url: /products/glow-70mg
+          - img "Glow 70mg (GHK-Cu)" [ref=f31e96]
+          - generic [ref=f31e97]:
+            - heading "Glow 70mg (GHK-Cu)" [level=3] [ref=f31e98]
+            - generic [ref=f31e99]: $100
+          - paragraph [ref=f31e100]: Copper Peptide · GHK-Cu
+          - paragraph [ref=f31e101]: 99.5% HPLC purity
+        - link "NAD+ 1,000mg NAD+ 1,000mg $140 Coenzyme · NAD+ Reference 99.0% HPLC purity" [ref=f31e103] [cursor=pointer]:
+          - /url: /products/nad-plus-1000mg
+          - img "NAD+ 1,000mg" [ref=f31e106]
+          - generic [ref=f31e107]:
+            - heading "NAD+ 1,000mg" [level=3] [ref=f31e108]
+            - generic [ref=f31e109]: $140
+          - paragraph [ref=f31e110]: Coenzyme · NAD+ Reference
+          - paragraph [ref=f31e111]: 99.0% HPLC purity
+    - generic [ref=f31e112]:
+      - heading "Our quality standards" [level=2] [ref=f31e113]
+      - generic [ref=f31e114]:
+        - generic [ref=f31e115]:
+          - paragraph [ref=f31e116]: "01"
+          - heading "Verified Purity" [level=3] [ref=f31e117]
+          - paragraph [ref=f31e118]: Every batch characterized by HPLC — the milligrams on the label are exactly what arrives at your bench.
+        - generic [ref=f31e119]:
+          - paragraph [ref=f31e120]: "02"
+          - heading "Independent Testing" [level=3] [ref=f31e121]
+          - paragraph [ref=f31e122]: Identity and content confirmed by an independent analytical lab (Janoshik) before any batch ships.
+        - generic [ref=f31e123]:
+          - paragraph [ref=f31e124]: "03"
+          - heading "Full Documentation" [level=3] [ref=f31e125]
+          - paragraph [ref=f31e126]: A batch-specific Certificate of Analysis and MSDS accompany every order — traceable to the lot.
+        - generic [ref=f31e127]:
+          - paragraph [ref=f31e128]: "04"
+          - heading "Stability-Grade Supply" [level=3] [ref=f31e129]
+          - paragraph [ref=f31e130]: Sealed, stability-grade packaging protects compound integrity through storage.
+  - contentinfo [ref=f31e131]:
+    - generic [ref=f31e132]:
+      - generic [ref=f31e133]:
+        - generic [ref=f31e134]:
+          - link "jupyter labs" [ref=f31e135] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=f31e136]: Jupyter Labs does not operate on any social media platforms. Please beware of scam accounts claiming to represent us.
+          - heading "Newsletter" [level=3] [ref=f31e137]
+          - paragraph [ref=f31e138]: Research notes, worth opening.
+          - generic [ref=f31e140]:
+            - generic [ref=f31e141]: Your email address
+            - textbox "Your email address" [ref=f31e142]:
+              - /placeholder: Your email
+            - button "Subscribe" [ref=f31e143]
+        - generic [ref=f31e146]:
+          - heading "Catalogue" [level=3] [ref=f31e147]:
+            - button "Catalogue"
+          - list [ref=f31e148]:
+            - listitem [ref=f31e149]:
+              - link "BPC-157 & TB-500" [ref=f31e150] [cursor=pointer]:
+                - /url: /products/bpc-157-tb-500
+            - listitem [ref=f31e151]:
+              - link "Retatrutide 20mg" [ref=f31e152] [cursor=pointer]:
+                - /url: /products/retatrutide-20mg
+            - listitem [ref=f31e153]:
+              - link "Retatrutide 40mg" [ref=f31e154] [cursor=pointer]:
+                - /url: /products/retatrutide-40mg
+            - listitem [ref=f31e155]:
+              - link "Tirzepatide 40mg" [ref=f31e156] [cursor=pointer]:
+                - /url: /products/tirzepatide-40mg
+            - listitem [ref=f31e157]:
+              - link "Glow 70mg (GHK-Cu)" [ref=f31e158] [cursor=pointer]:
+                - /url: /products/glow-70mg
+            - listitem [ref=f31e159]:
+              - link "NAD+ 1,000mg" [ref=f31e160] [cursor=pointer]:
+                - /url: /products/nad-plus-1000mg
+            - listitem [ref=f31e161]:
+              - link "Find your compound" [ref=f31e162] [cursor=pointer]:
+                - /url: /compound-finder
+        - generic [ref=f31e163]:
+          - heading "Company" [level=3] [ref=f31e164]:
+            - button "Company"
+          - list [ref=f31e165]:
+            - listitem [ref=f31e166]:
+              - link "About Us" [ref=f31e167] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f31e168]:
+              - link "Wholesale" [ref=f31e169] [cursor=pointer]:
+                - /url: /wholesale
+            - listitem [ref=f31e170]:
+              - link "Why Us" [ref=f31e171] [cursor=pointer]:
+                - /url: /#why
+            - listitem [ref=f31e172]:
+              - link "Testimonials" [ref=f31e173] [cursor=pointer]:
+                - /url: /#testimonials
+            - listitem [ref=f31e174]:
+              - link "Contact" [ref=f31e175] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=f31e176]:
+              - link "Shop All" [ref=f31e177] [cursor=pointer]:
+                - /url: /products
+        - generic [ref=f31e178]:
+          - heading "Account" [level=3] [ref=f31e179]:
+            - button "Account"
+          - list [ref=f31e180]:
+            - listitem [ref=f31e181]:
+              - link "Cart" [ref=f31e182] [cursor=pointer]:
+                - /url: /cart
+            - listitem [ref=f31e183]:
+              - link "Track Order" [ref=f31e184] [cursor=pointer]:
+                - /url: /track
+            - listitem [ref=f31e185]:
+              - link "Sign In" [ref=f31e186] [cursor=pointer]:
+                - /url: /signin
+            - listitem [ref=f31e187]:
+              - link "Create Account" [ref=f31e188] [cursor=pointer]:
+                - /url: /register
+        - generic [ref=f31e189]:
+          - heading "Legal" [level=3] [ref=f31e190]:
+            - button "Legal"
+          - list [ref=f31e191]:
+            - listitem [ref=f31e192]:
+              - link "Privacy Policy" [ref=f31e193] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=f31e194]:
+              - link "Terms & Conditions" [ref=f31e195] [cursor=pointer]:
+                - /url: /terms-of-service
+      - generic [ref=f31e196]:
+        - paragraph [ref=f31e197]: © 2026 Jupyter Labs. All rights reserved.
+        - generic [ref=f31e198]:
+          - link "Sign in" [ref=f31e199] [cursor=pointer]:
+            - /url: /signin
+          - link "Create account" [ref=f31e200] [cursor=pointer]:
+            - /url: /register
+          - link "Track order" [ref=f31e201] [cursor=pointer]:
+            - /url: /track
+        - paragraph [ref=f31e202]: For research use only · Not for human consumption

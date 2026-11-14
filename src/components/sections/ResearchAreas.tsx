@@ -62,8 +62,18 @@ const LAYOUT = [
 
 const AREAS = RESEARCH_AREAS.map((a, i) => ({ ...a, ...LAYOUT[i] }))
 
-/** Matches --radius-xl2, so the wipe keeps the card's own corner radius. */
-const CARD_RADIUS = '1.75rem'
+/**
+ * The wipe's corner radius, which has to match the card's own.
+ *
+ * Zero, like every other radius in this design. It cannot be dropped from the
+ * clip-path entirely without changing it: GSAP is animating the `inset(…)`
+ * string, and both the start and end values must have the same shape for it to
+ * interpolate, so the `round 0px` term stays and simply resolves square.
+ *
+ * This value also has to be set here rather than inherited: a clip-path is an
+ * inline style, which outranks the unlayered zero-radius reset in index.css.
+ */
+const CARD_RADIUS = '0px'
 
 interface Props {
   /**
@@ -178,7 +188,7 @@ export default function ResearchAreas({ variant = 'page' }: Props = {}) {
               <Link
                 to={a.href}
                 aria-label={`${a.name} — explore research`}
-                className={`group relative block w-full overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-card transition-[transform,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-accent-dark/30 hover:shadow-[0_40px_80px_-30px_rgba(15,118,110,0.35)] ${a.height}`}
+                className={`group relative block w-full overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-bg transition-[transform,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-ink/30 ${a.height}`}
               >
                 {/* Art layer. Scaled past the frame so the drift never exposes an
                     edge, and so the hover zoom has room to run. */}
@@ -221,17 +231,17 @@ export default function ResearchAreas({ variant = 'page' }: Props = {}) {
 
                 {/* Teal wash on hover — the same accent the rest of the page uses
                     to signal an interactive surface. */}
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[88%] bg-gradient-to-t from-accent-dark/40 via-accent-dark/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100 sm:h-[68%]" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[88%] bg-gradient-to-t from-ink/40 via-ink/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100 sm:h-[68%]" />
 
-                <span className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gold transition-transform duration-700 ease-out group-hover:scale-x-100" />
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-700 ease-out group-hover:scale-x-100" />
 
                 <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7">
-                  <h3 className="font-display text-xl font-medium leading-[1.15] tracking-[-0.015em] text-bg lg:text-2xl">
+                  <h3 className="font-display text-xl font-medium leading-[1.15] text-bg lg:text-2xl">
                     {a.name}
                   </h3>
                   <p className="mt-2 max-w-md text-sm leading-[1.5] text-bg/80 text-pretty">{a.desc}</p>
 
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium tracking-wide text-bg">
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-bg">
                     Explore Research
                     <svg
                       width="16"
@@ -251,7 +261,7 @@ export default function ResearchAreas({ variant = 'page' }: Props = {}) {
                     </svg>
                   </span>
 
-                  <span className="mt-4 block h-px w-full origin-left scale-x-0 bg-gold/80 transition-transform duration-700 ease-out group-hover:scale-x-100" />
+                  <span className="mt-4 block h-px w-full origin-left scale-x-0 bg-accent/80 transition-transform duration-700 ease-out group-hover:scale-x-100" />
                 </div>
               </Link>
             </div>

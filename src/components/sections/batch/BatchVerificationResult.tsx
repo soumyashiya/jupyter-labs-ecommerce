@@ -15,9 +15,9 @@ const EASE = [0.16, 1, 0.3, 1] as const
 function Row({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="flex flex-col gap-1 border-t border-line py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-      <dt className="text-xs uppercase tracking-[0.18em] text-muted">{label}</dt>
+      <dt className="text-[14px] uppercase text-muted">{label}</dt>
       <dd
-        className={`text-sm text-ink ${mono ? 'font-display tracking-[0.1em]' : ''} sm:text-right`}
+        className={`text-[16px] text-ink ${mono ? 'font-display' : ''} sm:text-right`}
       >
         {value}
       </dd>
@@ -55,12 +55,12 @@ export default function BatchVerificationResult({ outcome, onReset }: Props) {
         {...rise}
         role="status"
         aria-live="polite"
-        className="overflow-hidden rounded-[1.5rem] border border-accent-dark/25 bg-bg"
+        className="border border-line bg-bg"
       >
-        <div className="flex items-center gap-3.5 border-b border-line bg-accent-dark/[0.06] px-6 py-5">
+        <div className="flex items-center gap-3.5 border-b border-line bg-section px-6 py-5">
           <span
             aria-hidden="true"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent-dark text-bg"
+            className="grid h-8 w-8 shrink-0 place-items-center bg-ink text-white"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <motion.path
@@ -75,7 +75,7 @@ export default function BatchVerificationResult({ outcome, onReset }: Props) {
               />
             </svg>
           </span>
-          <p className="font-display text-sm font-medium uppercase tracking-[0.18em] text-accent-dark">
+          <p className="font-display text-[16px] uppercase text-ink">
             Batch verified
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function BatchVerificationResult({ outcome, onReset }: Props) {
               href={record.certificateUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 text-sm font-medium text-accent-dark transition-colors hover:text-accent"
+              className="group inline-flex items-center gap-2 text-[14px] uppercase text-ink"
             >
               View documentation
               <span
@@ -109,7 +109,7 @@ export default function BatchVerificationResult({ outcome, onReset }: Props) {
               </span>
             </a>
           ) : (
-            <p className="text-sm text-muted">
+            <p className="text-[16px] text-muted">
               No certificate is published for this batch online.
             </p>
           )}
@@ -117,7 +117,7 @@ export default function BatchVerificationResult({ outcome, onReset }: Props) {
           <button
             type="button"
             onClick={onReset}
-            className="text-sm tracking-wide text-muted underline underline-offset-4 transition-colors hover:text-ink"
+            className="link-sweep-on text-[14px] uppercase text-muted"
           >
             Check another batch
           </button>
@@ -136,12 +136,12 @@ export default function BatchVerificationResult({ outcome, onReset }: Props) {
       {...rise}
       role="status"
       aria-live="polite"
-      className="rounded-[1.5rem] border border-line bg-bg px-6 py-6"
+      className="border border-line bg-bg px-6 py-6"
     >
       <div className="flex items-start gap-3.5">
         <span
           aria-hidden="true"
-          className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-section text-muted"
+          className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center border border-line bg-section text-muted"
         >
           <svg
             width="16"
@@ -168,10 +168,10 @@ export default function BatchVerificationResult({ outcome, onReset }: Props) {
         </span>
 
         <div className="flex-1">
-          <p className="font-display text-base font-medium text-ink">
+          <p className="font-display text-[17px] uppercase text-ink">
             {isNotFound ? 'Batch not found' : 'Verification unavailable'}
           </p>
-          <p className="mt-2 text-sm leading-[1.55] text-muted text-pretty">
+          <p className="mt-2 text-[16px] leading-[1.4] text-muted text-pretty">
             {isNotFound
               ? 'Please check the batch number and try again. It is printed on the carton and on the pen label.'
               : outcome.message}
@@ -181,13 +181,13 @@ export default function BatchVerificationResult({ outcome, onReset }: Props) {
             <button
               type="button"
               onClick={onReset}
-              className="rounded-full border border-accent-dark px-5 py-2.5 text-sm tracking-wide text-accent-dark transition-colors duration-500 hover:bg-accent-dark hover:text-bg"
+              className="inline-flex h-11 items-center border border-line-strong px-6 text-[16px] uppercase leading-none text-ink transition-colors duration-300 hover:bg-accent hover:text-white"
             >
               Try again
             </button>
             <Link
               to="/contact"
-              className="text-sm text-muted underline underline-offset-4 transition-colors hover:text-ink"
+              className="link-sweep-on text-[14px] uppercase text-muted"
             >
               Request documentation
             </Link>

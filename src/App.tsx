@@ -1,14 +1,10 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
-import { ScrollTrigger } from './lib/gsap'
+import { Suspense, lazy, useCallback } from 'react'
 import { useSeo, SITE_URL } from './lib/useSeo'
 import { FAQS } from './lib/content'
 
 import SmoothScroll from './components/SmoothScroll'
 import Preloader from './components/Preloader'
-import Cursor from './components/Cursor'
 import Navbar from './components/Navbar'
-import ScrollProgress from './components/ScrollProgress'
-import Botanicals from './components/Botanicals'
 
 import Hero from './components/sections/Hero'
 
@@ -18,9 +14,11 @@ const BelowFold = lazy(() => import('./components/BelowFold'))
 const Footer = lazy(() => import('./components/sections/Footer'))
 
 function App() {
-  const [ready, setReady] = useState(false)
-  // Stable identity — Preloader holds this across its rAF sweep.
-  const handleIntroDone = useCallback(() => setReady(true), [])
+  // Preloader calls this when its curtain finishes lifting. Nothing on the page
+  // is gated on it any more — it is kept because Preloader requires the
+  // callback, and because it is the natural hook if anything ever does need to
+  // wait for the intro.
+  const handleIntroDone = useCallback(() => {}, [])
 
   useSeo({
     title: 'HPLC-Verified Research Peptides | Jupyter Labs',
@@ -41,22 +39,21 @@ function App() {
     },
   })
 
-  // The below-fold chunk mounts after the hero paints, so ScrollTrigger has to
-  // re-measure once that content is in the DOM — otherwise every scroll-linked
-  // animation past the hero is pinned to stale offsets.
-  useEffect(() => {
-    if (!ready) return
-    const id = setTimeout(() => ScrollTrigger.refresh(), 200)
-    return () => clearTimeout(id)
-  }, [ready])
+  // No ScrollTrigger.refresh() here any more. The homepage used to pin and
+  // scrub two sections, which had to be re-measured whenever the lazy chunk
+  // mounted, the webfont swapped or an image decoded. Every reveal on the page
+  // is now a CSS animation started by an IntersectionObserver, and neither of
+  // those holds a cached offset that can go stale.
 
   return (
     <>
+      {/* The custom cursor, the scroll-progress bar and the drifting botanical
+          layer have all been removed. Each belonged to the previous visual
+          language; this design uses the system cursor, marks scroll position
+          only inside carousels, and never decorates a surface it is not
+          actively using. The component files are left in place, unimported. */}
       <Preloader onDone={handleIntroDone} />
       <SmoothScroll />
-      <Cursor />
-      <ScrollProgress />
-      <Botanicals />
       <Navbar />
 
       <main id="main-content" className="relative z-10">

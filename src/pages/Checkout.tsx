@@ -218,7 +218,7 @@ export default function Checkout() {
   }
 
   const inputCls =
-    'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-accent-dark focus:outline-none'
+    'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:outline-none'
 
   return (
     <>
@@ -226,9 +226,9 @@ export default function Checkout() {
       <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
         <div className="container-x pb-16">
           <div className="border-b border-line pb-8">
-            <p className="text-[0.65rem] uppercase tracking-[0.28em] text-accent-dark">Checkout</p>
-            <h1 className="mt-2 font-display text-4xl tracking-[-0.02em] text-ink lg:text-5xl">Complete your order</h1>
-            <Link to="/cart" className="mt-3 inline-block text-sm text-accent-dark hover:text-accent">
+            <p className="text-[0.71rem] uppercase text-ink">Checkout</p>
+            <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">Complete your order</h1>
+            <Link to="/cart" className="mt-3 inline-block text-sm text-ink hover:text-accent">
               ← Back to cart
             </Link>
           </div>
@@ -287,7 +287,7 @@ export default function Checkout() {
                       <div className="h-full w-full overflow-hidden rounded-xl border border-line bg-bg">
                         <img src={product.image} alt={product.name} className="h-full w-full object-contain p-1.5" />
                       </div>
-                      <span className="absolute -right-2 -top-2 z-10 grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-ink px-1 text-[0.65rem] font-semibold text-bg shadow-sm ring-2 ring-bg">
+                      <span className="absolute -right-2 -top-2 z-10 grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-ink px-1 text-[0.71rem] text-bg ring-2 ring-bg uppercase">
                         {qty}
                       </span>
                     </div>
@@ -302,12 +302,12 @@ export default function Checkout() {
 
               <div className="mt-5">
                 {promo ? (
-                  <div className="flex items-center justify-between rounded-2xl border border-accent-dark/30 bg-bg px-4 py-3 text-sm">
+                  <div className="flex items-center justify-between rounded-2xl border border-ink/30 bg-bg px-4 py-3 text-sm">
                     <span className="text-ink">
                       <span className="font-medium">{promo.code}</span>{' '}
                       <span className="text-muted">· {promo.percent}% off</span>
                     </span>
-                    <button type="button" onClick={clearPromo} className="text-xs uppercase tracking-[0.2em] text-muted hover:text-accent-dark">
+                    <button type="button" onClick={clearPromo} className="text-xs uppercase text-muted hover:text-ink">
                       Remove
                     </button>
                   </div>
@@ -324,14 +324,14 @@ export default function Checkout() {
                       type="button"
                       onClick={applyPromo}
                       disabled={promoBusy}
-                      className="rounded-2xl border border-line bg-bg px-5 text-sm text-ink transition-colors hover:border-accent-dark/40 disabled:opacity-60"
+                      className="rounded-2xl border border-line bg-bg px-5 text-sm text-ink transition-colors hover:border-ink/40 disabled:opacity-60"
                     >
                       {promoBusy ? '…' : 'Apply'}
                     </button>
                   </div>
                 )}
                 {promoMsg && (
-                  <p className={`mt-2 text-xs ${promoMsg.tone === 'ok' ? 'text-accent-dark' : 'text-red-600'}`}>
+                  <p className={`mt-2 text-xs ${promoMsg.tone === 'ok' ? 'text-ink' : 'text-red-600'}`}>
                     {promoMsg.text}
                   </p>
                 )}
@@ -345,7 +345,7 @@ export default function Checkout() {
                 {discount > 0 && (
                   <div className="flex justify-between">
                     <dt className="text-muted">Discount</dt>
-                    <dd className="text-accent-dark">−{formatPrice(discount)}</dd>
+                    <dd className="text-ink">−{formatPrice(discount)}</dd>
                   </div>
                 )}
                 <div className="my-4 h-px bg-line" />
@@ -364,15 +364,15 @@ export default function Checkout() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-7 w-full rounded-full bg-accent-dark py-3.5 text-sm font-medium text-bg transition-all hover:bg-accent hover:shadow-[0_20px_40px_-20px_rgba(15,118,110,0.6)] disabled:opacity-70"
+                className="mt-7 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-bg transition-all hover:bg-accent disabled:opacity-70"
               >
                 {submitting ? 'Placing order…' : 'Place Order'}
               </button>
-              <p className="mt-3 text-center text-[0.7rem] leading-relaxed text-muted">
+              <p className="mt-3 text-center text-[0.76rem] leading-relaxed text-muted">
                 By placing this order you confirm these products are for laboratory research use only — not for human or
                 veterinary use.
               </p>
-              <Link to="/cart" className="mt-4 block text-center text-sm text-accent-dark hover:text-accent">
+              <Link to="/cart" className="mt-4 block text-center text-sm text-ink hover:text-accent">
                 Back to cart
               </Link>
             </aside>
@@ -389,7 +389,7 @@ export default function Checkout() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/40 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/40 p-4"
             onClick={closeAndGoHome}
           >
             <motion.div
@@ -398,14 +398,14 @@ export default function Checkout() {
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md overflow-hidden rounded-[var(--radius-xl2)] bg-bg p-8 text-center shadow-[0_40px_80px_-20px_rgba(15,118,110,0.35)]"
+              className="relative w-full max-w-md overflow-hidden rounded-[var(--radius-xl2)] bg-bg p-8 text-center"
             >
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-accent-dark text-bg">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-ink text-bg">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12l5 5L20 7" />
                 </svg>
               </div>
-              <h3 className="mt-6 font-display text-2xl tracking-[-0.02em] text-ink">Order placed</h3>
+              <h3 className="mt-6 font-display text-2xl text-ink">Order placed</h3>
               <p className="mt-2 text-sm text-muted">
                 Thanks {form.firstName || 'researcher'} — we've received your order.{' '}
                 {confirmedOrder.emailStatus === 'sending' && (
@@ -431,8 +431,8 @@ export default function Checkout() {
                   role="alert"
                   className="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-left text-xs text-amber-800"
                 >
-                  <p className="font-semibold uppercase tracking-[0.2em]">Confirmation email pending</p>
-                  <p className="mt-2 text-[0.75rem] leading-relaxed">
+                  <p className="font-medium uppercase">Confirmation email pending</p>
+                  <p className="mt-2 text-[0.82rem] leading-relaxed">
                     We couldn't send the confirmation to{' '}
                     <span className="font-medium">{confirmedOrder.email}</span> right now. Please save
                     your order number below and contact{' '}
@@ -449,7 +449,7 @@ export default function Checkout() {
               )}
 
               <div className="mt-6 rounded-2xl border border-line bg-section p-4 text-left">
-                <div className="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-muted">
+                <div className="flex items-center justify-between text-xs uppercase text-muted">
                   <span>Order #</span>
                   <span className="text-ink">{confirmedOrder.orderNumber}</span>
                 </div>
@@ -462,12 +462,12 @@ export default function Checkout() {
               <button
                 type="button"
                 onClick={closeAndGoHome}
-                className="mt-7 w-full rounded-full bg-accent-dark py-3.5 text-sm font-medium text-bg transition-colors hover:bg-accent"
+                className="mt-7 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-bg transition-colors hover:bg-accent"
               >
                 Continue shopping
               </button>
 
-              <p className="mt-5 text-[0.65rem] uppercase tracking-[0.22em] text-muted">
+              <p className="mt-5 text-[0.71rem] uppercase text-muted">
                 For laboratory R&D use only
               </p>
             </motion.div>

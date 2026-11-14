@@ -1,0 +1,302 @@
+- generic [ref=e2]:
+  - link "Skip to content" [ref=e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e6]:
+    - button "Close" [ref=e7]
+    - dialog "Authorised reseller of Alluvi Healthcare peptide pens." [ref=e8]:
+      - img "A researcher with an ALLUVI CJC-1295 carton and pre-filled pen" [ref=e10]
+      - generic [ref=e12]:
+        - paragraph [ref=e15]: Official partner
+        - paragraph [ref=e16]: Alluvi® Healthcare
+        - heading "Authorised reseller of Alluvi Healthcare peptide pens." [level=2] [ref=e17]
+        - paragraph [ref=e18]: Every pen on this site is a genuine Alluvi Healthcare kit, supplied through our authorised partnership, batch-verified by Janoshik Analytical and shipped sealed and cold.
+        - list [ref=e19]:
+          - listitem [ref=e20]: Genuine Alluvi batches
+          - listitem [ref=e24]: Janoshik verified
+        - generic [ref=e28]:
+          - link "Shop the range" [ref=e29] [cursor=pointer]:
+            - /url: /products
+            - generic [aria-hidden] [ref=e31]: Shop the range
+          - link "Verify a batch" [ref=e35] [cursor=pointer]:
+            - /url: /#verify
+            - generic [aria-hidden] [ref=e37]: Verify a batch
+        - paragraph [ref=e38]: For research use only — not for human or veterinary use.
+      - button "Close" [ref=e39]
+  - banner [ref=e42]:
+    - generic [ref=e44]:
+      - button "Previous announcement" [ref=e45]
+      - paragraph [ref=e48]:
+        - link "UK orders typically arrive the next working day after dispatch" [ref=e296] [cursor=pointer]:
+          - /url: /shipping-policy
+      - button "Next announcement" [ref=e50]
+    - generic [ref=e53]:
+      - link "jupyter labs" [ref=e54] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=e55]:
+        - button "Shop" [ref=e57]
+        - button "Learn" [ref=e60]
+        - button "Support" [ref=e63]
+      - generic [ref=e65]:
+        - link "Sign in" [ref=e67] [cursor=pointer]:
+          - /url: /signin
+        - link "Cart (0 items)" [ref=e71] [cursor=pointer]:
+          - /url: /cart
+  - main [ref=e76]:
+    - generic [ref=e77]:
+      - navigation [ref=e78]:
+        - link "Home" [ref=e79] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e80]: /
+        - link "Shop" [ref=e81] [cursor=pointer]:
+          - /url: /#products
+        - generic [ref=e82]: /
+        - generic [ref=e83]: Tirzepatide 40mg
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - generic [ref=e86]:
+            - img "Tirzepatide 40mg" [ref=e87]
+            - generic [ref=e88]: GLP-1 / GIP
+          - generic [ref=e89]:
+            - button "View image 1" [ref=e90]
+            - button "View image 2" [ref=e91]
+            - button "View image 3" [ref=e92]
+        - generic [ref=e93]:
+          - paragraph [ref=e94]: Compound Analysis
+          - heading "Tirzepatide scientific studies" [level=1] [ref=e95]
+          - paragraph [ref=e96]: $100
+          - paragraph [ref=e97]: Tirzepatide 40mg (4 × 10mg) pre-filled into an Alluvi research device. Characterized as a dual receptor agonist of GLP-1 (glucagon-like peptide-1) and GIP (glucose-dependent insulinotropic polypeptide), and widely used as a reference compound in in-vitro metabolic-pharmacology and receptor-signalling models. For laboratory research use only — not for human or veterinary use.
+          - paragraph [ref=e103]: For research purposes only. Not intended for human or veterinary use. Not intended to diagnose, treat, cure, or prevent any disease. Supplied strictly for laboratory and analytical research conducted by qualified professionals.
+          - button "View Janoshik Analytical Report" [ref=e104]
+          - generic [ref=e108]:
+            - paragraph [ref=e109]: Janoshik Third-Party Lab Analysis
+            - paragraph [ref=e110]: Independently tested and verified by Janoshik Analytical
+            - generic [ref=e111]:
+              - generic [ref=e112]:
+                - paragraph [ref=e113]: Assay ID
+                - paragraph [ref=e114]: "147174"
+              - generic [ref=e115]:
+                - paragraph [ref=e116]: Fill Volume
+                - paragraph [ref=e117]: 2.4 mL
+              - generic [ref=e118]:
+                - paragraph [ref=e119]: Purity
+                - paragraph [ref=e120]: 99.858%
+            - generic [ref=e121]:
+              - generic [ref=e122]:
+                - paragraph [ref=e123]: Compound
+                - paragraph [ref=e124]: Tirzepatide
+              - generic [ref=e125]:
+                - paragraph [ref=e126]: Sequence
+                - paragraph [ref=e127]: C225H348N48O68
+              - generic [ref=e128]:
+                - paragraph [ref=e129]: Total Content
+                - paragraph [ref=e130]: 32.04 mg verified
+            - paragraph [ref=e131]: Concentration is measured per mL; combined content reflects the total quantity across the dispenser barrel (13.35 mg/mL).
+          - generic [ref=e132]:
+            - generic [ref=e133]:
+              - button "Package Contents" [ref=e134]
+              - button "Storage Logic" [ref=e135]
+            - generic [ref=e136]:
+              - paragraph [ref=e137]: "Each Tirzepatide 40mg research kit includes:"
+              - list [ref=e138]:
+                - listitem [ref=e139]:
+                  - generic [ref=e141]: Pre-filled research device · 40mg total (4 × 10mg)
+                - listitem [ref=e142]:
+                  - generic [ref=e144]: Batch-specific Janoshik Certificate of Analysis
+                - listitem [ref=e145]:
+                  - generic [ref=e147]: Material Safety Data Sheet (MSDS)
+                - listitem [ref=e148]:
+                  - generic [ref=e150]: Reconstitution & storage guidelines
+                - listitem [ref=e151]:
+                  - generic [ref=e153]: Research information sheet
+          - generic [ref=e154]:
+            - generic [ref=e155]:
+              - button "Decrease quantity" [ref=e156]: −
+              - generic [ref=e157]: "1"
+              - button "Increase quantity" [ref=e158]: +
+            - button "Add to Cart" [ref=e159]
+          - paragraph [ref=e160]: For research purposes only. Not intended for human or veterinary use. Not intended to diagnose, treat, cure, or prevent any disease. Products are supplied strictly for laboratory and analytical research conducted by qualified professionals.
+      - generic [ref=e161]:
+        - generic [ref=e162]:
+          - generic [ref=e163]:
+            - heading "Continue Your Research" [level=2] [ref=e164]
+            - paragraph [ref=e165]: Handpicked research kits that pair well with Tirzepatide 40mg.
+          - link "View all →" [ref=e166] [cursor=pointer]:
+            - /url: /#products
+        - generic [ref=e167]:
+          - link [ref=e168] [cursor=pointer]:
+            - /url: /products/bpc-157-tb-500
+            - img "BPC-157 & TB-500" [ref=e170]
+            - generic [ref=e171]:
+              - paragraph [ref=e172]: Compound
+              - heading "BPC-157 & TB-500" [level=3] [ref=e173]
+              - paragraph [ref=e174]: $130
+          - link [ref=e175] [cursor=pointer]:
+            - /url: /products/retatrutide-20mg
+            - img "Retatrutide 20mg" [ref=e177]
+            - generic [ref=e178]:
+              - paragraph [ref=e179]: Compound
+              - heading "Retatrutide 20mg" [level=3] [ref=e180]
+              - paragraph [ref=e181]: $100
+          - link [ref=e182] [cursor=pointer]:
+            - /url: /products/retatrutide-40mg
+            - img "Retatrutide 40mg" [ref=e184]
+            - generic [ref=e185]:
+              - paragraph [ref=e186]: Compound
+              - heading "Retatrutide 40mg" [level=3] [ref=e187]
+              - paragraph [ref=e188]: $180
+      - generic [ref=e189]:
+        - paragraph [ref=e190]: Compliance Notice
+        - paragraph [ref=e191]: FOR RESEARCH PURPOSES ONLY. Not intended for human or veterinary use. Not intended to diagnose, treat, cure, or prevent any disease. Products are supplied strictly for laboratory and analytical research conducted by qualified professionals. Nothing on this page constitutes medical, therapeutic or usage guidance.
+  - dialog "Janoshik Certificate of Analysis — Tirzepatide 40mg" [ref=e297]:
+    - generic [ref=e298]:
+      - generic [ref=e299]:
+        - generic [ref=e300]:
+          - paragraph [ref=e301]: Janoshik Analytical
+          - paragraph [ref=e302]: Certificate of Analysis
+        - generic [ref=e303]:
+          - link "Verify on Janoshik →" [ref=e304] [cursor=pointer]:
+            - /url: https://verify.janoshik.com/tests/147174-ALLUVI_TIRZEPATIDE_40MG_KIT_T5MBWRAYD4HN
+          - button "Close certificate" [ref=e305]
+      - generic [ref=e309]:
+        - paragraph [ref=e310]: Specimen
+        - heading "Tirzepatide 40mg" [level=2] [ref=e311]
+        - generic [ref=e312]:
+          - generic [ref=e313]:
+            - term [ref=e314]: Batch No.
+            - definition [ref=e316]: TR786PAOS
+          - generic [ref=e317]:
+            - term [ref=e318]: Task ID
+            - definition [ref=e320]: "147174"
+          - generic [ref=e321]:
+            - term [ref=e322]: Fill Volume
+            - definition [ref=e324]: 2.4 mL
+          - generic [ref=e325]:
+            - term [ref=e326]: Test Date
+            - definition [ref=e328]: 20 Apr 2026
+          - generic [ref=e329]:
+            - term [ref=e330]: Purity
+            - definition [ref=e332]:
+              - text: 99.858%
+              - generic "Passed" [ref=e333]: ✓
+        - generic [ref=e334]:
+          - generic [ref=e335]:
+            - paragraph [ref=e336]: Compound
+            - paragraph [ref=e337]: Concentration
+            - paragraph [ref=e338]: Verified Content
+          - generic [ref=e339]:
+            - paragraph [ref=e340]: Tirzepatide
+            - paragraph [ref=e341]: 13.35 mg/mL
+            - paragraph [ref=e342]: 32.04 mg verified
+      - generic [ref=e343]:
+        - paragraph [ref=e344]: Exhibit A · Full Janoshik Report
+        - img "Janoshik Certificate of Analysis — Tirzepatide 40mg" [ref=e345]
+        - generic [ref=e346]:
+          - paragraph [ref=e347]: Exhibit B · Sample as received · Batch TR786PAOS
+          - generic [ref=e348]:
+            - link "Open Janoshik sample photo 1" [ref=e349] [cursor=pointer]:
+              - /url: /images/certificates/alluvi-tirzepatide-40mg-sample-1.jpg
+              - img "Janoshik sample photo 1 — Tirzepatide 40mg" [ref=e350]
+            - link "Open Janoshik sample photo 2" [ref=e351] [cursor=pointer]:
+              - /url: /images/certificates/alluvi-tirzepatide-40mg-sample-2.jpg
+              - img "Janoshik sample photo 2 — Tirzepatide 40mg" [ref=e352]
+            - link "Open Janoshik sample photo 3" [ref=e353] [cursor=pointer]:
+              - /url: /images/certificates/alluvi-tirzepatide-40mg-sample-3.jpg
+              - img "Janoshik sample photo 3 — Tirzepatide 40mg" [ref=e354]
+      - generic [ref=e355]: Issued by Janoshik Analytical · Document is batch-specific
+  - contentinfo [ref=e224]:
+    - generic [ref=e225]:
+      - generic [ref=e226]:
+        - generic [ref=e227]:
+          - link "jupyter labs" [ref=e228] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=e229]: Jupyter Labs does not operate on any social media platforms. Please beware of scam accounts claiming to represent us.
+          - heading "Newsletter" [level=3] [ref=e230]
+          - paragraph [ref=e231]: Research notes, worth opening.
+          - generic [ref=e233]:
+            - generic [ref=e234]: Your email address
+            - textbox "Your email address" [ref=e235]:
+              - /placeholder: Your email
+            - button "Subscribe" [ref=e236]
+        - generic [ref=e239]:
+          - heading "Catalogue" [level=3] [ref=e240]:
+            - button "Catalogue"
+          - list [ref=e241]:
+            - listitem [ref=e242]:
+              - link "BPC-157 & TB-500" [ref=e243] [cursor=pointer]:
+                - /url: /products/bpc-157-tb-500
+            - listitem [ref=e244]:
+              - link "Retatrutide 20mg" [ref=e245] [cursor=pointer]:
+                - /url: /products/retatrutide-20mg
+            - listitem [ref=e246]:
+              - link "Retatrutide 40mg" [ref=e247] [cursor=pointer]:
+                - /url: /products/retatrutide-40mg
+            - listitem [ref=e248]:
+              - link "Tirzepatide 40mg" [ref=e249] [cursor=pointer]:
+                - /url: /products/tirzepatide-40mg
+            - listitem [ref=e250]:
+              - link "Glow 70mg (GHK-Cu)" [ref=e251] [cursor=pointer]:
+                - /url: /products/glow-70mg
+            - listitem [ref=e252]:
+              - link "NAD+ 1,000mg" [ref=e253] [cursor=pointer]:
+                - /url: /products/nad-plus-1000mg
+            - listitem [ref=e254]:
+              - link "Find your compound" [ref=e255] [cursor=pointer]:
+                - /url: /compound-finder
+        - generic [ref=e256]:
+          - heading "Company" [level=3] [ref=e257]:
+            - button "Company"
+          - list [ref=e258]:
+            - listitem [ref=e259]:
+              - link "About Us" [ref=e260] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e261]:
+              - link "Wholesale" [ref=e262] [cursor=pointer]:
+                - /url: /wholesale
+            - listitem [ref=e263]:
+              - link "Why Us" [ref=e264] [cursor=pointer]:
+                - /url: /#why
+            - listitem [ref=e265]:
+              - link "Testimonials" [ref=e266] [cursor=pointer]:
+                - /url: /#testimonials
+            - listitem [ref=e267]:
+              - link "Contact" [ref=e268] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e269]:
+              - link "Shop All" [ref=e270] [cursor=pointer]:
+                - /url: /products
+        - generic [ref=e271]:
+          - heading "Account" [level=3] [ref=e272]:
+            - button "Account"
+          - list [ref=e273]:
+            - listitem [ref=e274]:
+              - link "Cart" [ref=e275] [cursor=pointer]:
+                - /url: /cart
+            - listitem [ref=e276]:
+              - link "Track Order" [ref=e277] [cursor=pointer]:
+                - /url: /track
+            - listitem [ref=e278]:
+              - link "Sign In" [ref=e279] [cursor=pointer]:
+                - /url: /signin
+            - listitem [ref=e280]:
+              - link "Create Account" [ref=e281] [cursor=pointer]:
+                - /url: /register
+        - generic [ref=e282]:
+          - heading "Legal" [level=3] [ref=e283]:
+            - button "Legal"
+          - list [ref=e284]:
+            - listitem [ref=e285]:
+              - link "Privacy Policy" [ref=e286] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=e287]:
+              - link "Terms & Conditions" [ref=e288] [cursor=pointer]:
+                - /url: /terms-of-service
+      - generic [ref=e289]:
+        - paragraph [ref=e290]: © 2026 Jupyter Labs. All rights reserved.
+        - generic [ref=e291]:
+          - link "Sign in" [ref=e292] [cursor=pointer]:
+            - /url: /signin
+          - link "Create account" [ref=e293] [cursor=pointer]:
+            - /url: /register
+          - link "Track order" [ref=e294] [cursor=pointer]:
+            - /url: /track
+        - paragraph [ref=e295]: For research use only · Not for human consumption

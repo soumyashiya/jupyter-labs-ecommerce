@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import SplitReveal from '../ui/SplitReveal'
-import Magnetic from '../ui/Magnetic'
 import SocialLinks from '../ui/SocialLinks'
 import { SOCIALS_CONFIGURED } from '../../lib/social'
 import { newsletterService } from '../../services/newsletter.service'
@@ -55,6 +53,20 @@ const COLS: { h: string; links: FooterLink[] }[] = [
   },
 ]
 
+/**
+ * The footer.
+ *
+ * The second of only two places on the site that carry the full pink → purple
+ * gradient, and the larger of the two — it is what the page lands on, so it is
+ * deliberately the loudest block on it. Everything inside inverts to white:
+ * rules become white at 20%, inputs are a hairline box with a transparent
+ * fill, and the only solid shape is the newsletter's submit cell.
+ *
+ * The link columns are columns on desktop and accordions below `lg`, which is
+ * the one responsive behaviour this footer genuinely needs — four stacked
+ * lists of six links each would otherwise make the footer taller than the
+ * viewport on a phone.
+ */
 export default function Footer() {
   const { isAuthenticated, user, logout } = useAuth()
   const navigate = useNavigate()
@@ -62,6 +74,8 @@ export default function Footer() {
   const [website, setWebsite] = useState('') // honeypot
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null)
+  /** Heading of the expanded mobile accordion, or null. */
+  const [openCol, setOpenCol] = useState<string | null>(null)
 
   async function onSubscribe(e: React.FormEvent) {
     e.preventDefault()
@@ -91,78 +105,27 @@ export default function Footer() {
   }
 
   return (
-    <footer id="contact" className="relative overflow-hidden bg-bg pt-16">
-      <div className="container-x">
-        {/* Newsletter */}
-        <div className="grid gap-10 border-b border-line pb-16 lg:grid-cols-2 lg:items-end">
-          <div>
-            <p className="eyebrow mb-5">Join the lab</p>
-            <SplitReveal as="h2" mode="lines" className="type-section font-display font-medium leading-[1.08] tracking-[-0.015em] text-ink">
-              {'Research notes, worth\nopening.'}
-            </SplitReveal>
-          </div>
-          <div className="flex flex-col gap-2">
-            <form
-              onSubmit={onSubscribe}
-              className="flex flex-col gap-2 rounded-3xl border border-line bg-card p-2 sm:flex-row sm:items-center sm:gap-3 sm:rounded-full sm:pl-6"
-            >
-              <input
-                type="email"
-                required
-                placeholder="Your email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={busy}
-                className="w-full bg-transparent px-4 py-3 text-ink outline-none placeholder:text-muted/70 disabled:opacity-60 sm:px-0 sm:py-0"
-              />
-              {/* Honeypot — must stay empty */}
-              <input
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-                className="hidden"
-                aria-hidden="true"
-              />
-              <Magnetic className="w-full sm:w-auto sm:shrink-0">
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="w-full rounded-full bg-accent-dark px-7 py-3 text-sm text-bg transition-colors hover:bg-accent disabled:opacity-70"
-                >
-                  {busy ? 'Subscribing…' : 'Subscribe'}
-                </button>
-              </Magnetic>
-            </form>
-            {msg && (
-              <p className={`pl-6 text-xs ${msg.tone === 'ok' ? 'text-accent-dark' : 'text-red-600'}`}>
-                {msg.text}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Links */}
-        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(4,1fr)]">
-          <div>
+    <footer id="contact" className="grad-footer relative text-white">
+      <div className="container-x pb-10 pt-14 lg:pb-12 lg:pt-20">
+        {/* No row gap below lg. The link columns are accordions there, and each
+            already carries its own bottom rule — a 48px gap between collapsed
+            rows leaves the footer looking like four stranded headings. The
+            brand block supplies its own trailing margin instead. Above lg the
+            columns sit side by side and the gap is horizontal only. */}
+        <div className="grid gap-x-10 gap-y-0 lg:grid-cols-[1.15fr_repeat(4,1fr)]">
+          {/* Brand + newsletter */}
+          <div className="mb-10 lg:mb-0">
             {/* Was href="#top", which only exists on the homepage — on /contact,
                 /shop, a product page or any policy page it resolved to nothing.
                 Pointing it at "/" gives the brand mark the destination users
                 expect from a footer logo on every route. */}
             <Link
               to="/"
-              className="inline-flex items-center gap-3 font-display text-ink"
+              className="inline-block font-display text-[33px] font-medium lowercase leading-none text-white lg:text-[41px]"
             >
-              <span className="text-3xl font-semibold lowercase tracking-[-0.05em]" style={{ fontFeatureSettings: '"ss01", "cv01"' }}>
-                <span className="italic text-accent-dark">j</span>upyter
-              </span>
-              <span className="h-7 w-px bg-accent-dark/50" />
-              <span className="text-[0.8rem] uppercase tracking-[0.34em] text-accent-dark">Labs</span>
+              jupyter labs
             </Link>
-            <p className="mt-5 max-w-xs text-muted">
-              Research-grade peptides. HPLC-verified, traceable to the lot, documented to the milligram.
-            </p>
+
             {/* Social row and scam warning are mutually exclusive: the warning
                 is only true while no profile is configured in lib/social.ts, and
                 SocialLinks renders nothing until one is. Driving both from
@@ -170,83 +133,157 @@ export default function Footer() {
             {SOCIALS_CONFIGURED ? (
               <SocialLinks className="mt-6" label="Jupyter Labs on social media" />
             ) : (
-              <p className="mt-4 max-w-xs text-xs leading-relaxed text-muted/80">
-                Jupyter Labs does not operate on any social media platforms. Please beware of scam accounts claiming to
-                represent us.
+              <p className="mt-5 max-w-xs text-[14px] leading-[1.5] text-white/70">
+                Jupyter Labs does not operate on any social media platforms. Please beware of scam
+                accounts claiming to represent us.
               </p>
             )}
+
+            <h3 className="mt-10 text-[16px] uppercase leading-none text-white">Newsletter</h3>
+            <p className="mt-3 max-w-xs text-[16px] leading-[1.4] text-white/80">
+              Research notes, worth opening.
+            </p>
+
+            <form onSubmit={onSubscribe} className="mt-5 max-w-sm">
+              <div className="flex h-12 border border-white/40 focus-within:border-white">
+                <label htmlFor="footer-email" className="sr-only">
+                  Your email address
+                </label>
+                <input
+                  id="footer-email"
+                  type="email"
+                  required
+                  placeholder="Your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={busy}
+                  className="w-full bg-transparent px-4 text-[16px] text-white outline-none placeholder:text-white/60 disabled:opacity-60"
+                />
+                {/* Honeypot — must stay empty */}
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+                <button
+                  type="submit"
+                  disabled={busy}
+                  aria-label={busy ? 'Subscribing' : 'Subscribe'}
+                  className="grid w-12 shrink-0 place-items-center border-l border-white/40 text-white transition-colors duration-300 hover:bg-white hover:text-ink disabled:opacity-60"
+                >
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+                  </svg>
+                </button>
+              </div>
+              {msg && (
+                <p
+                  role="status"
+                  className={`mt-2 text-[14px] ${msg.tone === 'ok' ? 'text-white' : 'text-white underline'}`}
+                >
+                  {msg.text}
+                </p>
+              )}
+            </form>
           </div>
-          {COLS.map((c) => (
-            <div key={c.h}>
-              <h3 className="text-sm font-medium uppercase tracking-[0.2em] text-ink">{c.h}</h3>
-              <ul className="mt-5 space-y-3">
-                {c.links.map((l) => (
-                  <li key={l.label}>
-                    {l.hash ? (
-                      <a
-                        href={`/${l.to}`}
-                        onClick={(e) => {
-                          if (window.location.pathname === '/') {
-                            e.preventDefault()
-                            scrollToHash(l.to)
-                          }
-                        }}
-                        className="text-muted transition-colors hover:text-accent-dark"
-                      >
-                        {l.label}
-                      </a>
-                    ) : (
-                      <Link to={l.to} className="text-muted transition-colors hover:text-accent-dark">
-                        {l.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+
+          {/* Link columns — accordions below lg. */}
+          {COLS.map((c) => {
+            const expanded = openCol === c.h
+            return (
+              <div key={c.h} className="border-b border-white/20 lg:border-0">
+                <h3 className="lg:mb-5">
+                  {/* The button only exists as a control below lg. Above it the
+                      list is always open, so the heading must not advertise a
+                      collapsed state it cannot be in. */}
+                  <button
+                    type="button"
+                    onClick={() => setOpenCol((v) => (v === c.h ? null : c.h))}
+                    aria-expanded={expanded}
+                    className="flex w-full items-center justify-between py-4 text-left text-[16px] uppercase leading-none text-white lg:pointer-events-none lg:py-0"
+                  >
+                    {c.h}
+                    <span
+                      aria-hidden="true"
+                      className={`text-xl leading-none transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] lg:hidden ${
+                        expanded ? 'rotate-45' : ''
+                      }`}
+                    >
+                      +
+                    </span>
+                  </button>
+                </h3>
+
+                <ul
+                  className={`overflow-hidden lg:block lg:max-h-none lg:opacity-100 ${
+                    expanded ? 'max-h-[32rem] pb-4 opacity-100' : 'max-h-0 opacity-0 lg:pb-0'
+                  } space-y-2.5 transition-[max-height,opacity] duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)]`}
+                >
+                  {c.links.map((l) => (
+                    <li key={l.label}>
+                      {l.hash ? (
+                        <a
+                          href={`/${l.to}`}
+                          onClick={(e) => {
+                            if (window.location.pathname === '/') {
+                              e.preventDefault()
+                              scrollToHash(l.to)
+                            }
+                          }}
+                          className="text-[16px] text-white/80"
+                        >
+                          <span className="link-sweep">{l.label}</span>
+                        </a>
+                      ) : (
+                        <Link to={l.to} className="text-[16px] text-white/80">
+                          <span className="link-sweep">{l.label}</span>
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          })}
         </div>
 
-        {/* Giant wordmark — purely decorative: it restates the brand name already
-            announced by the logo and the copyright line, and at 10% opacity it is
-            intentionally below text-contrast thresholds. Hidden from assistive tech
-            rather than recoloured, so the design is preserved. */}
-        <div className="select-none overflow-hidden" aria-hidden="true">
-          <div className="flex items-center gap-[2vw] font-display leading-[0.8] tracking-[-0.05em] text-accent-dark/10">
-            <span className="text-[20vw] font-medium lowercase" style={{ fontFeatureSettings: '"ss01", "cv01"' }}>
-              <span className="italic">j</span>upyter
-            </span>
-            <span className="h-[10vw] w-[2px] bg-accent-dark/15" />
-            <span className="text-[2.2vw] uppercase tracking-[0.32em]">Labs</span>
-          </div>
-        </div>
-
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-8 text-sm text-muted sm:flex-row">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/20 pt-6 text-[14px] text-white/75 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Jupyter Labs. All rights reserved.</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {isAuthenticated ? (
               <>
-                <span className="text-ink">Hi, {user?.name?.split(' ')[0] || 'researcher'}</span>
+                <span className="text-white">Hi, {user?.name?.split(' ')[0] || 'researcher'}</span>
                 <button
                   type="button"
                   onClick={() => {
                     logout()
                     navigate('/signin')
                   }}
-                  className="hover:text-accent-dark"
                 >
-                  Sign out
+                  <span className="link-sweep">Sign out</span>
                 </button>
               </>
             ) : (
               <>
-                <Link to="/signin" className="hover:text-accent-dark">Sign in</Link>
-                <Link to="/register" className="hover:text-accent-dark">Create account</Link>
+                <Link to="/signin">
+                  <span className="link-sweep">Sign in</span>
+                </Link>
+                <Link to="/register">
+                  <span className="link-sweep">Create account</span>
+                </Link>
               </>
             )}
-            <Link to="/track" className="hover:text-accent-dark">Track order</Link>
+            <Link to="/track">
+              <span className="link-sweep">Track order</span>
+            </Link>
           </div>
-          <p className="text-xs uppercase tracking-[0.2em]">For research use only · Not for human consumption</p>
+
+          <p className="uppercase">For research use only · Not for human consumption</p>
         </div>
       </div>
     </footer>

@@ -1,0 +1,57 @@
+- generic [ref=f1e2]:
+  - link "Skip to content" [ref=f1e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - status "Loading Jupyter Labs" [ref=f1e4]:
+    - generic [ref=f1e5]: jupyter labs
+    - generic [ref=f1e6]:
+      - generic [ref=f1e7]: HPLC-verified research peptides
+      - generic [ref=f1e8]: 0%
+  - banner [ref=f1e10]:
+    - generic [ref=f1e12]:
+      - button "Previous announcement" [ref=f1e13]
+      - paragraph [ref=f1e16]:
+        - link "HPLC-verified at 99%+ purity — certificate of analysis with every lot" [ref=f1e17] [cursor=pointer]:
+          - /url: /#verify
+      - button "Next announcement" [ref=f1e18]
+    - generic [ref=f1e21]:
+      - link "jupyter labs" [ref=f1e22] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f1e23]:
+        - button "Shop" [ref=f1e25]
+        - button "Learn" [ref=f1e28]
+        - button "Support" [ref=f1e31]
+      - generic [ref=f1e33]:
+        - link "Sign in" [ref=f1e35] [cursor=pointer]:
+          - /url: /signin
+        - link "Cart (0 items)" [ref=f1e39] [cursor=pointer]:
+          - /url: /cart
+  - main [ref=f1e44]:
+    - generic [ref=f1e45]:
+      - generic [ref=f1e46]:
+        - img "Jupyter Labs research-grade peptide vials on a laboratory bench" [ref=f1e47]
+        - generic [ref=f1e51]:
+          - paragraph [ref=f1e53]: Research-grade peptides
+          - generic [ref=f1e54]: Trusted by 40,000+ researchers
+          - heading "Smarter peptides for modern research" [level=1] [ref=f1e58]
+          - link "Shop peptides now" [ref=f1e61] [cursor=pointer]:
+            - /url: /products
+            - generic [aria-hidden] [ref=f1e63]: Shop peptides now
+      - region "Quality credentials" [ref=f1e67]:
+        - list [ref=f1e68]:
+          - listitem [ref=f1e69]: HPLC-verified at 99%+ purity
+          - listitem [ref=f1e70]: Independent Janoshik certificate of analysis
+          - listitem [ref=f1e71]: Traceable to the lot
+          - listitem [ref=f1e72]: Shipped at 2–8°C
+          - listitem [ref=f1e73]: For laboratory research use only
+        - paragraph [aria-hidden] [ref=f1e74]: Quality assured
+        - list [ref=f1e76]:
+          - listitem [ref=f1e77]: HPLC-verified at 99%+ purity
+          - listitem [ref=f1e79]: Independent Janoshik certificate of analysis
+          - listitem [ref=f1e81]: Traceable to the lot
+          - listitem [ref=f1e83]: Shipped at 2–8°C
+          - listitem [ref=f1e85]: For laboratory research use only
+          - listitem [ref=f1e87]: HPLC-verified at 99%+ purity
+          - listitem [ref=f1e89]: Independent Janoshik certificate of analysis
+          - listitem [ref=f1e91]: Traceable to the lot
+          - listitem [ref=f1e93]: Shipped at 2–8°C
+          - listitem [ref=f1e95]: For laboratory research use only

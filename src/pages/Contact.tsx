@@ -43,10 +43,10 @@ function validate(values: typeof EMPTY): Errors {
 }
 
 const inputCls =
-  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-accent-dark disabled:opacity-60'
+  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink disabled:opacity-60'
 const invalidCls = 'border-red-500/70 focus:border-red-500'
-const labelCls = 'block text-xs uppercase tracking-[0.18em] text-muted'
-const linkCls = 'text-accent-dark underline underline-offset-4 transition-colors hover:text-accent'
+const labelCls = 'block text-xs uppercase text-muted'
+const linkCls = 'text-ink underline underline-offset-4 transition-colors hover:text-accent'
 
 export default function Contact() {
   useSeo({
@@ -144,11 +144,11 @@ export default function Contact() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="rounded-3xl border border-accent-dark/30 bg-section p-8 sm:p-10"
+                  className="rounded-3xl border border-ink/30 bg-section p-8 sm:p-10"
                 >
                   <span
                     aria-hidden="true"
-                    className="grid h-12 w-12 place-items-center rounded-full bg-accent-dark text-bg"
+                    className="grid h-12 w-12 place-items-center rounded-full bg-ink text-bg"
                   >
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="m4 12.5 5 5L20 6.5" />
@@ -162,7 +162,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={() => setStatus('idle')}
-                    className="mt-7 rounded-full border border-accent-dark px-6 py-3 text-sm tracking-wide text-accent-dark transition-colors hover:bg-accent-dark hover:text-bg"
+                    className="mt-7 rounded-full border border-ink px-6 py-3 text-sm text-ink transition-colors hover:bg-accent hover:text-bg"
                   >
                     Send another message
                   </button>
@@ -231,7 +231,7 @@ export default function Contact() {
 
                   <div>
                     <label htmlFor={fieldId('message')} className={labelCls}>
-                      Message <span className="text-accent-dark">*</span>
+                      Message <span className="text-ink">*</span>
                     </label>
                     <textarea
                       id={fieldId('message')}
@@ -273,18 +273,18 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={busy}
-                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-accent-dark px-7 py-3 text-sm tracking-wide text-bg transition-colors duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
+                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-colors duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {busy && (
                         <span
                           aria-hidden="true"
-                          className="h-4 w-4 animate-spin rounded-full border-2 border-bg/40 border-t-bg"
+                          className="h-4 w-4 is-round animate-spin border-2 border-bg/40 border-t-bg"
                         />
                       )}
                       {busy ? 'Sending…' : 'Send Message'}
                     </button>
                     <p className="text-xs text-muted">
-                      <span className="text-accent-dark">*</span> Required. We only use your details to reply.
+                      <span className="text-ink">*</span> Required. We only use your details to reply.
                     </p>
                   </div>
 
@@ -329,7 +329,7 @@ export default function Contact() {
                   </li>
                 </ul>
 
-                <p className="mt-7 border-t border-line pt-6 text-xs uppercase tracking-[0.2em] text-muted">
+                <p className="mt-7 border-t border-line pt-6 text-xs uppercase text-muted">
                   For research use only · Not for human consumption
                 </p>
               </div>
@@ -391,7 +391,7 @@ function TextField({
   return (
     <div>
       <label htmlFor={id} className={labelCls}>
-        {label} {required && <span className="text-accent-dark">*</span>}
+        {label} {required && <span className="text-ink">*</span>}
         {optional && <span className="normal-case tracking-normal text-muted/70">(optional)</span>}
       </label>
       <input

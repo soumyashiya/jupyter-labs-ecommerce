@@ -1,0 +1,307 @@
+- generic [ref=f20e2]:
+  - link "Skip to content" [ref=f20e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f20e6]:
+    - generic [ref=f20e8]:
+      - button "Previous announcement" [ref=f20e9]
+      - paragraph [ref=f20e12]:
+        - link "Check the lot number on your device in the batch lookup" [ref=f20e13] [cursor=pointer]:
+          - /url: /#verify
+      - button "Next announcement" [ref=f20e14]
+    - generic [ref=f20e17]:
+      - link "Jupyter Labs — home" [ref=f20e18] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f20e19]: Jupyter
+        - generic [ref=f20e21]: Labs
+      - navigation [ref=f20e22]:
+        - button "Shop" [expanded] [ref=f20e24]
+        - button "Learn" [ref=f20e27]
+        - button "Support" [ref=f20e30]
+      - generic [ref=f20e32]:
+        - link "Sign in" [ref=f20e34] [cursor=pointer]:
+          - /url: /signin
+        - link "Cart (0 items)" [ref=f20e38] [cursor=pointer]:
+          - /url: /cart
+    - generic [ref=f20e44]:
+      - paragraph [ref=f20e45]: Shop by Research Area
+      - generic [ref=f20e46]:
+        - link "Metabolic" [ref=f20e47] [cursor=pointer]:
+          - /url: /products?area=metabolic
+        - link "Cellular" [ref=f20e49] [cursor=pointer]:
+          - /url: /products?area=cellular
+        - link "Skin & Hair" [ref=f20e51] [cursor=pointer]:
+          - /url: /products?area=skin-hair
+        - link "Recovery" [ref=f20e53] [cursor=pointer]:
+          - /url: /products?area=recovery
+        - link "Formulation" [ref=f20e55] [cursor=pointer]:
+          - /url: /products
+      - generic [ref=f20e57]:
+        - generic [ref=f20e58]:
+          - paragraph [ref=f20e59]: Shop by Compound
+          - list [ref=f20e60]:
+            - listitem [ref=f20e61]:
+              - link "BPC-157 & TB-500 Peptide Blend" [ref=f20e62] [cursor=pointer]:
+                - /url: /products/bpc-157-tb-500
+                - generic [ref=f20e63]: BPC-157 & TB-500
+                - generic [ref=f20e64]: Peptide Blend
+            - listitem [ref=f20e65]:
+              - link "Retatrutide 20mg Triple Agonist" [ref=f20e66] [cursor=pointer]:
+                - /url: /products/retatrutide-20mg
+                - generic [ref=f20e67]: Retatrutide 20mg
+                - generic [ref=f20e68]: Triple Agonist
+            - listitem [ref=f20e69]:
+              - link "Retatrutide 40mg Triple Agonist" [ref=f20e70] [cursor=pointer]:
+                - /url: /products/retatrutide-40mg
+                - generic [ref=f20e71]: Retatrutide 40mg
+                - generic [ref=f20e72]: Triple Agonist
+            - listitem [ref=f20e73]:
+              - link "Tirzepatide 40mg Dual Agonist" [ref=f20e74] [cursor=pointer]:
+                - /url: /products/tirzepatide-40mg
+                - generic [ref=f20e75]: Tirzepatide 40mg
+                - generic [ref=f20e76]: Dual Agonist
+            - listitem [ref=f20e77]:
+              - link "Glow 70mg (GHK-Cu) Copper Peptide" [ref=f20e78] [cursor=pointer]:
+                - /url: /products/glow-70mg
+                - generic [ref=f20e79]: Glow 70mg (GHK-Cu)
+                - generic [ref=f20e80]: Copper Peptide
+            - listitem [ref=f20e81]:
+              - link "NAD+ 1,000mg Coenzyme" [ref=f20e82] [cursor=pointer]:
+                - /url: /products/nad-plus-1000mg
+                - generic [ref=f20e83]: NAD+ 1,000mg
+                - generic [ref=f20e84]: Coenzyme
+        - generic [ref=f20e85]:
+          - paragraph [ref=f20e86]: Full Catalogue
+          - paragraph [ref=f20e87]: Every compound HPLC-verified, independently tested and documented to the lot.
+          - link "Shop All" [ref=f20e88] [cursor=pointer]:
+            - /url: /products
+          - link "Not sure which one? Find your compound" [ref=f20e89] [cursor=pointer]:
+            - /url: /compound-finder
+  - main [ref=f20e90]:
+    - generic [ref=f20e92]:
+      - generic [ref=f20e94]:
+        - paragraph [ref=f20e96]: Research Areas
+        - heading "Explore Research" [level=1] [ref=f20e97]
+        - paragraph [ref=f20e99]: Explore our research materials by scientific focus and research area.
+      - generic [ref=f20e100]:
+        - link "Metabolic — explore research" [ref=f20e102] [cursor=pointer]:
+          - /url: /products?area=metabolic
+          - img "ALLUVI Retatrutide 40 mg carton and pre-filled pen" [ref=f20e104]
+          - generic [ref=f20e105]:
+            - heading "Metabolic" [level=3] [ref=f20e106]
+            - paragraph [ref=f20e107]: Triple- and dual-agonist reference compounds for in-vitro receptor-signalling and metabolic-pathway assays.
+            - generic [ref=f20e108]: Explore Research
+        - link "Cellular — explore research" [ref=f20e112] [cursor=pointer]:
+          - /url: /products?area=cellular
+          - img "ALLUVI NAD+ 1,000 mg carton and pre-filled pen" [ref=f20e114]
+          - generic [ref=f20e115]:
+            - heading "Cellular" [level=3] [ref=f20e116]
+            - paragraph [ref=f20e117]: Coenzyme reference material for mitochondrial-energetics, enzyme-activity and redox-balance work.
+            - generic [ref=f20e118]: Explore Research
+        - link "Skin & Hair — explore research" [ref=f20e122] [cursor=pointer]:
+          - /url: /products?area=skin-hair
+          - img "ALLUVI Glow GHK-Cu carton and pre-filled pen" [ref=f20e124]
+          - generic [ref=f20e125]:
+            - heading "Skin & Hair" [level=3] [ref=f20e126]
+            - paragraph [ref=f20e127]: Copper-tripeptide reference material for collagen, matrix-remodelling and dermal in-vitro assay work.
+            - generic [ref=f20e128]: Explore Research
+        - link "Recovery — explore research" [ref=f20e132] [cursor=pointer]:
+          - /url: /products?area=recovery
+          - img "ALLUVI BPC-157 & TB-500 carton and pre-filled pen" [ref=f20e134]
+          - generic [ref=f20e135]:
+            - heading "Recovery" [level=3] [ref=f20e136]
+            - paragraph [ref=f20e137]: Peptide complexes characterised for actin-binding, cell-migration and angiogenesis assay models.
+            - generic [ref=f20e138]: Explore Research
+        - link "Formulation — explore research" [ref=f20e142] [cursor=pointer]:
+          - /url: /products
+          - img "ALLUVI Tirzepatide 40 mg carton and pre-filled pen" [ref=f20e144]
+          - generic [ref=f20e145]:
+            - heading "Formulation" [level=3] [ref=f20e146]
+            - paragraph [ref=f20e147]: The full catalogue of HPLC-verified reference standards, supplied for formulation, reconstitution and comparative stability study.
+            - generic [ref=f20e148]: Explore Research
+    - generic [ref=f20e153]:
+      - generic [ref=f20e154]:
+        - generic [ref=f20e156]:
+          - paragraph [ref=f20e158]: The standard
+          - heading "The same floor, whichever area you start in." [level=2] [ref=f20e159]
+          - paragraph [ref=f20e161]: A research area changes the pathway you are working on. It does not change what the material has to clear before it leaves the lab.
+        - generic [ref=f20e163]:
+          - generic [ref=f20e164]:
+            - term [ref=f20e165]: Research areas
+            - definition [ref=f20e166]:
+              - generic [ref=f20e167]: "05"
+              - generic [ref=f20e168]: Research areas
+          - generic [ref=f20e169]:
+            - term [ref=f20e170]: HPLC-verified purity
+            - definition [ref=f20e171]:
+              - generic [ref=f20e172]: 99%+
+              - generic [ref=f20e173]: HPLC-verified purity
+          - generic [ref=f20e174]:
+            - term [ref=f20e175]: Certificate of analysis
+            - definition [ref=f20e176]:
+              - generic [ref=f20e177]: Per lot
+              - generic [ref=f20e178]: Certificate of analysis
+          - generic [ref=f20e179]:
+            - term [ref=f20e180]: Cold-chain handling
+            - definition [ref=f20e181]:
+              - generic [ref=f20e182]: 2–8°C
+              - generic [ref=f20e183]: Cold-chain handling
+      - generic [ref=f20e184]:
+        - generic [ref=f20e186]:
+          - heading "Identity & purity" [level=3] [ref=f20e190]
+          - paragraph [ref=f20e191]: Every batch is analysed by high-performance liquid chromatography to verify identity and purity before it is cleared for release.
+        - generic [ref=f20e193]:
+          - heading "Documented to the lot" [level=3] [ref=f20e199]
+          - paragraph [ref=f20e200]: An independent Janoshik certificate of analysis is issued per batch, so what you read traces back to the exact lot on your bench.
+        - generic [ref=f20e202]:
+          - heading "Stability-aware handling" [level=3] [ref=f20e207]
+          - paragraph [ref=f20e208]: Supplied at 2–8°C in packaging built around the compound’s storage and stability requirements, from our facility to yours.
+        - generic [ref=f20e210]:
+          - heading "Research use only" [level=3] [ref=f20e215]
+          - paragraph [ref=f20e216]: Supplied strictly for laboratory research and in-vitro study. Not for human or veterinary use, diagnosis, or treatment.
+    - generic [ref=f20e218]:
+      - paragraph [ref=f20e221]: Before it ships
+      - heading "How a batch earns its lot number." [level=2] [ref=f20e222]
+      - generic [ref=f20e223]:
+        - generic [ref=f20e225]:
+          - generic [ref=f20e226]: "01"
+          - heading "Literature first" [level=3] [ref=f20e229]
+          - paragraph [ref=f20e230]: An area only exists where the published work does. We select compounds the literature actually supports, not whatever is in demand.
+        - generic [ref=f20e232]:
+          - generic [ref=f20e233]: "02"
+          - heading "Specified, not blended" [level=3] [ref=f20e236]
+          - paragraph [ref=f20e237]: Identity and quantity are specified to the milligram. No proprietary blends, no undisclosed fillers, no rounding.
+        - generic [ref=f20e239]:
+          - generic [ref=f20e240]: "03"
+          - heading "Independently analysed" [level=3] [ref=f20e243]
+          - paragraph [ref=f20e244]: Each batch goes to an independent laboratory for identity and purity analysis before anything is released.
+        - generic [ref=f20e246]:
+          - generic [ref=f20e247]: "04"
+          - heading "Released with its paperwork" [level=3] [ref=f20e250]
+          - paragraph [ref=f20e251]: Only batches that meet the specification ship, each carrying its own certificate of analysis and lot reference.
+    - generic [ref=f20e254]:
+      - generic [ref=f20e257]:
+        - paragraph [ref=f20e259]: Common questions
+        - heading "Before you pick an area." [level=2] [ref=f20e260]
+        - paragraph [ref=f20e262]: The questions the lab gets most often, answered in full.
+      - generic [ref=f20e265]:
+        - generic [ref=f20e266]:
+          - heading [level=3] [ref=f20e267]:
+            - button "What does a research area actually group?" [expanded] [ref=f20e268]
+          - region "What does a research area actually group?" [ref=f20e273]:
+            - paragraph [ref=f20e274]: Each area groups reference materials by the pathway or assay model they are most often used in — metabolic receptor-signalling work, mitochondrial energetics, recovery and cell-migration models, and so on. It is a way into the catalogue by scientific focus rather than by compound name.
+        - heading [level=3] [ref=f20e276]:
+          - button "Is a certificate of analysis included?" [ref=f20e277]
+        - heading [level=3] [ref=f20e283]:
+          - button "How should material be stored on arrival?" [ref=f20e284]
+        - heading [level=3] [ref=f20e290]:
+          - button "Can I order at volume for a facility?" [ref=f20e291]
+        - heading [level=3] [ref=f20e297]:
+          - button "Are these products for human use?" [ref=f20e298]
+    - generic [ref=f20e307]:
+      - paragraph [ref=f20e308]: Still deciding
+      - heading "Not sure which area fits your protocol?" [level=2] [ref=f20e309]
+      - paragraph [ref=f20e310]: Tell us the assay model and we will point you at the reference standard the literature actually supports — or at nothing at all, if we do not carry it.
+      - generic [ref=f20e311]:
+        - link "Talk to the lab" [ref=f20e312] [cursor=pointer]:
+          - /url: /contact
+          - generic [aria-hidden] [ref=f20e314]: Talk to the lab
+        - link "See every compound" [ref=f20e318] [cursor=pointer]:
+          - /url: /products
+          - generic [aria-hidden] [ref=f20e320]: See every compound
+  - contentinfo [ref=f20e321]:
+    - generic [ref=f20e322]:
+      - generic [ref=f20e323]:
+        - generic [ref=f20e324]:
+          - link "jupyter labs" [ref=f20e325] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=f20e326]: Jupyter Labs does not operate on any social media platforms. Please beware of scam accounts claiming to represent us.
+          - heading "Newsletter" [level=3] [ref=f20e327]
+          - paragraph [ref=f20e328]: Research notes, worth opening.
+          - generic [ref=f20e330]:
+            - generic [ref=f20e331]: Your email address
+            - textbox "Your email address" [ref=f20e332]:
+              - /placeholder: Your email
+            - button "Subscribe" [ref=f20e333]
+        - generic [ref=f20e336]:
+          - heading "Catalogue" [level=3] [ref=f20e337]:
+            - button "Catalogue"
+          - list [ref=f20e338]:
+            - listitem [ref=f20e339]:
+              - link "BPC-157 & TB-500" [ref=f20e340] [cursor=pointer]:
+                - /url: /products/bpc-157-tb-500
+            - listitem [ref=f20e341]:
+              - link "Retatrutide 20mg" [ref=f20e342] [cursor=pointer]:
+                - /url: /products/retatrutide-20mg
+            - listitem [ref=f20e343]:
+              - link "Retatrutide 40mg" [ref=f20e344] [cursor=pointer]:
+                - /url: /products/retatrutide-40mg
+            - listitem [ref=f20e345]:
+              - link "Tirzepatide 40mg" [ref=f20e346] [cursor=pointer]:
+                - /url: /products/tirzepatide-40mg
+            - listitem [ref=f20e347]:
+              - link "Glow 70mg (GHK-Cu)" [ref=f20e348] [cursor=pointer]:
+                - /url: /products/glow-70mg
+            - listitem [ref=f20e349]:
+              - link "NAD+ 1,000mg" [ref=f20e350] [cursor=pointer]:
+                - /url: /products/nad-plus-1000mg
+            - listitem [ref=f20e351]:
+              - link "Find your compound" [ref=f20e352] [cursor=pointer]:
+                - /url: /compound-finder
+        - generic [ref=f20e353]:
+          - heading "Company" [level=3] [ref=f20e354]:
+            - button "Company"
+          - list [ref=f20e355]:
+            - listitem [ref=f20e356]:
+              - link "About Us" [ref=f20e357] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f20e358]:
+              - link "Wholesale" [ref=f20e359] [cursor=pointer]:
+                - /url: /wholesale
+            - listitem [ref=f20e360]:
+              - link "Why Us" [ref=f20e361] [cursor=pointer]:
+                - /url: /#why
+            - listitem [ref=f20e362]:
+              - link "Testimonials" [ref=f20e363] [cursor=pointer]:
+                - /url: /#testimonials
+            - listitem [ref=f20e364]:
+              - link "Contact" [ref=f20e365] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=f20e366]:
+              - link "Shop All" [ref=f20e367] [cursor=pointer]:
+                - /url: /products
+        - generic [ref=f20e368]:
+          - heading "Account" [level=3] [ref=f20e369]:
+            - button "Account"
+          - list [ref=f20e370]:
+            - listitem [ref=f20e371]:
+              - link "Cart" [ref=f20e372] [cursor=pointer]:
+                - /url: /cart
+            - listitem [ref=f20e373]:
+              - link "Track Order" [ref=f20e374] [cursor=pointer]:
+                - /url: /track
+            - listitem [ref=f20e375]:
+              - link "Sign In" [ref=f20e376] [cursor=pointer]:
+                - /url: /signin
+            - listitem [ref=f20e377]:
+              - link "Create Account" [ref=f20e378] [cursor=pointer]:
+                - /url: /register
+        - generic [ref=f20e379]:
+          - heading "Legal" [level=3] [ref=f20e380]:
+            - button "Legal"
+          - list [ref=f20e381]:
+            - listitem [ref=f20e382]:
+              - link "Privacy Policy" [ref=f20e383] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=f20e384]:
+              - link "Terms & Conditions" [ref=f20e385] [cursor=pointer]:
+                - /url: /terms-of-service
+      - generic [ref=f20e386]:
+        - paragraph [ref=f20e387]: © 2026 Jupyter Labs. All rights reserved.
+        - generic [ref=f20e388]:
+          - link "Sign in" [ref=f20e389] [cursor=pointer]:
+            - /url: /signin
+          - link "Create account" [ref=f20e390] [cursor=pointer]:
+            - /url: /register
+          - link "Track order" [ref=f20e391] [cursor=pointer]:
+            - /url: /track
+        - paragraph [ref=f20e392]: For research use only · Not for human consumption

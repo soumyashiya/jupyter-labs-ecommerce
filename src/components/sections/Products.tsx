@@ -1,71 +1,50 @@
-import { Link } from 'react-router-dom'
 import Heading from '../ui/Heading'
 import Reveal from '../ui/Reveal'
-import Magnetic from '../ui/Magnetic'
+import CtaLink from '../ui/CtaLink'
+import Rail from '../ui/Rail'
 import ProductCard from '../ui/ProductCard'
 import { PRODUCTS } from '../../lib/content'
 
-const INITIAL_COUNT = 3
-
+/**
+ * The featured catalogue.
+ *
+ * Presented as an edge-bleed rail rather than a three-up grid. A grid that ends
+ * neatly inside the container says "this is all of it"; a rail that runs off the
+ * right edge says there is more, which is true — the catalogue is longer than
+ * what fits — and it is the reference design's treatment for exactly this case.
+ *
+ * Because the rail can show the whole catalogue, the "show the first three plus
+ * a Shop All" split is gone. Every compound is reachable by dragging, and the
+ * Shop All button sits on the heading's baseline for anyone who would rather
+ * see them laid out.
+ */
 export default function Products() {
-  const visible = PRODUCTS.slice(0, INITIAL_COUNT)
-  const hasMore = PRODUCTS.length > INITIAL_COUNT
-
   return (
-    <section id="products" className="section-pad relative bg-section">
+    <section id="products" className="section-pad relative bg-bg">
       <div className="container-x">
-        {/* Eyebrow + title on the left, intro opposite it on the right — the
-            same two-column header the About and Why Us sections use, rather than
-            the intro stacking under the title. Baseline-aligned via items-end so
-            the paragraph sits level with the last line of the heading. */}
-        <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <Heading
-              eyebrow="Featured Compounds"
-              title={'Research peptides.\nOne uncompromising standard.'}
-            />
-          </div>
-
-          <div className="lg:col-span-5">
-            <Reveal delay={0.2}>
-              <p className="text-[1.05rem] leading-[1.6] text-muted text-pretty">
-                Explore our curated catalogue of research-grade peptides. Every compound is HPLC-verified,
-                independently tested, lot-traceable and packaged under stability-grade conditions to support precision
-                peptide research and modern laboratory studies.
-              </p>
-              {hasMore && (
-                <Magnetic className="mt-6 inline-block">
-                  <Link
-                    to="/products"
-                    className="hidden items-center gap-2 text-sm tracking-wide text-accent-dark md:inline-flex"
-                  >
-                    Shop All
-                    <span className="h-px w-8 bg-accent-dark" />
-                  </Link>
-                </Magnetic>
-              )}
-            </Reveal>
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((p, i) => (
-            <ProductCard key={p.id} p={p} i={i} />
-          ))}
-        </div>
-
-        {hasMore && (
-          <div className="mt-10 flex justify-center md:hidden">
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-2 rounded-full border border-accent-dark px-6 py-3 text-sm tracking-wide text-accent-dark transition-colors hover:bg-accent-dark hover:text-bg"
-            >
+        <Heading
+          eyebrow="Featured Compounds"
+          title={'Shop the Jupyter Labs catalogue.'}
+          action={
+            <CtaLink to="/products" arrow>
               Shop All
-              <span className="transition-transform">→</span>
-            </Link>
-          </div>
-        )}
+            </CtaLink>
+          }
+        />
+
+        <Reveal delay={0.3}>
+          <p className="mt-6 max-w-2xl text-[16px] leading-[1.4] text-muted text-pretty">
+            Six compounds. Every one HPLC-verified, independently tested, traceable to the lot and
+            packed stability-grade.
+          </p>
+        </Reveal>
       </div>
+
+      <Rail className="mt-12" label="Featured compounds">
+        {PRODUCTS.map((p, i) => (
+          <ProductCard key={p.id} p={p} i={i} />
+        ))}
+      </Rail>
     </section>
   )
 }

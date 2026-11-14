@@ -58,7 +58,7 @@ export default function SocialLinks({ tone = 'light', className = '', label = 'J
   const ring =
     tone === 'dark'
       ? 'border-bg/30 text-bg hover:border-bg hover:bg-bg hover:text-ink'
-      : 'border-line text-ink hover:border-accent-dark hover:bg-accent-dark hover:text-bg'
+      : 'border-line text-ink hover:border-ink hover:bg-accent hover:text-bg'
 
   return (
     <ul aria-label={label} className={`flex flex-wrap items-center gap-3 ${className}`}>

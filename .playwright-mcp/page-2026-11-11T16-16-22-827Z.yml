@@ -1,0 +1,521 @@
+- generic [ref=e3]:
+  - link "Skip to main content" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - button "Previous announcement" [ref=e8] [cursor=pointer]
+      - generic [ref=e11]:
+        - link "Independently verified ≥99% purity — CoA with every batch" [ref=e12] [cursor=pointer]:
+          - /url: /about
+        - link [aria-hidden]:
+          - /url: /shipping-policy
+          - text: Order before 3pm for same-day cold-chain dispatch
+        - link [aria-hidden]:
+          - /url: /shipping-policy
+          - text: Complimentary shipping on research orders over $250
+        - link [aria-hidden]:
+          - /url: /contact
+          - text: Questions about a compound? Talk to our lab team
+      - button "Next announcement" [ref=e13] [cursor=pointer]
+    - banner [ref=e16]:
+      - navigation "Primary" [ref=e18]:
+        - button "Bestsellers" [ref=e20] [cursor=pointer]
+        - button "All products" [ref=e22] [cursor=pointer]
+        - link "About" [ref=e25] [cursor=pointer]:
+          - /url: /about
+        - link "Why us" [ref=e26] [cursor=pointer]:
+          - /url: "#why-us"
+        - link "Reviews" [ref=e27] [cursor=pointer]:
+          - /url: "#testimonials"
+        - link "Contact" [ref=e28] [cursor=pointer]:
+          - /url: /contact
+      - link "Zyra Labs — home" [ref=e29] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=e30]:
+          - text: zyra
+          - superscript [ref=e31]: ®
+      - generic [ref=e32]:
+        - link "Search products" [ref=e33] [cursor=pointer]:
+          - /url: /services
+        - link "Sign in" [ref=e37] [cursor=pointer]:
+          - /url: /signin
+        - link "Cart, 0 items" [ref=e41] [cursor=pointer]:
+          - /url: /cart
+  - main [ref=e45]:
+    - generic [ref=e46]:
+      - generic [ref=e50]:
+        - heading "Purity, Proven" [level=1] [ref=e51]
+        - paragraph [ref=e52]: Research peptides at ≥99% purity, with a COA on every batch
+        - link "Shop now" [ref=e54] [cursor=pointer]:
+          - /url: /services
+      - generic [ref=e61]:
+        - link "New product Retatrutide 40mg Our most-requested metabolic research compound. Shop now" [ref=e62] [cursor=pointer]:
+          - /url: /product/retatrutide-40
+          - generic [ref=e63]:
+            - paragraph [ref=e64]: New product
+            - heading "Retatrutide 40mg" [level=2] [ref=e65]
+            - paragraph [ref=e66]: Our most-requested metabolic research compound.
+            - generic [ref=e67]: Shop now
+        - link "Every batch Certificates of analysis HPLC and MS reports, traceable to the batch you hold. How we test" [ref=e72] [cursor=pointer]:
+          - /url: /about
+          - generic [ref=e73]:
+            - paragraph [ref=e74]: Every batch
+            - heading "Certificates of analysis" [level=2] [ref=e75]
+            - paragraph [ref=e76]: HPLC and MS reports, traceable to the batch you hold.
+            - generic [ref=e77]: How we test
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - link [ref=e85] [cursor=pointer]:
+            - /url: /#testimonials
+            - strong [ref=e97]: (1,200+ reviews)
+          - heading [level=2] [ref=e98]:
+            - text: The home of
+            - emphasis [ref=e99]: verified
+            - text: research compounds
+          - paragraph [ref=e100]: Clean formulations, documented purity, and cold-chain delivery — engineered for structured laboratory work.
+        - list [ref=e101]:
+          - listitem [ref=e102]:
+            - generic [ref=e103]: LabBench Weekly
+            - paragraph [ref=e104]: “Purity numbers that hold up”
+          - listitem [ref=e105]:
+            - generic [ref=e106]: Peptide Review
+            - paragraph [ref=e107]: “The documentation standard others should meet”
+          - listitem [ref=e108]:
+            - generic [ref=e109]: Applied Research
+            - paragraph [ref=e110]: “Batch-to-batch consistency is exceptional”
+          - listitem [ref=e111]:
+            - generic [ref=e112]: The Synthesis
+            - paragraph [ref=e113]: “Cold-chain handling done properly”
+      - generic [ref=e114]:
+        - generic [ref=e115]:
+          - generic [ref=e116]:
+            - heading [level=2] [ref=e117]:
+              - text: Our
+              - emphasis [ref=e118]: bestsellers
+            - paragraph [ref=e119]: Tried. Verified. Reordered again and again.
+          - generic [ref=e120]:
+            - button "Previous product item" [disabled] [ref=e121]
+            - button "Next product item" [ref=e124] [cursor=pointer]
+        - generic [ref=e128]:
+          - article [ref=e129]:
+            - link [aria-hidden] [ref=e130] [cursor=pointer]:
+              - /url: /product/bpc-157-tb-500
+            - generic: Best seller
+            - generic [ref=e131]:
+              - generic [ref=e132]:
+                - heading [level=3] [ref=e133]:
+                  - link "BPC‑157 & TB‑500 40mg" [ref=e134] [cursor=pointer]:
+                    - /url: /product/bpc-157-tb-500
+                - generic [ref=e135]:
+                  - generic [ref=e136]: From
+                  - strong [ref=e137]: $129.00
+              - generic [ref=e138]: 412 reviews
+              - generic [ref=e151]:
+                - button "Add to Cart" [ref=e152] [cursor=pointer]
+                - button "Save BPC-157 & TB-500 40mg to wishlist" [ref=e155] [cursor=pointer]
+          - article [ref=e158]:
+            - link [aria-hidden] [ref=e159] [cursor=pointer]:
+              - /url: /product/tirzepatide
+            - generic: Best seller
+            - generic [ref=e160]:
+              - generic [ref=e161]:
+                - heading [level=3] [ref=e162]:
+                  - link "Tirzepatide 40mg" [ref=e163] [cursor=pointer]:
+                    - /url: /product/tirzepatide
+                - generic [ref=e164]:
+                  - generic [ref=e165]: From
+                  - strong [ref=e166]: $179.00
+              - generic [ref=e167]: 338 reviews
+              - generic [ref=e180]:
+                - button "Add to Cart" [ref=e181] [cursor=pointer]
+                - button "Save Tirzepatide 40mg to wishlist" [ref=e184] [cursor=pointer]
+          - article [ref=e187]:
+            - link [aria-hidden] [ref=e188] [cursor=pointer]:
+              - /url: /product/mots-c-40
+            - generic: New
+            - generic [ref=e189]:
+              - generic [ref=e190]:
+                - heading [level=3] [ref=e191]:
+                  - link "MOTS‑C 40mg" [ref=e192] [cursor=pointer]:
+                    - /url: /product/mots-c-40
+                - generic [ref=e193]:
+                  - generic [ref=e194]: From
+                  - strong [ref=e195]: $149.00
+              - generic [ref=e196]: 146 reviews
+              - generic [ref=e209]:
+                - button "Add to Cart" [ref=e210] [cursor=pointer]
+                - button "Save MOTS-C 40mg to wishlist" [ref=e213] [cursor=pointer]
+          - article [ref=e216]:
+            - link [aria-hidden] [ref=e217] [cursor=pointer]:
+              - /url: /product/retatrutide-40
+            - generic: Best seller
+            - generic [ref=e218]:
+              - generic [ref=e219]:
+                - heading [level=3] [ref=e220]:
+                  - link "Retatrutide 40mg" [ref=e221] [cursor=pointer]:
+                    - /url: /product/retatrutide-40
+                - generic [ref=e222]:
+                  - generic [ref=e223]: From
+                  - strong [ref=e224]: $219.00
+              - generic [ref=e225]: 261 reviews
+              - generic [ref=e238]:
+                - button "Add to Cart" [ref=e239] [cursor=pointer]
+                - button "Save Retatrutide 40mg to wishlist" [ref=e242] [cursor=pointer]
+          - article [ref=e245]:
+            - link [aria-hidden] [ref=e246] [cursor=pointer]:
+              - /url: /product/glow
+            - generic: Limited
+            - generic [ref=e247]:
+              - generic [ref=e248]:
+                - heading [level=3] [ref=e249]:
+                  - link "Glow 70mg" [ref=e250] [cursor=pointer]:
+                    - /url: /product/glow
+                - generic [ref=e251]:
+                  - generic [ref=e252]: From
+                  - strong [ref=e253]: $89.00
+              - generic [ref=e254]: 198 reviews
+              - generic [ref=e267]:
+                - button "Add to Cart" [ref=e268] [cursor=pointer]
+                - button "Save Glow 70mg to wishlist" [ref=e271] [cursor=pointer]
+          - article [ref=e274]:
+            - link [aria-hidden] [ref=e275] [cursor=pointer]:
+              - /url: /product/retatrutide-20
+            - generic [ref=e276]:
+              - generic [ref=e277]:
+                - heading [level=3] [ref=e278]:
+                  - link "Retatrutide 20mg" [ref=e279] [cursor=pointer]:
+                    - /url: /product/retatrutide-20
+                - generic [ref=e280]:
+                  - generic [ref=e281]: From
+                  - strong [ref=e282]: $129.00
+              - generic [ref=e283]: 275 reviews
+              - generic [ref=e296]:
+                - button "Add to Cart" [ref=e297] [cursor=pointer]
+                - button "Save Retatrutide 20mg to wishlist" [ref=e300] [cursor=pointer]
+          - article [ref=e303]:
+            - link [aria-hidden] [ref=e304] [cursor=pointer]:
+              - /url: /product/cjc-1295
+            - generic: New
+            - generic [ref=e305]:
+              - generic [ref=e306]:
+                - heading [level=3] [ref=e307]:
+                  - link "CJC‑1295 10mg" [ref=e308] [cursor=pointer]:
+                    - /url: /product/cjc-1295
+                - generic [ref=e309]:
+                  - generic [ref=e310]: From
+                  - strong [ref=e311]: $119.00
+              - generic [ref=e312]: 132 reviews
+              - generic [ref=e325]:
+                - button "Add to Cart" [ref=e326] [cursor=pointer]
+                - button "Save CJC-1295 10mg to wishlist" [ref=e329] [cursor=pointer]
+          - article [ref=e332]:
+            - link [aria-hidden] [ref=e333] [cursor=pointer]:
+              - /url: /product/nad-plus-1000
+            - generic: Limited
+            - generic [ref=e334]:
+              - generic [ref=e335]:
+                - heading [level=3] [ref=e336]:
+                  - link "NAD+ 1,000mg" [ref=e337] [cursor=pointer]:
+                    - /url: /product/nad-plus-1000
+                - generic [ref=e338]:
+                  - generic [ref=e339]: From
+                  - strong [ref=e340]: $139.00
+              - generic [ref=e341]: 224 reviews
+              - generic [ref=e354]:
+                - button "Add to Cart" [ref=e355] [cursor=pointer]
+                - button "Save NAD+ 1,000mg to wishlist" [ref=e358] [cursor=pointer]
+          - article [ref=e361]:
+            - link [aria-hidden] [ref=e362] [cursor=pointer]:
+              - /url: /product/tesamorelin-20
+            - generic: New
+            - generic [ref=e363]:
+              - generic [ref=e364]:
+                - heading [level=3] [ref=e365]:
+                  - link "Tesamorelin 20mg" [ref=e366] [cursor=pointer]:
+                    - /url: /product/tesamorelin-20
+                - generic [ref=e367]:
+                  - generic [ref=e368]: From
+                  - strong [ref=e369]: $159.00
+              - generic [ref=e370]: 158 reviews
+              - generic [ref=e383]:
+                - button "Add to Cart" [ref=e384] [cursor=pointer]
+                - button "Save Tesamorelin 20mg to wishlist" [ref=e387] [cursor=pointer]
+      - generic [ref=e391]:
+        - heading "Trusted in…" [level=2] [ref=e392]
+        - list [ref=e393]:
+          - listitem [ref=e394]:
+            - generic "Northfield Institute" [ref=e395]: NORTHFIELD INSTITUTE
+          - listitem [ref=e400]:
+            - generic [ref=e401]: Camden Biolab
+          - listitem [ref=e402]:
+            - generic "Helix Research" [ref=e403]:
+              - generic [ref=e404]: HELIX
+              - generic [ref=e405]: RESEARCH
+          - listitem [ref=e406]:
+            - generic [ref=e407]:
+              - text: ORRIN
+              - emphasis [ref=e408]: UNIVERSITY
+          - listitem [ref=e409]:
+            - generic [ref=e410]: WestgateAnalytics
+          - listitem [ref=e411]:
+            - generic [ref=e412]: Meridian Labs
+      - generic [ref=e416]:
+        - blockquote [ref=e417]: “We compared four suppliers over six months. Zyra Labs was the only one whose purity numbers held up under independent retesting.”
+        - paragraph [ref=e418]: — James Whitford, Lab Director
+        - link "See the data" [ref=e419] [cursor=pointer]:
+          - /url: /about
+      - generic [ref=e424]:
+        - generic [ref=e425]:
+          - generic [ref=e426]:
+            - heading "Shop by research area" [level=2] [ref=e427]
+            - paragraph [ref=e428]: Targeted compounds, grouped the way labs actually order them.
+          - generic [ref=e429]:
+            - button "Previous collection item" [disabled] [ref=e430]
+            - button "Next collection item" [ref=e433] [cursor=pointer]
+        - generic [ref=e437]:
+          - link [ref=e438] [cursor=pointer]:
+            - /url: /services
+            - generic [ref=e440]:
+              - heading "Repair & recovery" [level=3] [ref=e441]
+              - paragraph [ref=e442]: BPC-157, TB-500 and regenerative blends
+          - link [ref=e445] [cursor=pointer]:
+            - /url: /services
+            - generic [ref=e447]:
+              - heading "Metabolic research" [level=3] [ref=e448]
+              - paragraph [ref=e449]: Tirzepatide and retatrutide, multiple strengths
+          - link [ref=e452] [cursor=pointer]:
+            - /url: /services
+            - generic [ref=e454]:
+              - heading "Longevity & cellular" [level=3] [ref=e455]
+              - paragraph [ref=e456]: NAD+ and mitochondrial research compounds
+          - link [ref=e459] [cursor=pointer]:
+            - /url: /services
+            - generic [ref=e461]:
+              - heading "Dermal & aesthetic" [level=3] [ref=e462]
+              - paragraph [ref=e463]: Glow and skin-directed formulations
+          - link [ref=e466] [cursor=pointer]:
+            - /url: /services
+            - generic [ref=e468]:
+              - heading "Pre-filled devices" [level=3] [ref=e469]
+              - paragraph [ref=e470]: Fixed-volume, sealed, ready for the bench
+      - generic [ref=e477]:
+        - heading [level=2] [ref=e478]:
+          - text: About
+          - emphasis [ref=e479]: us
+        - paragraph [ref=e480]: "Zyra Labs is committed to advancing high-quality peptide and research compound production through clean, reliable and precisely developed formulations. Our goal is simple: controlled, consistent research materials engineered for structured laboratory applications."
+        - paragraph [ref=e481]: Every compound we ship is independently assayed, batch-numbered and documented, so the material on your bench matches the paperwork in your file — down to the decimal place.
+        - generic [ref=e482]:
+          - generic [ref=e483]:
+            - strong [ref=e484]: 10k+
+            - generic [ref=e485]: researchers served
+          - generic [ref=e486]:
+            - strong [ref=e487]: 99%
+            - generic [ref=e488]: verified purity
+          - generic [ref=e489]:
+            - strong [ref=e490]: 24h
+            - generic [ref=e491]: support response
+        - link "Read our standards" [ref=e493] [cursor=pointer]:
+          - /url: /about
+      - generic [ref=e501]:
+        - heading [level=2] [ref=e502]:
+          - text: Six reasonslabs
+          - emphasis [ref=e503]: stay
+        - paragraph [ref=e504]: The standards behind every product we ship — from the first assay to the box that lands on your bench.
+        - list [ref=e505]:
+          - listitem [ref=e506]:
+            - generic [ref=e510]:
+              - heading "Purity first" [level=3] [ref=e511]
+              - paragraph [ref=e512]: Every batch is checked thoroughly to maintain clean, high-quality formulations.
+          - listitem [ref=e513]:
+            - generic [ref=e519]:
+              - heading "Reliable consistency" [level=3] [ref=e520]
+              - paragraph [ref=e521]: Uniform production standards mean every batch performs the same.
+          - listitem [ref=e522]:
+            - generic [ref=e529]:
+              - heading "Secure packaging" [level=3] [ref=e530]
+              - paragraph [ref=e531]: Sealed and protected so products arrive intact, stable and bench-ready.
+          - listitem [ref=e532]:
+            - generic [ref=e538]:
+              - heading "Verified documentation" [level=3] [ref=e539]
+              - paragraph [ref=e540]: Strict testing and clear paperwork back every order, production to delivery.
+          - listitem [ref=e541]:
+            - generic [ref=e545]:
+              - heading "Quick email support" [level=3] [ref=e546]
+              - paragraph [ref=e547]: Fast, direct assistance from real people who know the chemistry.
+          - listitem [ref=e548]:
+            - generic [ref=e555]:
+              - heading "Trusted by thousands" [level=3] [ref=e556]
+              - paragraph [ref=e557]: Researchers and laboratories worldwide choose Zyra Labs batch after batch.
+      - generic [ref=e567]:
+        - paragraph [ref=e568]: From the bench
+        - blockquote [ref=e569]: “Documentation and traceability are flawless.”
+        - paragraph [ref=e570]:
+          - text: I trust their batches the way I trust my own bench notes.
+          - generic [ref=e571]: — Aisha Khan, Analytical Chemist
+        - link "Request a CoA" [ref=e572] [cursor=pointer]:
+          - /url: /contact
+      - generic [ref=e579]:
+        - heading "10,000+ researchers served" [level=2] [ref=e580]:
+          - generic [ref=e581]: 10,000+
+          - generic [ref=e582]: researchers served
+        - blockquote [ref=e583]:
+          - generic [ref=e584]: Emily C.
+          - paragraph [ref=e585]: Fast support and remarkably consistent products. Zyra Labs has become our go-to source for research-grade peptides.
+        - blockquote [ref=e586]:
+          - generic [ref=e587]: Sofia B.
+          - paragraph [ref=e588]: Secure delivery, excellent communication, and a team that genuinely understands what reliability means in this field.
+        - blockquote [ref=e589]:
+          - generic [ref=e590]: Michael R.
+          - paragraph [ref=e591]: The consistency across batches is what keeps me coming back. Helpful guidance and a smooth ordering experience throughout.
+        - blockquote [ref=e592]:
+          - generic [ref=e593]: Aisha K.
+          - paragraph [ref=e594]: Documentation and traceability are flawless. I trust their batches the way I trust my own bench notes.
+        - blockquote [ref=e595]:
+          - generic [ref=e596]: James W.
+          - paragraph [ref=e597]: We compared four suppliers over six months. Zyra Labs was the only one whose purity numbers held up under independent retesting.
+      - generic [ref=e599]:
+        - heading "Join the Zyra community" [level=2] [ref=e600]
+        - paragraph [ref=e601]: and be first to hear about new batches
+        - paragraph [ref=e602]: Early access to new compounds, CoAs as soon as they land, and notes from the lab team.
+        - paragraph [ref=e603]: Sign up & stay ahead…
+        - generic [ref=e604]:
+          - generic [ref=e605]: Email address
+          - textbox "Email address" [ref=e606]:
+            - /placeholder: Enter your email
+          - button "Subscribe" [ref=e607] [cursor=pointer]
+      - region "Our promises" [ref=e610]:
+        - list [ref=e612]:
+          - listitem [ref=e613]:
+            - generic [ref=e617]:
+              - paragraph [ref=e618]: ≥99% verified purity
+              - paragraph [ref=e619]: HPLC tested, CoA on request
+          - listitem [ref=e620]:
+            - generic [ref=e634]:
+              - paragraph [ref=e635]: Cold-chain shipping
+              - paragraph [ref=e636]: Temperature-controlled, tracked
+          - listitem [ref=e637]:
+            - generic [ref=e643]:
+              - paragraph [ref=e644]: Free over $250
+              - paragraph [ref=e645]: Same-day dispatch before 3pm
+          - listitem [ref=e646]:
+            - generic [ref=e649]:
+              - paragraph [ref=e650]: Research-grade only
+              - paragraph [ref=e651]: Not for human consumption
+      - generic "Site footer" [ref=e652]:
+        - generic [ref=e654]:
+          - navigation "Footer" [ref=e655]:
+            - generic [ref=e656]:
+              - heading "Our products" [level=4] [ref=e657]
+              - list [ref=e658]:
+                - listitem [ref=e659]:
+                  - link "All compounds" [ref=e660] [cursor=pointer]:
+                    - /url: /services
+                - listitem [ref=e661]:
+                  - link "Retatrutide" [ref=e662] [cursor=pointer]:
+                    - /url: /product/retatrutide-40
+                - listitem [ref=e663]:
+                  - link "Tirzepatide" [ref=e664] [cursor=pointer]:
+                    - /url: /product/tirzepatide
+                - listitem [ref=e665]:
+                  - link "BPC-157 & TB-500" [ref=e666] [cursor=pointer]:
+                    - /url: /product/bpc-157-tb-500
+                - listitem [ref=e667]:
+                  - link "NAD+" [ref=e668] [cursor=pointer]:
+                    - /url: /product/nad-plus-1000
+            - generic [ref=e669]:
+              - heading "Learn" [level=4] [ref=e670]
+              - list [ref=e671]:
+                - listitem [ref=e672]:
+                  - link "About Zyra Labs" [ref=e673] [cursor=pointer]:
+                    - /url: /about
+                - listitem [ref=e674]:
+                  - link "Press releases" [ref=e675] [cursor=pointer]:
+                    - /url: /press-release
+                - listitem [ref=e676]:
+                  - link "Request a CoA" [ref=e677] [cursor=pointer]:
+                    - /url: /contact
+                - listitem [ref=e678]:
+                  - link "Specs & purity" [ref=e679] [cursor=pointer]:
+                    - /url: /services
+                - listitem [ref=e680]:
+                  - link "Cold-chain handling" [ref=e681] [cursor=pointer]:
+                    - /url: /shipping-policy
+            - generic [ref=e682]:
+              - heading "Help" [level=4] [ref=e683]
+              - list [ref=e684]:
+                - listitem [ref=e685]:
+                  - link "My account" [ref=e686] [cursor=pointer]:
+                    - /url: /signin
+                - listitem [ref=e687]:
+                  - link "My orders" [ref=e688] [cursor=pointer]:
+                    - /url: /orders
+                - listitem [ref=e689]:
+                  - link "Track order" [ref=e690] [cursor=pointer]:
+                    - /url: /track-order
+                - listitem [ref=e691]:
+                  - link "Contact us" [ref=e692] [cursor=pointer]:
+                    - /url: /contact
+                - listitem [ref=e693]:
+                  - link "Returns" [ref=e694] [cursor=pointer]:
+                    - /url: /refund-policy
+          - generic [ref=e695]:
+            - heading "Stay in the loop" [level=3] [ref=e696]
+            - generic [ref=e697]:
+              - generic [ref=e698]:
+                - textbox "Email address" [ref=e699]:
+                  - /placeholder: Enter your email
+                - button "Subscribe" [ref=e700] [cursor=pointer]
+              - generic [ref=e703] [cursor=pointer]:
+                - checkbox "I agree to receive lab updates and batch drops. Unsubscribe anytime." [checked] [ref=e704]
+                - generic [ref=e705]: I agree to receive lab updates and batch drops. Unsubscribe anytime.
+            - paragraph [ref=e706]: CoAs, batch drops and lab notes — no more than once a month.
+            - list [ref=e707]:
+              - listitem [ref=e708]:
+                - link "Instagram" [ref=e709] [cursor=pointer]:
+                  - /url: https://instagram.com/zyralabs
+              - listitem [ref=e714]:
+                - link "X (Twitter)" [ref=e715] [cursor=pointer]:
+                  - /url: https://twitter.com/zyralabs
+              - listitem [ref=e718]:
+                - link "YouTube" [ref=e719] [cursor=pointer]:
+                  - /url: https://youtube.com/@zyralabs
+              - listitem [ref=e723]:
+                - link "LinkedIn" [ref=e724] [cursor=pointer]:
+                  - /url: https://linkedin.com/company/zyralabs
+        - generic [ref=e729]:
+          - generic [aria-hidden] [ref=e730]:
+            - generic [ref=e731]: Independently verified
+            - generic [ref=e733]: HPLC & MS tested
+            - generic [ref=e735]: Batch-traceable
+            - generic [ref=e737]: Cold-chain handled
+            - generic [ref=e739]: CoA with every order
+          - generic [aria-hidden] [ref=e741]:
+            - generic [ref=e742]: Independently verified
+            - generic [ref=e744]: HPLC & MS tested
+            - generic [ref=e746]: Batch-traceable
+            - generic [ref=e748]: Cold-chain handled
+            - generic [ref=e750]: CoA with every order
+        - generic [ref=e753]:
+          - generic [ref=e754]:
+            - generic [ref=e755]: © 2026 Zyra Labs. All rights reserved.
+            - list [ref=e756]:
+              - listitem [ref=e757]:
+                - link "Refund policy" [ref=e758] [cursor=pointer]:
+                  - /url: /refund-policy
+              - listitem [ref=e759]:
+                - link "Privacy policy" [ref=e760] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=e761]:
+                - link "Terms of service" [ref=e762] [cursor=pointer]:
+                  - /url: /terms-of-service
+              - listitem [ref=e763]:
+                - link "Shipping policy" [ref=e764] [cursor=pointer]:
+                  - /url: /shipping-policy
+          - list "Accepted payment methods" [ref=e765]:
+            - listitem [ref=e766]: Visa
+            - listitem [ref=e767]: Mastercard
+            - listitem [ref=e768]: Amex
+            - listitem [ref=e769]: Discover
+            - listitem [ref=e770]: PayPal
+            - listitem [ref=e771]: Apple Pay
+            - listitem [ref=e772]: Google Pay

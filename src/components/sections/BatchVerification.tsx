@@ -93,57 +93,31 @@ export default function BatchVerification() {
 
   return (
     <section id="verify" className="section-pad relative overflow-hidden bg-bg">
-      {/* Ambient wash. Decorative only — the panel below carries its own
-          contrast and does not depend on these. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-48 top-10 h-[32rem] w-[32rem] rounded-full bg-accent/10 blur-[150px]"
-      />
-
       <div className="container-x relative">
-        <div
-          ref={panelRef}
-          className="relative overflow-hidden rounded-[2rem] border border-line bg-section"
-        >
-          {/* Fine technical grid. Pure CSS, no asset, masked so it fades out
-              before it reaches the copy. */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.55]"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(15,118,110,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,118,110,0.07) 1px, transparent 1px)',
-              backgroundSize: '46px 46px',
-              maskImage: 'radial-gradient(120% 90% at 85% 0%, #000 0%, transparent 72%)',
-              WebkitMaskImage: 'radial-gradient(120% 90% at 85% 0%, #000 0%, transparent 72%)',
-            }}
-          />
-
+        {/* A single hairline box. The blurred accent wash and the technical grid
+            pattern that used to sit behind this panel are both gone — this
+            design marks a region with one rule and a tonal fill, and layering
+            texture under a form only competes with the field the visitor is
+            meant to be looking at. */}
+        <div ref={panelRef} className="relative border border-line bg-section">
           <div className="relative grid gap-10 p-7 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:p-14">
             {/* ── Left: what this is ── */}
             <div className="flex flex-col">
               <Heading
                 eyebrow="Verify Your Batch"
-                eyebrowGap="mb-5"
-                title={'Check the batch\nin front of you.'}
+                title={'Check the batch in front of you.'}
                 intro="Check the documentation and verification details associated with your Jupyter Labs batch. The number is printed on the carton and on the pen label."
               />
 
-              <ul className="mt-9 flex flex-col gap-3">
+              <ul className="mt-8 flex flex-col gap-2.5">
                 {TRUST.map((t) => (
-                  <li key={t} className="flex items-center gap-3 text-sm text-muted">
+                  <li key={t} className="flex items-center gap-3 text-[16px] text-muted">
                     <span
                       aria-hidden="true"
-                      className="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-accent-dark/30 text-accent-dark"
+                      className="grid h-5 w-5 shrink-0 place-items-center border border-line-strong text-ink"
                     >
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path
-                          d="M5 12.5l4.5 4.5L19 7.5"
-                          stroke="currentColor"
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
+                        <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
                       </svg>
                     </span>
                     {t}
@@ -164,8 +138,8 @@ export default function BatchVerification() {
                       <li key={stage} className="flex min-w-0 flex-1 flex-col gap-2">
                         <span
                           aria-hidden="true"
-                          className={`h-[3px] w-full rounded-full transition-colors duration-700 ${
-                            lit ? 'bg-accent-dark' : 'bg-line'
+                          className={`h-[3px] w-full transition-colors duration-500 ${
+                            lit ? 'grad-rule' : 'bg-line-strong'
                           } ${working && !reduced ? 'motion-safe:animate-pulse' : ''}`}
                         />
                         {/* Below sm the four labels cannot fit side by side —
@@ -174,8 +148,8 @@ export default function BatchVerification() {
                             The bars still carry the progress there; the stage
                             name moves to the single caption underneath. */}
                         <span
-                          className={`hidden text-[0.68rem] uppercase leading-[1.3] tracking-[0.16em] transition-colors duration-700 sm:block ${
-                            lit ? 'text-accent-dark' : 'text-muted/70'
+                          className={`hidden text-[13px] uppercase leading-[1.3] transition-colors duration-500 sm:block ${
+                            lit ? 'text-ink' : 'text-faint'
                           }`}
                         >
                           {stage}
@@ -184,7 +158,7 @@ export default function BatchVerification() {
                     )
                   })}
                 </ol>
-                <p className="mt-2.5 text-[0.68rem] uppercase tracking-[0.16em] text-muted sm:hidden">
+                <p className="mt-2.5 text-[13px] uppercase text-muted sm:hidden">
                   {STAGES[Math.max(0, litThrough - 1)]}
                 </p>
               </div>
@@ -192,7 +166,7 @@ export default function BatchVerification() {
 
             {/* ── Right: the lookup ── */}
             <Reveal delay={0.1}>
-              <div className="rounded-[1.75rem] border border-line bg-bg/70 p-6 backdrop-blur-sm sm:p-8">
+              <div className="border border-line bg-bg p-6 sm:p-8">
                 <BatchVerificationForm
                   value={code}
                   onChange={(v) => {
@@ -204,7 +178,7 @@ export default function BatchVerification() {
                   busy={phase === 'verifying'}
                 />
 
-                <p className="mt-5 text-xs leading-[1.5] text-muted">
+                <p className="mt-5 text-[14px] leading-[1.4] text-muted">
                   Independent testing · Batch documentation · Research use only
                 </p>
 

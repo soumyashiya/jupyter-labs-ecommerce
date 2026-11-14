@@ -102,7 +102,7 @@ export default function PaymentCapture() {
         <Navbar />
         <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
           <div className="container-x flex min-h-[50vh] items-center justify-center py-16">
-            <span className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent-dark" />
+            <span className="h-8 w-8 is-round animate-spin border-2 border-line border-t-ink" />
           </div>
         </main>
         <Footer />
@@ -123,7 +123,7 @@ export default function PaymentCapture() {
             <p className="mt-3 max-w-md text-sm text-muted">{loadError || 'Payment link not found.'}</p>
             <Link
               to="/track"
-              className="mt-6 rounded-full border border-line px-7 py-3 text-sm text-ink transition-colors hover:border-accent-dark/40"
+              className="mt-6 rounded-full border border-line px-7 py-3 text-[16px] uppercase text-ink transition-colors hover:border-ink/40"
             >
               Track an order instead
             </Link>
@@ -143,13 +143,13 @@ export default function PaymentCapture() {
         <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
           <div className="container-x flex min-h-[55vh] flex-col items-center justify-center py-16 text-center">
             <Reveal>
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-accent-dark text-bg">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-ink text-bg">
                 <CheckIcon className="h-7 w-7" />
               </div>
-              <p className="mt-6 text-[0.65rem] uppercase tracking-[0.28em] text-accent-dark">
+              <p className="mt-6 text-[0.71rem] uppercase text-ink">
                 Order {order.order_number}
               </p>
-              <h1 className="mt-2 font-display text-4xl tracking-[-0.02em] text-ink lg:text-5xl">Payment confirmed</h1>
+              <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">Payment confirmed</h1>
               <p className="mt-4 max-w-md text-sm text-muted">
                 Thank you — your transfer was verified and your order is being prepared.
               </p>
@@ -158,7 +158,7 @@ export default function PaymentCapture() {
                   href={uploadResult.screenshotUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 text-sm text-accent-dark underline underline-offset-4 hover:text-accent"
+                  className="mt-3 text-sm text-ink underline underline-offset-4 hover:text-accent"
                 >
                   View uploaded screenshot ↗
                 </a>
@@ -166,13 +166,13 @@ export default function PaymentCapture() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   to={`/track/${order.order_number}`}
-                  className="rounded-full bg-accent-dark px-8 py-3.5 text-sm font-medium text-bg transition-all hover:bg-accent hover:shadow-[0_20px_40px_-20px_rgba(15,118,110,0.6)]"
+                  className="rounded-full bg-ink px-8 py-3.5 text-[16px] uppercase text-bg transition-all hover:bg-accent"
                 >
                   Track order
                 </Link>
                 <Link
                   to="/"
-                  className="rounded-full border border-line px-8 py-3.5 text-sm text-ink transition-colors hover:border-accent-dark/40"
+                  className="rounded-full border border-line px-8 py-3.5 text-[16px] uppercase text-ink transition-colors hover:border-ink/40"
                 >
                   Back to home
                 </Link>
@@ -192,8 +192,8 @@ export default function PaymentCapture() {
         <div className="container-x pb-16">
           <Reveal>
             <div className="border-b border-line pb-8">
-              <p className="text-[0.65rem] uppercase tracking-[0.28em] text-accent-dark">Complete payment</p>
-              <h1 className="mt-2 font-display text-4xl tracking-[-0.02em] text-ink lg:text-5xl">
+              <p className="text-[0.71rem] uppercase text-ink">Complete payment</p>
+              <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">
                 Order {order.order_number}
               </h1>
               <p className="mt-3 max-w-xl text-sm text-muted">
@@ -207,9 +207,9 @@ export default function PaymentCapture() {
             {/* Left — order summary + amount + bank details */}
             <div className="flex flex-col gap-6">
               {items.length > 0 && (
-                <Reveal className="rounded-[var(--radius-xl2)] border border-line bg-card p-6">
+                <Reveal className="rounded-[var(--radius-xl2)] border border-line bg-bg p-6">
                   <h2 className="flex items-center gap-2 font-display text-sm text-ink">
-                    <PackageIcon className="h-4 w-4 text-accent-dark" /> Order summary
+                    <PackageIcon className="h-4 w-4 text-ink" /> Order summary
                   </h2>
                   <ul className="mt-4 flex flex-col divide-y divide-line">
                     {items.map((it) => (
@@ -244,12 +244,12 @@ export default function PaymentCapture() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-[var(--radius-xl2)] bg-accent-dark p-7 text-bg"
+                className="rounded-[var(--radius-xl2)] bg-ink p-7 text-bg"
               >
-                <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-bg/70">
+                <p className="flex items-center gap-2 text-[12px] uppercase text-bg/70">
                   <WalletIcon className="h-3.5 w-3.5" /> Amount due
                 </p>
-                <p className="mt-3 font-display text-4xl tracking-tight">{formatApiMoney(order.total, order.currency)}</p>
+                <p className="mt-3 font-display text-4xl">{formatApiMoney(order.total, order.currency)}</p>
               </motion.div>
 
               <Reveal className="flex flex-col gap-3 rounded-[var(--radius-xl2)] border border-line bg-section p-6">
@@ -290,7 +290,7 @@ export default function PaymentCapture() {
             {/* Right — upload proof */}
             <Reveal className="h-fit rounded-[var(--radius-xl2)] border border-line bg-section p-7 lg:sticky lg:top-28">
               <h2 className="flex items-center gap-2 font-display text-xl text-ink">
-                <UploadIcon className="h-5 w-5 text-accent-dark" /> Upload payment screenshot
+                <UploadIcon className="h-5 w-5 text-ink" /> Upload payment screenshot
               </h2>
               <p className="mt-2 text-sm text-muted">PNG, JPG, or PDF · max 25 MB.</p>
 
@@ -306,10 +306,10 @@ export default function PaymentCapture() {
                   pickFile(e.dataTransfer.files?.[0])
                 }}
                 className={`mt-5 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
-                  dragOver ? 'border-accent-dark bg-accent/5' : 'border-line bg-bg hover:border-accent-dark/40'
+                  dragOver ? 'border-ink bg-accent/5' : 'border-line bg-bg hover:border-ink/40'
                 }`}
               >
-                <UploadIcon className={`h-7 w-7 ${dragOver ? 'text-accent-dark' : 'text-muted'}`} />
+                <UploadIcon className={`h-7 w-7 ${dragOver ? 'text-ink' : 'text-muted'}`} />
                 {file ? (
                   <p className="text-sm font-medium text-ink">{file.name}</p>
                 ) : (
@@ -354,7 +354,7 @@ export default function PaymentCapture() {
                 type="button"
                 onClick={submitScreenshot}
                 disabled={!file || uploadStatus === 'uploading'}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-accent-dark py-4 text-sm font-medium text-bg transition-all hover:bg-accent hover:shadow-[0_20px_40px_-20px_rgba(15,118,110,0.6)] disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-sm font-medium text-bg transition-all hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
               >
                 {uploadStatus === 'uploading' ? (
                   <>
@@ -389,23 +389,23 @@ function BankRow({
   copied: boolean
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-card px-4 py-3.5">
+    <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-bg px-4 py-3.5">
       <div className="flex min-w-0 items-center gap-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-section text-accent-dark">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-section text-ink">
           <Icon className="h-4 w-4" />
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] uppercase tracking-wider text-muted">{label}</p>
-          <p className={`truncate text-sm font-medium text-ink ${mono ? 'font-mono tracking-wide' : ''}`}>{value}</p>
+          <p className="text-[11px] uppercase text-muted">{label}</p>
+          <p className={`truncate text-sm font-medium text-ink ${mono ? 'font-mono' : ''}`}>{value}</p>
         </div>
       </div>
       <button
         type="button"
         onClick={onCopy}
         aria-label={`Copy ${label}`}
-        className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-section hover:text-accent-dark"
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-section hover:text-ink"
       >
-        {copied ? <CheckSmallIcon className="h-4 w-4 text-accent-dark" /> : <CopyIcon className="h-4 w-4" />}
+        {copied ? <CheckSmallIcon className="h-4 w-4 text-ink" /> : <CopyIcon className="h-4 w-4" />}
       </button>
     </div>
   )
@@ -424,7 +424,7 @@ function StatusBanner({
     tone === 'pending' ? 'border-amber-300 bg-amber-50 text-ink' : 'border-red-300 bg-red-50 text-red-700'
   const iconColor = tone === 'pending' ? 'text-amber-500' : 'text-red-500'
   return (
-    <div className={`mt-4 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-[13px] font-medium ${styles}`}>
+    <div className={`mt-4 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-[14px] font-medium ${styles}`}>
       <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${iconColor}`} />
       <span>{children}</span>
     </div>

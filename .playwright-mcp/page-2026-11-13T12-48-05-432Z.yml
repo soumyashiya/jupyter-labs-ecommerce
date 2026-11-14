@@ -1,0 +1,52 @@
+- generic [ref=f96e2]:
+  - link "Skip to content" [ref=f96e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f96e4]:
+    - generic [ref=f96e6]:
+      - button "Previous announcement" [ref=f96e7]
+      - paragraph [ref=f96e10]:
+        - link "HPLC-verified at 99%+ purity — certificate of analysis with every lot" [ref=f96e11] [cursor=pointer]:
+          - /url: /#verify
+      - button "Next announcement" [ref=f96e12]
+    - generic [ref=f96e15]:
+      - link "jupyter labs" [ref=f96e16] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f96e17]:
+        - button "Shop" [ref=f96e19]
+        - button "Learn" [ref=f96e22]
+        - button "Support" [ref=f96e25]
+      - generic [ref=f96e27]:
+        - link "Sign in" [ref=f96e29] [cursor=pointer]:
+          - /url: /signin
+        - link "Cart (0 items)" [ref=f96e33] [cursor=pointer]:
+          - /url: /cart
+  - main [ref=f96e38]:
+    - generic [ref=f96e39]:
+      - generic [ref=f96e40]:
+        - img "A researcher holding an ALLUVI GLOW GHK-Cu pre-filled peptide pen beside its carton" [ref=f96e41]
+        - generic [ref=f96e45]:
+          - paragraph [ref=f96e47]: Research-grade peptides
+          - generic [ref=f96e48]: Trusted by 40,000+ researchers
+          - heading "Smarter peptides for modern research" [level=1] [ref=f96e52]
+          - link "Shop peptides now" [ref=f96e55] [cursor=pointer]:
+            - /url: /products
+            - generic [aria-hidden] [ref=f96e57]: Shop peptides now
+      - region "Quality credentials" [ref=f96e61]:
+        - list [ref=f96e62]:
+          - listitem [ref=f96e63]: HPLC-verified at 99%+ purity
+          - listitem [ref=f96e64]: Independent Janoshik certificate of analysis
+          - listitem [ref=f96e65]: Traceable to the lot
+          - listitem [ref=f96e66]: Shipped at 2–8°C
+          - listitem [ref=f96e67]: For laboratory research use only
+        - paragraph [aria-hidden] [ref=f96e68]: Quality assured
+        - list [ref=f96e70]:
+          - listitem [ref=f96e71]: HPLC-verified at 99%+ purity
+          - listitem [ref=f96e73]: Independent Janoshik certificate of analysis
+          - listitem [ref=f96e75]: Traceable to the lot
+          - listitem [ref=f96e77]: Shipped at 2–8°C
+          - listitem [ref=f96e79]: For laboratory research use only
+          - listitem [ref=f96e81]: HPLC-verified at 99%+ purity
+          - listitem [ref=f96e83]: Independent Janoshik certificate of analysis
+          - listitem [ref=f96e85]: Traceable to the lot
+          - listitem [ref=f96e87]: Shipped at 2–8°C
+          - listitem [ref=f96e89]: For laboratory research use only

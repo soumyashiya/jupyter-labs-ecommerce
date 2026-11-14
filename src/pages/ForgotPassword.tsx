@@ -5,7 +5,7 @@ import { useSeo } from '../lib/useSeo'
 import type { ApiError } from '../types/api'
 
 const inputCls =
-  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-accent-dark focus:outline-none'
+  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:outline-none'
 
 export default function ForgotPassword() {
   useSeo({ title: 'Forgot password — Jupyter Labs', path: '/forgot-password', noindex: true })
@@ -53,16 +53,16 @@ export default function ForgotPassword() {
             to="/"
             className="mb-10 inline-flex items-center gap-2.5 font-display text-ink"
           >
-            <span className="text-2xl font-semibold lowercase tracking-[-0.05em]" style={{ fontFeatureSettings: '"ss01", "cv01"' }}>
-              <span className="italic text-accent-dark">j</span>upyter
+            <span className="text-2xl font-medium lowercase" style={{ fontFeatureSettings: '"ss01", "cv01"' }}>
+              <span className="italic text-ink">j</span>upyter
             </span>
-            <span className="h-5 w-px bg-accent-dark/40" />
-            <span className="text-[0.7rem] uppercase tracking-[0.34em] text-accent-dark">Labs</span>
+            <span className="h-5 w-px bg-ink/40" />
+            <span className="text-[0.76rem] uppercase text-ink">Labs</span>
           </Link>
 
           <div className="border-b border-line pb-6 text-center sm:pb-8">
-            <p className="text-[0.65rem] uppercase tracking-[0.28em] text-accent-dark">Account recovery</p>
-            <h1 className="mt-2 font-display text-3xl tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
+            <p className="text-[0.71rem] uppercase text-ink">Account recovery</p>
+            <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl lg:text-5xl">
               Forgot password
             </h1>
             <p className="mt-3 text-sm text-muted">
@@ -73,7 +73,7 @@ export default function ForgotPassword() {
           {sentTo ? (
             <div className="mt-8 flex flex-col gap-6 sm:mt-10" role="status" aria-live="polite">
               <div className="rounded-2xl border border-line bg-bg/60 p-5">
-                <p className="text-xs uppercase tracking-[0.22em] text-accent-dark">Check your inbox</p>
+                <p className="text-xs uppercase text-ink">Check your inbox</p>
                 <p className="mt-2 text-sm text-ink">
                   {message ?? 'If an account exists with this email, a password reset link has been sent.'}
                 </p>
@@ -88,14 +88,14 @@ export default function ForgotPassword() {
                   setSentTo(null)
                   setMessage(null)
                 }}
-                className="rounded-full border border-line px-7 py-3 text-sm text-ink transition-colors hover:border-accent-dark hover:text-accent-dark"
+                className="rounded-full border border-line px-7 py-3 text-[16px] uppercase text-ink transition-colors hover:border-ink hover:text-ink"
               >
                 Use a different email
               </button>
 
               <p className="text-center text-sm text-muted">
                 Back to{' '}
-                <Link to="/signin" className="text-accent-dark hover:text-accent">
+                <Link to="/signin" className="text-ink hover:text-accent">
                   Sign in
                 </Link>
               </p>
@@ -103,7 +103,7 @@ export default function ForgotPassword() {
           ) : (
             <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-4 sm:mt-10">
               <label className="flex flex-col gap-2">
-                <span className="text-xs uppercase tracking-[0.22em] text-muted">Email</span>
+                <span className="text-xs uppercase text-muted">Email</span>
                 <input
                   className={inputCls}
                   type="email"
@@ -125,14 +125,14 @@ export default function ForgotPassword() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-2 rounded-full bg-accent-dark px-7 py-3 text-sm text-bg transition-colors hover:bg-accent disabled:opacity-70"
+                className="mt-2 rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-colors hover:bg-accent disabled:opacity-70"
               >
                 {submitting ? 'Sending link…' : 'Send reset link'}
               </button>
 
               <p className="mt-6 text-center text-sm text-muted">
                 Remembered it?{' '}
-                <Link to="/signin" className="text-accent-dark hover:text-accent">
+                <Link to="/signin" className="text-ink hover:text-accent">
                   Back to sign in
                 </Link>
               </p>

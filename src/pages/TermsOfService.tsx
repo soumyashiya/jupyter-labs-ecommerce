@@ -101,7 +101,7 @@ export default function TermsOfService() {
         <p className="font-medium text-ink">Jupyter Labs</p>
         <p>
           Email:{' '}
-          <a href={`mailto:${SUPPORT_EMAIL}`} className="text-accent-dark underline">
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="text-ink underline">
             {SUPPORT_EMAIL}
           </a>
         </p>

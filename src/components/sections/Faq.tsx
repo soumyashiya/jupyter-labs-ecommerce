@@ -1,29 +1,44 @@
-import { useId, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Reveal from '../ui/Reveal'
 import SplitReveal from '../ui/SplitReveal'
 import CtaLink from '../ui/CtaLink'
+import Chip from '../ui/Chip'
 import { FAQS } from '../../lib/content'
 import { useReducedMotion } from '../../lib/useReducedMotion'
 
 type Faq = (typeof FAQS)[number]
 
+/** Categories in the order they first appear, so the chip row is stable. */
+const CATEGORIES = Array.from(new Set(FAQS.map((f) => f.category)))
+
 /**
- * Homepage FAQ — a sticky editorial column on the left, the questions on the
- * right.
+ * Homepage FAQ — heading on the left, questions on the right.
  *
- * Why this shape rather than a centred stack: the questions are the scannable
- * part, so they get the wider column and the reader's eye line, while the ask
- * ("still stuck? talk to us") stays pinned beside them for the whole scroll
- * instead of being buried under the last answer.
+ * The split is the reference design's own FAQ layout, and it earns its keep:
+ * the questions are the scannable part, so they take the wider column and the
+ * reader's eye line, while the ask ("still stuck? talk to us") stays pinned
+ * beside them for the whole scroll instead of being buried under the last
+ * answer.
  *
- * One panel open at a time, the first open on arrival — so the section never
- * reads as a wall of closed bars, and a reader always has an example of what
- * opening one gives them. Content lives in lib/content.ts; the matching
+ * Rows are separated by a single hairline rather than being boxed into cards.
+ * Six bordered cards stacked vertically produce twelve horizontal rules where
+ * seven will do, and the list reads as a list rather than as six objects.
+ *
+ * One panel open at a time, the first open on arrival, so the section never
+ * reads as a wall of closed bars. Content lives in lib/content.ts; the matching
  * FAQPage JSON-LD is emitted from App.tsx off that same list.
  */
 export default function Faq() {
-  const [open, setOpen] = useState<number | null>(0)
+  const [category, setCategory] = useState(CATEGORIES[0])
+  const [open, setOpen] = useState<string | null>(null)
+
+  const shown = useMemo(() => FAQS.filter((f) => f.category === category), [category])
+
+  // The first question of whichever category is showing starts open, so the
+  // panel is never a wall of closed bars. Keyed by question rather than index
+  // so switching category cannot leave a stale row expanded.
+  const openKey = open ?? shown[0]?.q
 
   return (
     <section id="faq" className="section-pad relative bg-bg">
@@ -31,33 +46,25 @@ export default function Faq() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           {/* ── Ask ── */}
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
+            <div className="lg:sticky lg:top-32">
               <Reveal>
-                <p className="eyebrow mb-4 inline-flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                  Questions
-                </p>
+                <p className="eyebrow mb-3">Ordering From Jupyter Labs</p>
               </Reveal>
 
-              <SplitReveal
-                as="h2"
-                mode="lines"
-                stagger={0.12}
-                className="type-section font-display font-medium leading-[1.08] tracking-[-0.015em] text-ink"
-              >
-                {'Everything you\nneed to know.'}
+              <SplitReveal as="h2" delay={0.08} className="type-section font-display uppercase text-ink">
+                Everything you need to know.
               </SplitReveal>
 
-              <Reveal delay={0.15}>
-                <p className="mt-6 max-w-md text-base leading-[1.55] text-muted text-pretty">
+              <Reveal delay={0.16}>
+                <p className="mt-4 max-w-md text-[16px] leading-[1.4] text-muted text-pretty">
                   Testing, documentation, storage and delivery — the answers behind every order. Anything
                   not covered here, the lab will answer directly.
                 </p>
               </Reveal>
 
-              <Reveal delay={0.25}>
+              <Reveal delay={0.24}>
                 <div className="mt-8">
-                  <CtaLink to="/contact" variant="outline" arrow>
+                  <CtaLink to="/contact" arrow>
                     Contact Support
                   </CtaLink>
                 </div>
@@ -67,12 +74,45 @@ export default function Faq() {
 
           {/* ── Questions ── */}
           <div className="lg:col-span-7">
-            <ul className="space-y-3">
-              {FAQS.map((f, i) => (
-                <li key={f.q}>
-                  <Reveal delay={Math.min(i, 4) * 0.06} y={24}>
-                    <Item index={i} faq={f} open={open === i} onToggle={() => setOpen(open === i ? null : i)} />
-                  </Reveal>
+            {/* Category chips, as in the reference. Six questions is few enough
+                to list in full, but the chips are what let the section grow
+                without turning into a scroll of its own. */}
+            <Reveal>
+              <div role="tablist" aria-label="Question categories" className="mb-6 flex flex-wrap gap-2">
+                {CATEGORIES.map((c) => (
+                  <Chip
+                    key={c}
+                    tab
+                    id={`faq-tab-${c}`}
+                    controls="faq-panel"
+                    active={category === c}
+                    onClick={() => {
+                      setCategory(c)
+                      setOpen(null)
+                    }}
+                  >
+                    {c}
+                  </Chip>
+                ))}
+              </div>
+            </Reveal>
+
+            {/* The top rule closes the list off; each row then supplies its own
+                bottom rule, so there is exactly one line between neighbours. */}
+            <ul
+              id="faq-panel"
+              role="tabpanel"
+              aria-labelledby={`faq-tab-${category}`}
+              className="border-t border-line"
+            >
+              {shown.map((f, i) => (
+                <li key={f.q} className="border-b border-line">
+                  <Item
+                    index={i}
+                    faq={f}
+                    open={openKey === f.q}
+                    onToggle={() => setOpen(openKey === f.q ? '' : f.q)}
+                  />
                 </li>
               ))}
             </ul>
@@ -98,13 +138,7 @@ function Item({
   const reduced = useReducedMotion()
 
   return (
-    <div
-      className={`overflow-hidden rounded-[var(--radius-xl2)] border transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        open
-          ? 'border-accent-dark/25 bg-section shadow-[0_24px_60px_-40px_rgba(15,118,110,0.45)]'
-          : 'border-line bg-card hover:border-accent-dark/25'
-      }`}
-    >
+    <>
       <h3>
         <button
           type="button"
@@ -112,40 +146,29 @@ function Item({
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           id={`${id}-trigger`}
-          className="group flex w-full items-start gap-4 px-6 py-5 text-left sm:gap-6 sm:px-8 sm:py-6"
+          className="flex w-full items-center gap-5 py-5 text-left"
         >
-          <span
-            className={`mt-0.5 shrink-0 font-display text-sm font-medium tabular-nums transition-colors duration-400 sm:mt-1 ${
-              open ? 'text-accent-dark' : 'text-muted/70 group-hover:text-accent-dark'
-            }`}
-            aria-hidden="true"
-          >
+          <span className="shrink-0 font-display text-[14px] tabular-nums text-muted" aria-hidden="true">
             0{index + 1}
           </span>
 
-          <span
-            className={`flex-1 font-display text-base font-medium leading-[1.35] tracking-[-0.01em] transition-colors duration-400 sm:text-lg ${
-              open ? 'text-accent-dark' : 'text-ink group-hover:text-accent-dark'
-            }`}
-          >
-            {faq.q}
-          </span>
+          <span className="flex-1 font-display text-[17px] uppercase leading-[1.2] text-ink">{faq.q}</span>
 
-          {/* Plus that rotates into a minus — one stroke holds, the other turns,
-              so it never jumps between two icons. Matches /research. */}
-          <span
+          {/* A chevron that rotates to point up when open — one shape rotating
+              reads as a state change, where swapping two glyphs reads as a
+              replacement. */}
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 12 8"
+            fill="none"
             aria-hidden="true"
-            className={`relative mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors duration-400 ${
-              open ? 'border-accent-dark bg-accent-dark text-bg' : 'border-line text-accent-dark group-hover:border-accent-dark'
+            className={`shrink-0 text-ink transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] ${
+              open ? 'rotate-180' : ''
             }`}
           >
-            <span className="absolute h-px w-3 bg-current" />
-            <span
-              className={`absolute h-3 w-px bg-current transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                open ? 'rotate-90' : 'rotate-0'
-              }`}
-            />
-          </span>
+            <path d="M0.9 1.2L6 6.3L11.1 1.2" stroke="currentColor" strokeWidth="1.4" />
+          </svg>
         </button>
       </h3>
 
@@ -159,29 +182,25 @@ function Item({
             initial={reduced ? false : { height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.3, ease: [0.165, 0.84, 0.44, 1] }}
             className="overflow-hidden"
           >
             {/* Indented to the question text, not the number, so the answer
                 hangs off the same line the eye is already following. */}
-            <div className="px-6 pb-6 sm:pb-7 sm:pl-[4.25rem] sm:pr-16">
-              <p className="max-w-xl text-sm leading-[1.65] text-muted text-pretty">{faq.a}</p>
+            <div className="pb-6 pl-[2.6rem] pr-8">
+              <p className="max-w-xl text-[16px] leading-[1.5] text-muted text-pretty">{faq.a}</p>
 
               {'link' in faq && faq.link && (
-                <CtaLink
-                  to={faq.link.to}
-                  variant="outline"
-                  plain
-                  className="mt-5 !px-5 !py-2 !text-[0.8rem]"
-                  arrow
-                >
-                  {faq.link.label}
-                </CtaLink>
+                <div className="mt-5">
+                  <CtaLink to={faq.link.to} variant="outline" arrow>
+                    {faq.link.label}
+                  </CtaLink>
+                </div>
               )}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </>
   )
 }

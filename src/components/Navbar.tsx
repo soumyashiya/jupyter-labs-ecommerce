@@ -6,6 +6,7 @@ import { responsive } from '../lib/responsiveImage'
 import { scrollToHash } from './SmoothScroll'
 import { useCart } from '../lib/CartContext'
 import { useAuth } from '../lib/AuthContext'
+import AnnouncementBar from './AnnouncementBar'
 
 const MENU_EASE = [0.16, 1, 0.3, 1] as const
 
@@ -160,6 +161,10 @@ export default function Navbar() {
   }
 
   const solid = scrolled || open || menu !== null || location.pathname !== '/'
+  // Over the homepage hero the header has no background of its own and sits on
+  // the photograph, so everything in it inverts to white. Everywhere else — and
+  // as soon as the page scrolls — it is dark type on a white bar.
+  const onDark = !solid
 
   return (
     <>
@@ -171,31 +176,37 @@ export default function Navbar() {
         onMouseLeave={scheduleClose}
         className="fixed inset-x-0 top-0 z-[80]"
       >
-        {/* Full-bleed frosted bar (sits behind the width-capped content). */}
+        <AnnouncementBar />
+
+        {/* The bar itself. Flat white with a single hairline beneath it — this
+            design separates the header from the page with a 1px rule, never a
+            shadow or a blur. */}
         <div
-          className={`pointer-events-none absolute inset-0 -z-10 transition-opacity duration-500 ${
-            solid ? 'opacity-100' : 'opacity-0'
+          className={`pointer-events-none absolute inset-x-0 bottom-0 top-9 -z-10 border-b transition-opacity duration-500 ${
+            solid ? 'border-line bg-white opacity-100' : 'border-transparent opacity-0'
           }`}
-        >
-          <div className="glass h-full w-full" />
-        </div>
+        />
 
         <div
-          className={`container-x flex items-center justify-between transition-all duration-500 ${
-            scrolled ? 'py-3' : 'py-5'
+          className={`container-x flex h-[72px] items-center justify-between transition-colors duration-500 lg:h-[88px] ${
+            onDark ? 'text-white' : 'text-ink'
           }`}
         >
-          <Link to="/" className="group inline-flex items-center gap-2.5 font-display text-ink">
-            <span
-              className="relative text-2xl font-semibold lowercase tracking-[-0.05em]"
-              style={{ fontFeatureSettings: '"ss01", "cv01"' }}
-            >
-              <span className="italic text-accent-dark transition-colors duration-500 group-hover:text-accent">j</span>
-              upyter
-              <span className="absolute -bottom-1 left-0 h-[2px] w-[0.45em] origin-left scale-x-0 bg-accent-dark transition-transform duration-500 group-hover:scale-x-100" />
+          {/* Wordmark lockup: "JUPYTER" as the heavy display word, a square
+              accent mark, and "LABS" set small and widely tracked as the
+              descriptor. Colour is inherited, so it flips with the bar
+              (white over the hero, ink once solid); the accent mark reads on
+              both. */}
+          <Link
+            to="/"
+            aria-label="Jupyter Labs — home"
+            className="inline-flex items-center gap-2 leading-none lg:gap-2.5"
+          >
+            <span className="font-display text-[22px] font-semibold uppercase tracking-[-0.02em] lg:text-[26px]">
+              Jupyter
             </span>
-            <span className="h-5 w-px bg-accent-dark/40 transition-colors duration-500 group-hover:bg-accent" />
-            <span className="text-[0.7rem] uppercase tracking-[0.34em] text-accent-dark transition-colors duration-500 group-hover:text-accent">
+            <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 bg-accent lg:h-2 lg:w-2" />
+            <span className="text-[11px] font-medium uppercase tracking-[0.32em] opacity-75 lg:text-[12px]">
               Labs
             </span>
           </Link>
@@ -204,30 +215,33 @@ export default function Navbar() {
               items and three utility controls collide — "Why Us" and the CTA
               both wrapped to two lines. Tablets get the overlay menu, which has
               the same sub-navigation as accordions. */}
-          <nav className="hidden items-center gap-9 lg:flex">
-            {NAV.map((n) =>
-              n.panel ? (
-                <div
-                  key={n.label}
-                  className="relative"
-                  onMouseEnter={() => openMenu(n.label)}
-                >
+          {/* Centred nav. The first entry is boxed as the primary route into
+              the catalogue — the reference gives exactly one nav item a solid
+              block and leaves the rest as plain labels, which is what stops a
+              row of equal-weight links from reading as undifferentiated. */}
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 lg:flex">
+            {NAV.map((n, i) => {
+              const primary = i === 0
+              const boxed = primary
+                ? onDark
+                  ? 'bg-white px-4 py-2 text-ink'
+                  : 'bg-ink px-4 py-2 text-white uppercase'
+                : ''
+              const label = (
+                <span className={primary ? '' : 'link-sweep'}>{n.label}</span>
+              )
+
+              return n.panel ? (
+                <div key={n.label} className="relative" onMouseEnter={() => openMenu(n.label)}>
                   <button
                     type="button"
                     data-menu-trigger={n.label}
                     aria-haspopup="true"
                     aria-expanded={menu === n.label}
                     onClick={() => (menu === n.label ? setMenu(null) : openMenu(n.label))}
-                    className={`group relative inline-flex items-center text-sm tracking-wide transition-colors ${
-                      menu === n.label ? 'text-ink' : 'text-ink/75 hover:text-ink'
-                    }`}
+                    className={`inline-flex items-center text-[16px] uppercase leading-none transition-colors duration-300 ${boxed}`}
                   >
-                    {n.label}
-                    <span
-                      className={`absolute -bottom-1 left-0 h-px bg-accent-dark transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                        menu === n.label ? 'w-full' : 'w-0 group-hover:w-full'
-                      }`}
-                    />
+                    {label}
                   </button>
                 </div>
               ) : (
@@ -236,13 +250,12 @@ export default function Navbar() {
                   href={n.href}
                   onClick={(e) => go(e, n.href!)}
                   onMouseEnter={scheduleClose}
-                  className="group relative text-sm tracking-wide text-ink/75 transition-colors hover:text-ink"
+                  className={`inline-flex items-center text-[16px] uppercase leading-none transition-colors duration-300 ${boxed}`}
                 >
-                  {n.label}
-                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent-dark transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" />
+                  {label}
                 </a>
-              ),
-            )}
+              )
+            })}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -255,25 +268,24 @@ export default function Navbar() {
                   aria-haspopup="menu"
                   aria-expanded={accountOpen}
                   onClick={() => setAccountOpen((v) => !v)}
-                  className="relative grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-ink transition-all hover:border-accent-dark/40 hover:text-accent-dark"
+                  className="relative grid h-10 w-10 place-items-center transition-opacity duration-300 hover:opacity-60"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
                     <circle cx="12" cy="8" r="4" />
                     <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
                   </svg>
-                  <span
-                    aria-hidden="true"
-                    className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-accent-dark ring-2 ring-bg"
-                  />
+                  {/* Signed-in marker. A square pip, like every other small
+                      indicator in this design. */}
+                  <span aria-hidden="true" className="absolute right-1 top-1 h-1.5 w-1.5 bg-accent" />
                 </button>
               ) : (
                 <Link
                   to="/signin"
                   aria-label="Sign in"
                   title="Sign in"
-                  className="relative grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-ink transition-all hover:border-accent-dark/40 hover:text-accent-dark"
+                  className="relative grid h-10 w-10 place-items-center transition-opacity duration-300 hover:opacity-60"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
                     <circle cx="12" cy="8" r="4" />
                     <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
                   </svg>
@@ -288,16 +300,16 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -8, scale: 0.97 }}
                     transition={{ duration: 0.18, ease: MENU_EASE }}
-                    className="glass absolute right-0 top-[calc(100%+0.6rem)] z-[90] w-56 overflow-hidden rounded-2xl border border-line py-1.5 shadow-lg"
+                    className="absolute right-0 top-[calc(100%+0.75rem)] z-[90] w-56 border border-line bg-white"
                   >
-                    <div className="border-b border-line px-4 py-2.5 text-sm text-muted">
+                    <div className="border-b border-line px-4 py-2.5 text-[14px] uppercase text-muted">
                       Signed in as <span className="text-ink">{user?.name?.split(' ')[0] || 'researcher'}</span>
                     </div>
                     <Link
                       to="/orders"
                       role="menuitem"
                       onClick={() => setAccountOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ink transition-colors hover:bg-card"
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-[16px] text-ink transition-colors hover:bg-section"
                     >
                       My orders
                     </Link>
@@ -305,7 +317,7 @@ export default function Navbar() {
                       to="/track"
                       role="menuitem"
                       onClick={() => setAccountOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ink transition-colors hover:bg-card"
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-[16px] text-ink transition-colors hover:bg-section"
                     >
                       Track order
                     </Link>
@@ -317,7 +329,7 @@ export default function Navbar() {
                         logout()
                         navigate('/signin')
                       }}
-                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm text-ink transition-colors hover:bg-card"
+                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[16px] text-ink transition-colors hover:bg-section"
                     >
                       Sign out
                     </button>
@@ -329,15 +341,15 @@ export default function Navbar() {
             <Link
               to="/cart"
               aria-label={`Cart (${count} items)`}
-              className="relative grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-ink transition-all hover:border-accent-dark/40 hover:text-accent-dark"
+              className="relative grid h-10 w-10 place-items-center transition-opacity duration-300 hover:opacity-60"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
                 <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6" />
                 <circle cx="9" cy="20" r="1.5" />
                 <circle cx="18" cy="20" r="1.5" />
               </svg>
               {count > 0 && (
-                <span className="absolute -right-1 -top-1 grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-accent-dark px-1 text-[0.65rem] font-semibold text-bg">
+                <span className="absolute right-0 top-0 grid h-4 min-w-4 place-items-center bg-accent px-1 text-[11px] leading-none text-white">
                   {count}
                 </span>
               )}
@@ -345,11 +357,20 @@ export default function Navbar() {
 
             <button
               aria-label="Menu"
+              aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="relative z-50 flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
+              className="relative z-50 flex h-11 w-11 flex-col items-center justify-center gap-[5px] lg:hidden"
             >
-              <span className={`h-px w-6 bg-ink transition-all ${open ? 'translate-y-[3px] rotate-45' : ''}`} />
-              <span className={`h-px w-6 bg-ink transition-all ${open ? '-translate-y-[3px] -rotate-45' : ''}`} />
+              <span
+                className={`h-px w-5 bg-current transition-transform duration-300 ${
+                  open ? 'translate-y-[3px] rotate-45' : ''
+                }`}
+              />
+              <span
+                className={`h-px w-5 bg-current transition-transform duration-300 ${
+                  open ? '-translate-y-[3px] -rotate-45' : ''
+                }`}
+              />
             </button>
           </div>
         </div>
@@ -366,7 +387,7 @@ export default function Navbar() {
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.28, ease: MENU_EASE }}
                   onMouseEnter={cancelClose}
-                  className="absolute inset-x-0 top-full hidden border-b border-line bg-bg/98 shadow-[0_40px_80px_-40px_rgba(15,118,110,0.35)] backdrop-blur-xl lg:block"
+                  className="absolute inset-x-0 top-full hidden border-y border-line bg-white lg:block"
                 >
                   {n.panel === 'columns' ? (
                     <div className="container-x grid gap-10 py-9 lg:grid-cols-12">
@@ -397,7 +418,7 @@ export default function Navbar() {
                         <Link
                           to={n.featured.href}
                           onClick={() => setMenu(null)}
-                          className="group relative block h-56 overflow-hidden rounded-[var(--radius-xl2)] border border-line transition-all duration-500 hover:-translate-y-0.5 hover:border-accent-dark/30 hover:shadow-[0_32px_64px_-28px_rgba(15,118,110,0.4)] lg:col-span-4 lg:h-full lg:min-h-[14rem]"
+                          className="group relative block h-56 overflow-hidden lg:col-span-4 lg:h-full lg:min-h-[14rem]"
                         >
                           <img
                             src={n.featured.img}
@@ -408,20 +429,18 @@ export default function Navbar() {
                             alt=""
                             loading="lazy"
                             decoding="async"
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                           />
-                          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[82%] bg-gradient-to-t from-ink/92 from-25% via-ink/45 via-65% to-transparent" />
-                          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[82%] bg-gradient-to-t from-accent-dark/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                          <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full bg-bg/90 text-ink transition-all duration-500 group-hover:bg-accent-dark group-hover:text-bg">
-                            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                              <path d="M1 7h11M8 2.5 12.5 7 8 11.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                          </span>
+                          {/* A single scrim, dark enough at the foot to carry
+                              white type over any part of the photograph. */}
+                          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[82%] bg-gradient-to-t from-ink/90 from-20% via-ink/40 via-70% to-transparent" />
                           <span className="absolute inset-x-0 bottom-0 p-5">
-                            <span className="block font-display text-lg font-medium leading-[1.2] text-bg">
+                            <span className="block font-display text-[20px] uppercase leading-[1.2] text-white">
                               {n.featured.label}
                             </span>
-                            <span className="mt-1.5 block text-xs leading-[1.45] text-bg/80">{n.featured.desc}</span>
+                            <span className="mt-1.5 block text-[14px] leading-[1.4] text-white/75">
+                              {n.featured.desc}
+                            </span>
                           </span>
                         </Link>
                       )}
@@ -435,7 +454,7 @@ export default function Navbar() {
                           key={a.name}
                           to={a.href}
                           onClick={() => setMenu(null)}
-                          className="group relative block h-36 overflow-hidden rounded-2xl border border-line transition-all duration-500 hover:-translate-y-0.5 hover:border-accent-dark/30 hover:shadow-[0_24px_48px_-24px_rgba(15,118,110,0.4)] xl:h-40"
+                          className="group relative block h-36 overflow-hidden xl:h-40"
                         >
                           <img
                             src={a.img}
@@ -443,16 +462,10 @@ export default function Navbar() {
                             alt=""
                             loading="lazy"
                             decoding="async"
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                           />
-                          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-ink/92 from-25% via-ink/45 via-65% to-transparent" />
-                          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-accent-dark/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                          <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full bg-bg/90 text-ink transition-all duration-500 group-hover:bg-accent-dark group-hover:text-bg">
-                            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                              <path d="M1 7h11M8 2.5 12.5 7 8 11.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                          </span>
-                          <span className="absolute inset-x-0 bottom-0 p-4 font-display text-sm font-medium leading-[1.2] text-bg">
+                          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-ink/90 from-20% via-ink/40 via-70% to-transparent" />
+                          <span className="absolute inset-x-0 bottom-0 p-4 font-display text-[15px] uppercase leading-[1.2] text-white">
                             {a.name}
                           </span>
                         </Link>
@@ -468,12 +481,12 @@ export default function Navbar() {
                               <Link
                                 to={`/products/${p.slug}`}
                                 onClick={() => setMenu(null)}
-                                className="group block rounded-lg py-1.5 transition-colors"
+                                className="group block py-1.5"
                               >
-                                <span className="block text-sm leading-[1.3] text-ink/85 transition-colors group-hover:text-accent-dark">
-                                  {p.name}
+                                <span className="block text-[16px] uppercase leading-[1.3] text-ink">
+                                  <span className="link-sweep">{p.name}</span>
                                 </span>
-                                <span className="block text-[0.7rem] leading-[1.3] text-muted">
+                                <span className="block text-[14px] leading-[1.3] text-muted">
                                   {p.tagline.split(' · ')[0]}
                                 </span>
                               </Link>
@@ -484,23 +497,22 @@ export default function Navbar() {
 
                       <div className="lg:col-span-4 lg:border-l lg:border-line lg:pl-8">
                         <p className="eyebrow mb-3.5">Full Catalogue</p>
-                        <p className="text-sm leading-[1.5] text-muted">
+                        <p className="text-[16px] leading-[1.4] text-muted">
                           Every compound HPLC-verified, independently tested and documented to the lot.
                         </p>
                         <Link
                           to={n.href!}
                           onClick={() => setMenu(null)}
-                          className="group mt-4 inline-flex items-center gap-2 rounded-full bg-accent-dark px-5 py-2.5 text-sm text-bg transition-colors hover:bg-accent"
+                          className="mt-5 inline-flex h-11 items-center bg-ink px-6 text-[16px] uppercase leading-none text-white transition-colors duration-300 hover:bg-accent"
                         >
                           Shop All
-                          <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
                         </Link>
                         <Link
                           to="/compound-finder"
                           onClick={() => setMenu(null)}
-                          className="mt-4 block text-sm text-accent-dark underline underline-offset-4 transition-colors hover:text-accent"
+                          className="mt-4 block text-[14px] uppercase text-ink"
                         >
-                          Not sure which one? Find your compound
+                          <span className="link-sweep-on">Not sure which one? Find your compound</span>
                         </Link>
                       </div>
                     </div>
@@ -521,13 +533,9 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: MENU_EASE }}
-            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-bg/98 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-white lg:hidden"
           >
-            <div className="grain pointer-events-none fixed inset-0 opacity-30" />
-            <div className="pointer-events-none fixed -right-24 top-10 h-80 w-80 rounded-full bg-accent/15 blur-[120px]" />
-            <div className="pointer-events-none fixed -left-24 bottom-10 h-80 w-80 rounded-full bg-sand/30 blur-[120px]" />
-
-            <nav className="container-x relative flex min-h-full flex-col pb-[max(2rem,env(safe-area-inset-bottom))] pt-24">
+            <nav className="container-x relative flex min-h-full flex-col pb-[max(2rem,env(safe-area-inset-bottom))] pt-28">
               <div className="my-auto flex w-full flex-col gap-1">
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
@@ -551,11 +559,15 @@ export default function Navbar() {
                           type="button"
                           aria-expanded={mobileSection === n.label}
                           onClick={() => setMobileSection((v) => (v === n.label ? null : n.label))}
-                          className="group flex w-full items-center justify-between border-b border-line py-3.5 text-left font-display text-[clamp(1.85rem,10vw,3rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink"
+                          className="group flex w-full items-center justify-between border-b border-line py-3.5 text-left font-display text-[26px] uppercase leading-[1.15] text-ink"
                         >
                           {n.label}
+                          {/* A plus that rotates into a cross — the open/closed
+                              state has to be visible without colour, since the
+                              row is otherwise entirely monochrome. */}
                           <span
-                            className={`text-2xl text-accent-dark transition-transform duration-400 ${
+                            aria-hidden="true"
+                            className={`text-xl leading-none text-ink transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] ${
                               mobileSection === n.label ? 'rotate-45' : ''
                             }`}
                           >
@@ -591,16 +603,16 @@ export default function Navbar() {
                                     <Link
                                       to={n.href!}
                                       onClick={() => setOpen(false)}
-                                      className="inline-flex items-center gap-2 text-sm font-medium text-accent-dark"
+                                      className="inline-flex h-11 items-center bg-ink px-6 text-[16px] uppercase leading-none text-white"
                                     >
-                                      Shop All →
+                                      Shop All
                                     </Link>
                                     <Link
                                       to="/compound-finder"
                                       onClick={() => setOpen(false)}
-                                      className="inline-flex items-center gap-2 text-sm text-muted underline underline-offset-4"
+                                      className="block text-[14px] uppercase text-muted"
                                     >
-                                      Find your compound
+                                      <span className="link-sweep-on">Find your compound</span>
                                     </Link>
                                   </>
                                 ) : (
@@ -622,12 +634,10 @@ export default function Navbar() {
                       <a
                         href={n.href}
                         onClick={(e) => go(e, n.href!)}
-                        className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[clamp(1.85rem,10vw,3rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink"
+                        className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[26px] uppercase leading-[1.15] text-ink"
                       >
                         {n.label}
-                        <span className="text-2xl text-accent-dark opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
-                          →
-                        </span>
+                        <Chev />
                       </a>
                     )}
                   </motion.div>
@@ -641,12 +651,10 @@ export default function Navbar() {
                   <Link
                     to="/track"
                     onClick={() => setOpen(false)}
-                    className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[clamp(1.85rem,10vw,3rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink"
+                    className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[26px] uppercase leading-[1.15] text-ink"
                   >
                     Track order
-                    <span className="text-2xl text-accent-dark opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
-                      →
-                    </span>
+                    <Chev />
                   </Link>
                 </motion.div>
 
@@ -659,12 +667,10 @@ export default function Navbar() {
                     <Link
                       to="/orders"
                       onClick={() => setOpen(false)}
-                      className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[clamp(1.85rem,10vw,3rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink"
+                      className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[26px] uppercase leading-[1.15] text-ink"
                     >
                       My orders
-                      <span className="text-2xl text-accent-dark opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
-                        →
-                      </span>
+                      <Chev />
                     </Link>
                   </motion.div>
                 )}
@@ -680,7 +686,7 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 34 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.14 + (NAV.length + 2) * 0.07, ease: MENU_EASE }}
-                    className="group flex items-center justify-between border-b border-line py-3.5 text-left font-display text-[clamp(1.85rem,10vw,3rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink"
+                    className="group flex items-center justify-between border-b border-line py-3.5 text-left font-display text-[26px] uppercase leading-[1.15] text-ink"
                   >
                     <span>
                       Sign out
@@ -688,9 +694,7 @@ export default function Navbar() {
                         · {user?.name?.split(' ')[0] || 'researcher'}
                       </span>
                     </span>
-                    <span className="text-2xl text-accent-dark opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
-                      →
-                    </span>
+                    <Chev />
                   </motion.button>
                 ) : (
                   <>
@@ -702,12 +706,10 @@ export default function Navbar() {
                       <Link
                         to="/signin"
                         onClick={() => setOpen(false)}
-                        className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[clamp(1.85rem,10vw,3rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink"
+                        className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[26px] uppercase leading-[1.15] text-ink"
                       >
                         Sign in
-                        <span className="text-2xl text-accent-dark opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
-                          →
-                        </span>
+                        <Chev />
                       </Link>
                     </motion.div>
                     <motion.div
@@ -718,12 +720,10 @@ export default function Navbar() {
                       <Link
                         to="/register"
                         onClick={() => setOpen(false)}
-                        className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[clamp(1.85rem,10vw,3rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink"
+                        className="group flex items-center justify-between border-b border-line py-3.5 font-display text-[26px] uppercase leading-[1.15] text-ink"
                       >
                         Register
-                        <span className="text-2xl text-accent-dark opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
-                          →
-                        </span>
+                        <Chev />
                       </Link>
                     </motion.div>
                   </>
@@ -737,7 +737,7 @@ export default function Navbar() {
                   <Link
                     to="/products"
                     onClick={() => setOpen(false)}
-                    className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-accent-dark py-4 text-base font-medium text-bg transition-colors hover:bg-accent"
+                    className="mt-8 inline-flex h-12 w-full items-center justify-center bg-ink text-[16px] uppercase leading-none text-white transition-colors duration-300 hover:bg-accent"
                   >
                     Shop Jupyter Labs
                   </Link>
@@ -747,7 +747,7 @@ export default function Navbar() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.5, delay: 0.5 }}
-                  className="mt-6 text-[0.65rem] uppercase tracking-[0.28em] text-muted"
+                  className="mt-6 text-[13px] uppercase text-muted"
                 >
                   For research use only · Not for human consumption
                 </motion.p>
@@ -757,6 +757,21 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </>
+  )
+}
+
+/**
+ * The trailing chevron on a mobile menu row.
+ *
+ * Always visible rather than revealed on hover: these rows are tapped, not
+ * hovered, so a hover-only affordance would never appear on the device the
+ * menu actually belongs to.
+ */
+function Chev() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="shrink-0 text-ink">
+      <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+    </svg>
   )
 }
 
@@ -774,10 +789,9 @@ function SubLink({
     <a
       href={href}
       onClick={(e) => onNavigate(e, href)}
-      className="group inline-flex items-center gap-1.5 py-1.5 text-sm text-ink/80 transition-colors hover:text-accent-dark"
+      className="inline-block py-1.5 text-[16px] uppercase leading-none text-ink"
     >
-      {label}
-      <span className="opacity-0 transition-all duration-400 group-hover:translate-x-0.5 group-hover:opacity-100">→</span>
+      <span className="link-sweep">{label}</span>
     </a>
   )
 }
@@ -801,7 +815,7 @@ function MobileGroup({
             <a
               href={l.href}
               onClick={(e) => onNavigate(e, l.href)}
-              className="block py-2 text-lg font-light leading-[1.2] text-ink/85"
+              className="block py-2 text-[16px] uppercase leading-[1.2] text-ink"
             >
               {l.label}
             </a>

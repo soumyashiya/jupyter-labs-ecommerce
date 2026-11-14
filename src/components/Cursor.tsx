@@ -66,12 +66,12 @@ export default function Cursor() {
     <>
       <div
         ref={dot}
-        className="pointer-events-none fixed left-0 top-0 z-[90] -ml-1 -mt-1 h-2 w-2 rounded-full bg-accent-dark mix-blend-multiply"
+        className="pointer-events-none fixed left-0 top-0 z-[90] -ml-1 -mt-1 h-2 w-2 rounded-full bg-ink mix-blend-multiply"
       />
       <div
         ref={ring}
-        className={`pointer-events-none fixed left-0 top-0 z-[90] grid place-items-center rounded-full border border-accent-dark/40 transition-[width,height,opacity] duration-300 ${
-          hover ? 'h-16 w-16 bg-accent-dark/5' : 'h-9 w-9'
+        className={`pointer-events-none fixed left-0 top-0 z-[90] grid place-items-center rounded-full border border-ink/40 transition-[width,height,opacity] duration-300 ${
+          hover ? 'h-16 w-16 bg-ink/5' : 'h-9 w-9'
         }`}
         style={{ marginLeft: hover ? -32 : -18, marginTop: hover ? -32 : -18 }}
       />

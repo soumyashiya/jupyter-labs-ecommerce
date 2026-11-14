@@ -1,105 +1,156 @@
-import { useRef } from 'react'
-import { useGSAP } from '@gsap/react'
-import { gsap } from '../../lib/gsap'
-import { useReducedMotion } from '../../lib/useReducedMotion'
+import { useId, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import Heading from '../ui/Heading'
+import Reveal from '../ui/Reveal'
+import Img from '../ui/Img'
+import CtaLink from '../ui/CtaLink'
 import { BENEFITS } from '../../lib/content'
+import { useReducedMotion } from '../../lib/useReducedMotion'
 
+type Benefit = (typeof BENEFITS)[number]
+
+/**
+ * "What ships with every batch" — image left, expandable standards right.
+ *
+ * This is the reference design's `dynamic_content_grid`: a single large
+ * photograph holding the left half, a stack of hairline cards on the right
+ * each with a "+" in its own divided cell, and the section's call to action
+ * underneath them.
+ *
+ * The cards are a real accordion rather than a decorative "+": the title is
+ * always readable and the detail expands. The reference shows body copy and a
+ * "+" simultaneously, which implies there is a third level of content behind
+ * it — there isn't one here, and a control that does nothing is worse than no
+ * control.
+ *
+ * One panel open at a time, the first open on arrival, so the stack never
+ * reads as four closed bars.
+ */
 export default function Benefits() {
-  const ref = useRef<HTMLDivElement>(null)
-  const track = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
-
-  // Horizontal pinned scroll on desktop.
-  useGSAP(
-    () => {
-      if (reduced || !track.current || !ref.current) return
-      const mm = gsap.matchMedia()
-      mm.add('(min-width: 1024px)', () => {
-        const t = track.current!
-        const distance = t.scrollWidth - window.innerWidth + 80
-        gsap.to(t, {
-          x: -distance,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: ref.current!,
-            start: 'top top',
-            end: () => `+=${distance}`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-          },
-        })
-      })
-      return () => mm.revert()
-    },
-    { scope: ref, dependencies: [reduced] },
-  )
+  const [open, setOpen] = useState<string | null>(BENEFITS[0].k)
 
   return (
-    <section id="benefits" ref={ref} className="section-pad relative overflow-hidden bg-bg lg:py-0">
-      <div className="lg:flex lg:min-h-screen lg:items-center">
-        <div ref={track} className="lg:flex lg:items-center lg:gap-10 lg:px-20">
-          <div className="container-x lg:w-[42vw] lg:shrink-0 lg:px-0">
-            <Heading
-              eyebrow="The Research Standard"
-              title={'What ships\nwith every batch.'}
-              intro="Every Jupyter Labs compound is supplied as a research reference material — verified for purity, independently tested, fully documented and stability-protected from synthesis to storage."
+    <section id="benefits" className="section-pad relative bg-bg">
+      <div className="container-x">
+        <Heading
+          eyebrow="The Jupyter Labs Standard"
+          title={'What ships with every batch.'}
+          intro="Four things in every Jupyter Labs box: verified purity, independent testing, full documentation and stability-grade packing."
+        />
+
+        {/* Centred, not top-aligned: the photograph and the card stack are
+            different heights by nature, and hanging both from the top leaves
+            the taller one running on alone past the end of the other. */}
+        <div className="mt-10 grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
+          <Reveal>
+            <Img
+              src="/images/alluvi/alluvi-retatrutide-research-standard.webp"
+              alt="An ALLUVI Retatrutide 40 mg carton and pre-filled pen held by a researcher"
+              aspectRatio="1/1"
+              sizes="(min-width: 1024px) 46vw, 92vw"
+              className="w-full"
+              reveal="panel"
             />
-          </div>
+          </Reveal>
 
-          <div className="container-x mt-14 grid gap-6 sm:grid-cols-2 lg:mt-0 lg:flex lg:px-0">
-            {BENEFITS.map((b) => (
-              <div
-                key={b.k}
-                className="group relative flex w-full flex-col overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-card transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent-dark/30 hover:shadow-[0_30px_60px_-30px_rgba(15,118,110,0.45)] lg:h-[58vh] lg:w-[24rem] lg:shrink-0"
-              >
-                {/* Full-bleed image */}
-                <img
-                  src={b.image}
-                  alt={b.t}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
-                  style={{ objectPosition: b.k === '01' ? '75% 50%' : '50% 50%' }}
-                  loading="lazy"
-                  decoding="async"
-                />
+          <div>
+            <ul className="flex flex-col gap-3">
+              {BENEFITS.map((b, i) => (
+                <li key={b.k}>
+                  <Reveal delay={i * 0.06}>
+                    <Row
+                      benefit={b}
+                      open={open === b.k}
+                      onToggle={() => setOpen(open === b.k ? null : b.k)}
+                    />
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
 
-                {/* Card cover over lower portion — fades on hover so image fills card */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 top-48 bg-card transition-opacity duration-700 group-hover:opacity-0 lg:top-72" />
-
-                {/* Dark gradient overlay — appears on hover so text stays readable on image */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/55 to-ink/10 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-
-                {/* Top accent rail */}
-                <span className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gold transition-transform duration-700 ease-out group-hover:scale-x-100" />
-
-                {/* Chip */}
-                <span className="absolute left-5 top-5 z-10 rounded-full bg-bg/95 px-3 py-1 text-[0.65rem] uppercase tracking-[0.22em] text-ink backdrop-blur-md transition-all duration-500 group-hover:-translate-y-0.5 group-hover:bg-gold">
-                  Standard · {b.k}
-                </span>
-
-                {/* Image height spacer */}
-                <div className="h-48 lg:h-72" aria-hidden />
-
-                {/* Content */}
-                <div className="relative flex flex-1 flex-col justify-between p-7 lg:p-8">
-                  {/* accent-dark/70, not sand: --color-sand (#a9d6cf) sits at 1.59:1 on
-                      white — these numerals are content, not decoration, so they need
-                      the 3:1 large-text floor. This keeps the soft muted teal at 3.1:1. */}
-                  <span className="font-display text-4xl font-light text-accent-dark/70 transition-colors duration-500 group-hover:text-gold">
-                    {b.k}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-2xl font-medium leading-[1.2] text-ink transition-colors duration-500 group-hover:text-bg">{b.t}</h3>
-                    <p className="mt-3 text-base leading-[1.4] text-muted transition-colors duration-500 group-hover:text-bg/85">{b.d}</p>
-                  </div>
-                  <div className="mt-8 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-700 group-hover:scale-x-100" />
-                </div>
+            <Reveal delay={0.3}>
+              <div className="mt-8">
+                <CtaLink to="/products" arrow>
+                  Browse Catalogue
+                </CtaLink>
               </div>
-            ))}
+            </Reveal>
           </div>
         </div>
       </div>
     </section>
+  )
+}
+
+function Row({
+  benefit,
+  open,
+  onToggle,
+}: {
+  benefit: Benefit
+  open: boolean
+  onToggle: () => void
+}) {
+  const id = useId()
+  const reduced = useReducedMotion()
+
+  return (
+    <div className="flex border border-line">
+      <div className="grow">
+        <h3>
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={`${id}-panel`}
+            id={`${id}-trigger`}
+            className="flex w-full items-center gap-4 p-5 text-left"
+          >
+            <span className="shrink-0 font-display text-[14px] tabular-nums text-muted" aria-hidden="true">
+              {benefit.k}
+            </span>
+            <span className="font-display text-[22px] uppercase leading-[1.2] text-ink">{benefit.t}</span>
+          </button>
+        </h3>
+
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              key="panel"
+              id={`${id}-panel`}
+              role="region"
+              aria-labelledby={`${id}-trigger`}
+              initial={reduced ? false : { height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.165, 0.84, 0.44, 1] }}
+              className="overflow-hidden"
+            >
+              {/* Indented past the number so the body hangs off the title. */}
+              <p className="pb-5 pl-[3.25rem] pr-5 text-[16px] leading-[1.4] text-muted text-pretty">
+                {benefit.d}
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* The "+" sits in its own divided cell on the trailing edge and rotates
+          into a cross when the row is open — the same affordance the footer
+          and mobile menu accordions use. Decorative: the button above is the
+          control, and it already reports its state. */}
+      <div
+        aria-hidden="true"
+        className="grid w-12 shrink-0 place-items-center self-stretch border-l border-line text-ink"
+      >
+        <span
+          className={`text-xl leading-none transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] ${
+            open ? 'rotate-45' : ''
+          }`}
+        >
+          +
+        </span>
+      </div>
+    </div>
   )
 }

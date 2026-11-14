@@ -44,14 +44,14 @@ export default function MyOrders() {
       <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
         <div className="container-x pb-16">
           <div className="border-b border-line pb-8">
-            <p className="text-[0.65rem] uppercase tracking-[0.28em] text-accent-dark">Account</p>
-            <h1 className="mt-2 font-display text-4xl tracking-[-0.02em] text-ink lg:text-5xl">My orders</h1>
+            <p className="text-[0.71rem] uppercase text-ink">Account</p>
+            <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">My orders</h1>
             <p className="mt-3 max-w-xl text-sm text-muted">Every order placed with this account, newest first.</p>
           </div>
 
           {status === 'loading' && (
             <div className="mt-10 flex items-center gap-3 text-sm text-muted" role="status" aria-live="polite">
-              <span className="h-5 w-5 animate-spin rounded-full border-2 border-line border-t-accent-dark" />
+              <span className="h-5 w-5 is-round animate-spin border-2 border-line border-t-ink" />
               Loading…
             </div>
           )}
@@ -61,7 +61,7 @@ export default function MyOrders() {
               <p className="text-sm text-muted">Sign in to see your order history.</p>
               <Link
                 to="/signin"
-                className="mt-5 inline-block rounded-full bg-accent-dark px-7 py-3 text-sm font-medium text-bg transition-all hover:bg-accent"
+                className="mt-5 inline-block rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent"
               >
                 Sign in
               </Link>
@@ -70,7 +70,7 @@ export default function MyOrders() {
 
           {isAuthenticated && loading && (
             <div className="mt-10 flex items-center gap-3 text-sm text-muted" role="status" aria-live="polite">
-              <span className="h-5 w-5 animate-spin rounded-full border-2 border-line border-t-accent-dark" />
+              <span className="h-5 w-5 is-round animate-spin border-2 border-line border-t-ink" />
               Loading your orders…
             </div>
           )}
@@ -88,13 +88,13 @@ export default function MyOrders() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   to="/products"
-                  className="inline-block rounded-full bg-accent-dark px-7 py-3 text-sm font-medium text-bg transition-all hover:bg-accent"
+                  className="inline-block rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent"
                 >
                   Browse products
                 </Link>
                 <Link
                   to="/track"
-                  className="inline-block rounded-full border border-line px-7 py-3 text-sm text-ink transition-colors hover:border-accent-dark/40"
+                  className="inline-block rounded-full border border-line px-7 py-3 text-[16px] uppercase text-ink transition-colors hover:border-ink/40"
                 >
                   Track an order
                 </Link>
@@ -108,7 +108,7 @@ export default function MyOrders() {
                 <li key={order.id}>
                   <Link
                     to={`/track/${order.order_number}`}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-xl2)] border border-line bg-card p-6 transition-colors hover:border-accent-dark/40"
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-xl2)] border border-line bg-bg p-6 transition-colors hover:border-ink/40"
                   >
                     <div className="min-w-0">
                       <p className="font-display text-sm text-ink">{order.order_number}</p>
@@ -117,7 +117,7 @@ export default function MyOrders() {
                       </p>
                     </div>
                     <div className="flex items-center gap-4">
-                      <span className="rounded-full bg-section px-3 py-1 text-[0.65rem] uppercase tracking-[0.18em] text-accent-dark">
+                      <span className="rounded-full bg-section px-3 py-1 text-[0.71rem] uppercase text-ink">
                         {order.status}
                       </span>
                       <span className="text-sm font-medium text-ink">{formatApiMoney(order.total, order.currency)}</span>

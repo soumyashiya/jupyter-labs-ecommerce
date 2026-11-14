@@ -31,7 +31,7 @@ export default function BatchVerificationForm({ value, onChange, onSubmit, error
         onSubmit()
       }}
     >
-      <label htmlFor={fieldId} className="block text-xs uppercase tracking-[0.18em] text-muted">
+      <label htmlFor={fieldId} className="block text-[14px] uppercase text-muted">
         Batch or lot number
       </label>
 
@@ -55,23 +55,16 @@ export default function BatchVerificationForm({ value, onChange, onSubmit, error
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
             placeholder="Enter batch number"
-            className={`peer w-full rounded-2xl border bg-bg px-4 py-3.5 text-sm tracking-[0.08em] text-ink transition-colors placeholder:tracking-normal placeholder:text-muted/60 focus:border-accent-dark disabled:opacity-60 ${
-              error ? 'border-red-500/70 focus:border-red-500' : 'border-line'
+            className={`w-full border bg-bg px-4 text-[16px] text-ink transition-colors placeholder:text-faint focus:border-ink disabled:opacity-60 h-12 ${
+              error ? 'border-red-600' : 'border-line-strong'
             }`}
-          />
-          {/* Thin rule that fills on focus — the "technical surface" cue, and
-              purely decorative: focus is already visible via the border change
-              and the global :focus-visible ring. */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-4 bottom-0 h-px origin-left scale-x-0 bg-accent-dark transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] peer-focus:scale-x-100"
           />
         </div>
 
         <button
           type="submit"
           disabled={busy}
-          className="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-accent-dark px-7 py-3.5 text-sm tracking-wide text-bg transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70 sm:rounded-full"
+          className="group inline-flex h-12 shrink-0 items-center justify-center gap-2.5 bg-ink px-7 text-[16px] uppercase leading-none text-white transition-colors duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
         >
           {busy ? (
             <>
@@ -81,7 +74,7 @@ export default function BatchVerificationForm({ value, onChange, onSubmit, error
                 {[0, 1, 2].map((d) => (
                   <span
                     key={d}
-                    className="h-1.5 w-1.5 rounded-full bg-bg/80 motion-safe:animate-pulse"
+                    className="h-1.5 w-1.5 bg-white/80 motion-safe:animate-pulse"
                     style={{ animationDelay: `${d * 180}ms`, animationDuration: '1.1s' }}
                   />
                 ))}
@@ -97,15 +90,9 @@ export default function BatchVerificationForm({ value, onChange, onSubmit, error
                 viewBox="0 0 16 16"
                 fill="none"
                 aria-hidden="true"
-                className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
+                className="transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] group-hover:translate-x-1"
               >
-                <path
-                  d="M1 8h14M9 2l6 6-6 6"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+                <path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
               </svg>
             </>
           )}

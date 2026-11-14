@@ -1,0 +1,408 @@
+- generic [active] [ref=f81e1]:
+  - generic [ref=f81e2]:
+    - generic [ref=f81e5]:
+      - button "Previous" [ref=f81e6] [cursor=pointer]
+      - generic [ref=f81e11]:
+        - generic:
+          - generic:
+            - link "BETTER PERFORMANCE STARTS IN BED. MEET SLEEP+":
+              - /url: /en-int/products/sleep-plus-starter-kit
+              - strong: BETTER PERFORMANCE STARTS IN BED. MEET SLEEP+
+        - link [ref=f81e14] [cursor=pointer]:
+          - /url: /en-int/products/coffee-plus
+          - strong [ref=f81e15]: "🚨NEW & IMPROVED FORMULA: SHOP COFFEE+"
+        - generic:
+          - generic:
+            - 'link "Just dropped: Oat Mushroom Latte. Made to grab-and-go ☕"':
+              - /url: https://spacegoods.com/products/oat-mushroom-latte
+              - strong: "Just dropped: Oat Mushroom Latte. Made to grab-and-go ☕"
+      - button "Next" [ref=f81e16] [cursor=pointer]
+    - banner [ref=f81e23]:
+      - generic [ref=f81e24]:
+        - link "Spacegoods" [ref=f81e27] [cursor=pointer]:
+          - /url: /en-int
+        - navigation [ref=f81e31]:
+          - generic [ref=f81e34]:
+            - list [ref=f81e35]:
+              - listitem [ref=f81e36]:
+                - link "GET STARTED GET STARTED":
+                  - /url: /en-int/products/coffee-plus-starter-kit
+              - listitem [ref=f81e37]:
+                - link "SHOP ALL SHOP ALL":
+                  - /url: /en-int/collections/shop-all
+              - listitem [ref=f81e38]:
+                - link "REVIEWS REVIEWS":
+                  - /url: /en-int/pages/reviews
+              - listitem [ref=f81e39]:
+                - link "SALE SALE":
+                  - /url: https://spacegoods.com/collections/sale
+              - listitem
+            - text: SHOP ALL SALE Reviews Sign in
+        - generic [ref=f81e41]:
+          - link "Open search drawer" [ref=f81e42] [cursor=pointer]:
+            - /url: /en-int/search
+          - link "Go to the account page" [ref=f81e50] [cursor=pointer]:
+            - /url: /a/account/login
+          - link "Open cart drawer" [ref=f81e58] [cursor=pointer]:
+            - /url: /en-int/cart
+            - generic: "0"
+    - main [ref=f81e67]:
+      - generic [ref=f81e78]:
+        - link "Excellent 4.5 out of 5" [ref=f81e81] [cursor=pointer]:
+          - /url: https://www.trustpilot.com/review/spacegoods.com
+          - generic [ref=f81e82]: Excellent
+          - generic [ref=f81e99]: 4.5 out of 5
+        - heading "MEET SPACEGOODS" [level=2] [ref=f81e105]
+        - generic [ref=f81e106]: Spacegoods blends your favorite coffee with powerful mushroom and adaptogens for focus, energy, and calm. Enjoy great taste without jitters, anxiety, or crashes.
+        - link "GET STARTED GET STARTED" [ref=f81e110] [cursor=pointer]:
+          - /url: /en-int/collections/shop-all
+          - generic [ref=f81e111]: GET STARTED
+          - generic [ref=f81e112]: GET STARTED
+      - generic [ref=f81e122]: AS SEEN IN
+      - generic [ref=f81e136]:
+        - generic [ref=f81e137]:
+          - paragraph [ref=f81e138]: ABOUT
+          - heading "“A PRODUCT THAT WOULD HELP PEOPLE FEEL AND PERFORM THEIR BEST EVERY DAY”." [level=2] [ref=f81e139]
+          - paragraph [ref=f81e141]: I created Spacegoods after a tough year of too much coffee and anxiety, searching for a better way to achieve focus, energy, and calm.I wanted a simple, all-in-one blend that could be mixed with anything to unlock my best self, while building a brand that stands out from the wellness copycats. Spacegoods is about helping people reconnect with their creativity and optimize their minds for greatness. Our mission? To help you unlock your full potential, starting with our products each day.These summary results are not official medical claims and cannot be treated as so. They are based on summaries of user experiences, and do not hold Spacegoods responsible for experiences that are not identical to the results.
+          - link "GET STARTED GET STARTED" [ref=f81e144] [cursor=pointer]:
+            - /url: /en-int/collections/shop-all
+            - generic [ref=f81e145]: GET STARTED
+            - generic [ref=f81e146]: GET STARTED
+        - img "Person seated with a drink and Spacegoods pouches, with framed product artwork on the wall behind." [ref=f81e152]
+      - generic [ref=f81e156]:
+        - heading "YOUR DELICIOUS DAILY DOSE OF FOCUS & ENERGY." [level=2] [ref=f81e158]
+        - generic [ref=f81e159]:
+          - generic [ref=f81e161]:
+            - heading "all-in-one daily blend" [level=4] [ref=f81e162]
+            - paragraph [ref=f81e163]: 8 POWERFUL INGREDIENTS IN ONE BLEND! IT’S COFFEE PLUS!
+          - generic [ref=f81e165]:
+            - heading "save money" [level=4] [ref=f81e166]
+            - paragraph [ref=f81e167]: SWAP DAILY COFFEE & SUPPLEMENTS
+          - generic [ref=f81e169]:
+            - heading "all natural made in england" [level=4] [ref=f81e170]
+            - paragraph [ref=f81e171]: 100% NATURAL, LAB-TESTED FOR THEHIGHEST QUALITY
+          - generic [ref=f81e172]:
+            - img "White outlined smiling face icon on a black background." [ref=f81e173]
+            - generic [ref=f81e174]:
+              - heading "genuinely delicious" [level=4] [ref=f81e175]
+              - paragraph [ref=f81e176]: UNLIKE OTHER POWDERS, TASTES LIKE COFFEE, HOT CHOCOLATE OR MILKSHAKE
+          - generic [ref=f81e177]:
+            - img "White lightning bolt icon." [ref=f81e178]
+            - generic [ref=f81e179]:
+              - heading "super potent" [level=4] [ref=f81e180]
+              - paragraph [ref=f81e181]: 2-3 MORE POTENT THAN COMPETITORS
+          - generic [ref=f81e183]:
+            - heading "mix it with anything" [level=4] [ref=f81e184]
+            - paragraph [ref=f81e185]: DUST WITH WATER, MILK, SMOOTHIES, HOT AND COLD.
+        - link "GET STARTED GET STARTED" [ref=f81e188] [cursor=pointer]:
+          - /url: /en-int/products/rainbow-dust
+          - generic [ref=f81e189]: GET STARTED
+          - generic [ref=f81e190]: GET STARTED
+      - generic [ref=f81e196]:
+        - generic [ref=f81e199]:
+          - generic [ref=f81e200]:
+            - generic [ref=f81e201]:
+              - img "Man holding a Rainbow Dust pouch in a selfie." [ref=f81e205]
+              - img "Woman holding a Rainbow Dust coffee-flavour pouch in a selfie." [ref=f81e208]
+              - img "Person holding a Rainbow Dust pouch in a selfie." [ref=f81e211]
+            - generic [ref=f81e212]: 1M+ Happy Customers
+          - generic [ref=f81e213]:
+            - heading "SOME OF SPACEGOODS" [level=2] [ref=f81e214]
+            - heading "BIGGEST FANS." [level=2] [ref=f81e215]
+          - link "Read all our 11k+ reviews" [ref=f81e216] [cursor=pointer]:
+            - /url: https://spacegoods.com/pages/reviews
+        - generic [ref=f81e222]:
+          - group "1 / 9" [ref=f81e223]:
+            - generic [ref=f81e224]:
+              - img "Black and white portrait of a person drinking from a printed mug." [ref=f81e226]
+              - generic [ref=f81e227]:
+                - paragraph [ref=f81e229]: I started my Space goods obsession about 18months ago, it’s the first thing I drink every morning. I absolutely love the chocolate taste, it keeps me alert for hours and also allows me to do my intermittent fasting with ease. I recommend it to all my PT and Group Exercise clients - I really really rate it!
+                - generic [ref=f81e230]:
+                  - generic [ref=f81e231]: AMY B
+                  - generic [ref=f81e232]: Verified Purchase
+          - group "2 / 9" [ref=f81e239]:
+            - generic [ref=f81e240]:
+              - img "Smiling woman holding a Rainbow Dust chocolate-flavour pouch." [ref=f81e242]
+              - generic [ref=f81e243]:
+                - paragraph [ref=f81e245]: Rainbow dust is just amazing. Having ADHD means I often lose focus quite easily. The amount of focus I have after a morning rainbow dust is unbelievable. My energy levels are better and I find I’m so much more productive than I am without it. Absolute game changer 👌🏼
+                - generic [ref=f81e246]:
+                  - generic [ref=f81e247]: JOOLZ S
+                  - generic [ref=f81e248]: Verified Purchase
+          - group "3 / 9" [ref=f81e255]:
+            - generic [ref=f81e256]:
+              - img "Woman holding a metal travel mug outdoors." [ref=f81e258]
+              - generic [ref=f81e259]:
+                - paragraph [ref=f81e261]: I never used to be a morning person, but now I skip and dance into work and say a cheery Good Morning to everyone! I can’t believe the difference!
+                - generic [ref=f81e262]:
+                  - generic [ref=f81e263]: TARA T
+                  - generic [ref=f81e264]: Verified Purchase
+          - group "4 / 9" [ref=f81e271]:
+            - generic [ref=f81e272]:
+              - img "Man holding a Rainbow Dust pouch, sample tub and black travel mug in a kitchen." [ref=f81e274]
+              - generic [ref=f81e275]:
+                - paragraph [ref=f81e277]: My husband and I love this mushroom tea - reordering! Definitely helps with mental clarity.
+                - generic [ref=f81e278]:
+                  - generic [ref=f81e279]: LOURDES S
+                  - generic [ref=f81e280]: Verified Purchase
+          - group "5 / 9" [ref=f81e287]:
+            - generic [ref=f81e288]:
+              - img "Woman holding a Rainbow Dust chocolate-flavour pouch in a selfie." [ref=f81e290]
+              - generic [ref=f81e291]:
+                - paragraph [ref=f81e293]: Love the hot chocolate. I have it every morning instead of my decaf with sugar. I don’t add sugar to the chocolate though I prefer it with milk. Totally yummy. I have noticed a difference in just how quick I wake up now. With decaf and sugar I still feel sluggish when getting ready for work but now I feel a lot more energised and more motivated to get a workout in. Love it and will be ordering more and also something else as nice treat.
+                - generic [ref=f81e294]:
+                  - generic [ref=f81e295]: DEBORAH S
+                  - generic [ref=f81e296]: Verified Purchase
+          - group "6 / 9" [ref=f81e303]:
+            - generic [ref=f81e304]:
+              - img "Man and baby beside a Rainbow Dust coffee-flavour pouch and black travel mug." [ref=f81e306]
+              - generic [ref=f81e307]:
+                - paragraph [ref=f81e309]: Love this stuff even ordered another one as fancied trying the vanilla cinnamon flavour. Even the wife can’t tell this apart from our regular coffee!
+                - generic [ref=f81e310]:
+                  - generic [ref=f81e311]: ROBERT L
+                  - generic [ref=f81e312]: Verified Purchase
+          - group "7 / 9" [ref=f81e319]:
+            - generic [ref=f81e320]:
+              - img "Black travel mug filled with a pink drink beside a journal." [ref=f81e322]
+              - generic [ref=f81e323]:
+                - paragraph [ref=f81e325]: I couldn’t drink coffee anymore for the last couple of years and then I found Spacegoods mushrooms dark chocolate taste and I love it, it’s very good quality and helps me every mornings and also evenings
+                - generic [ref=f81e326]:
+                  - generic [ref=f81e327]: SUZY B
+                  - generic [ref=f81e328]: Verified Purchase
+          - group "8 / 9" [ref=f81e335]:
+            - generic [ref=f81e336]:
+              - img "Woman holding a Rainbow Dust raw chocolate-flavour pouch in a selfie." [ref=f81e338]
+              - generic [ref=f81e339]:
+                - paragraph [ref=f81e341]: Having a little baby means you have to spend a good portion of the night awake and still have energy and focus to perform during the day. Spacegoods has been a tasty addition to my daily routine and very helpful in this new challenge!
+                - generic [ref=f81e342]:
+                  - generic [ref=f81e343]: MAURICIO S
+                  - generic [ref=f81e344]: Verified Purchase
+          - group "9 / 9" [ref=f81e351]:
+            - generic [ref=f81e352]:
+              - img "Man holding a Rainbow Dust pouch in a selfie." [ref=f81e354]
+              - generic [ref=f81e355]:
+                - paragraph [ref=f81e357]: The best night time drink ever!!!! Helps me have the best night sleep! Stops me from snacking! Tastes delicious 🦋🩵
+                - generic [ref=f81e358]:
+                  - generic [ref=f81e359]: MADISON I
+                  - generic [ref=f81e360]: Verified Purchase
+        - link "Excellent 4.5 out of 5" [ref=f81e369] [cursor=pointer]:
+          - /url: https://www.trustpilot.com/review/spacegoods.com
+          - generic [ref=f81e370]: Excellent
+          - generic [ref=f81e387]: 4.5 out of 5
+      - generic [ref=f81e394]:
+        - generic [ref=f81e396]:
+          - generic [ref=f81e397]:
+            - heading "BESTSELLERS" [level=2] [ref=f81e399]
+            - paragraph [ref=f81e400]: More than 30,000,000 servings sold.
+          - generic [ref=f81e401]:
+            - button "combos" [ref=f81e402] [cursor=pointer]
+            - button "Samples" [ref=f81e403] [cursor=pointer]
+            - button "premium starter kits" [ref=f81e404] [cursor=pointer]
+        - generic [ref=f81e413]:
+          - generic [ref=f81e414]:
+            - link "View day + night starter kit" [ref=f81e416] [cursor=pointer]:
+              - /url: /en-int/products/day-sleep-starter-kit
+            - generic [ref=f81e417]: Sale
+          - generic [ref=f81e419]:
+            - generic [ref=f81e420]:
+              - link "View day + night starter kit" [ref=f81e421] [cursor=pointer]:
+                - /url: /en-int/products/day-sleep-starter-kit
+                - text: day + night starter kit
+              - generic [ref=f81e423]:
+                - generic [ref=f81e424]: Dhs. 243
+                - generic [ref=f81e425]: Dhs. 610
+            - generic [ref=f81e426]:
+              - button "Coffee" [ref=f81e428] [cursor=pointer]
+              - button "Chocolate" [ref=f81e432] [cursor=pointer]
+              - button "Coffee Caramel" [ref=f81e436] [cursor=pointer]
+              - button "Coffee Hazelnut" [ref=f81e440] [cursor=pointer]
+              - button "Vanilla Cinnamon" [ref=f81e444] [cursor=pointer]
+              - button "Decaf Coffee" [ref=f81e448] [cursor=pointer]
+              - link "6 Unique Flavours" [ref=f81e451] [cursor=pointer]:
+                - /url: /en-int/products/day-sleep-starter-kit
+      - generic [ref=f81e456]:
+        - paragraph [ref=f81e457]: QUALITY GUARENTEE
+        - heading "TWO OF OUR CORE BRAND VALUES ARE QUALITY & TRUST, WHICH IS WHY EVERYTHING WE DO IT BUILT ON A FOUNDATION OF EXCELLENCE & TRANSPARANCY." [level=2] [ref=f81e458]
+        - generic [ref=f81e459]:
+          - generic [ref=f81e460]: 100% FRUITING BODY OF THE MUSHROOM
+          - generic [ref=f81e461]: PROUDLY MADE IN ENGLAND
+          - generic [ref=f81e462]: DUAL EXTRACTED
+          - generic [ref=f81e463]: THIRD PARTY TESTED
+        - link "READ MORE READ MORE" [ref=f81e466] [cursor=pointer]:
+          - /url: /pages/reviews?view=science
+          - generic [ref=f81e467]: READ MORE
+          - generic [ref=f81e468]: READ MORE
+      - generic [ref=f81e475]:
+        - generic [ref=f81e478]:
+          - generic [ref=f81e479]:
+            - heading "rainbow dust" [level=3] [ref=f81e480]
+            - heading "combines the coffee you love with functional mushrooms & adaptogens to promote focus, energy, calm and gut health." [level=2] [ref=f81e481]
+          - paragraph [ref=f81e483]: Great taste, reach that flow state, without the jitters, anxiety or crash - to unlock your full potential.
+          - link "GET STARTED GET STARTED" [ref=f81e486] [cursor=pointer]:
+            - /url: /en-int/products/rainbow-dust
+            - generic [ref=f81e487]: GET STARTED
+            - generic [ref=f81e488]: GET STARTED
+        - img "Hand holding lion's mane mushrooms."
+      - generic [ref=f81e497]:
+        - heading "FREQUENTLY ASKED QUESTIONS" [level=2] [ref=f81e499]
+        - generic [ref=f81e500]:
+          - generic [ref=f81e501]:
+            - button "General" [ref=f81e502] [cursor=pointer]
+            - button "Product" [ref=f81e503] [cursor=pointer]
+            - button "Shipping & Returns" [ref=f81e504] [cursor=pointer]
+          - generic [ref=f81e507]:
+            - generic [ref=f81e508]:
+              - heading "ARE THESE 'MAGIC' MUSHROOMS?" [level=3] [ref=f81e510] [cursor=pointer]
+              - paragraph [ref=f81e514]: No they are not, our products are 110% within international laws & regulations - we are all about creating innovative consumer products that can help boost mental performance, mood and general wellbeing for everyone! for now, this is the best alternative in a format you love...
+            - generic [ref=f81e515]:
+              - heading "HOW SOON WILL I NOTICE RESULTS?" [level=3] [ref=f81e517] [cursor=pointer]
+              - paragraph [ref=f81e521]: Most customers report feeling the effects within the first few days of consistent use.
+            - generic [ref=f81e522]:
+              - heading "IS IT SUITABLE FOR DIETARY RESTRICTIONS?" [level=3] [ref=f81e524] [cursor=pointer]
+              - paragraph [ref=f81e528]: Yes, our products are designed to be suitable for various dietary restrictions. Please check individual product labels for specific allergen information.
+          - link "View all FAQs" [ref=f81e529] [cursor=pointer]:
+            - /url: https://helpcenter.spacegoods.com/en-US
+      - generic [ref=f81e536]:
+        - heading "ON THE GRAM" [level=3] [ref=f81e541]
+        - generic [ref=f81e543]:
+          - link "Follow us on Instagram" [ref=f81e545] [cursor=pointer]:
+            - /url: https://www.instagram.com/spacegoods/
+          - generic [ref=f81e550]:
+            - generic [ref=f81e551]:
+              - 'img "Instagram post with the caption: Corner office energy, minus the shoulder pads 💼 Coffee+ Creatin..." [ref=f81e552]'
+              - button "Instagram post opens in a popup" [ref=f81e553]:
+                - generic [ref=f81e554] [cursor=pointer]
+            - generic [ref=f81e555]:
+              - 'img "Instagram post with the caption: Meet Coffee+ Creatine Pro 💪 Focus, energy and performance for ..." [ref=f81e556]'
+              - button "Instagram post opens in a popup" [ref=f81e557]:
+                - generic [ref=f81e558] [cursor=pointer]
+            - generic [ref=f81e559]:
+              - 'img "Instagram post with the caption: Spacegoods presents: Coffee+. Now showing. 🎬 Starring The Origi..." [ref=f81e560]'
+              - button "Instagram post opens in a popup" [ref=f81e561]:
+                - generic [ref=f81e562] [cursor=pointer]
+            - generic [ref=f81e563]:
+              - 'img "Instagram post with the caption: Your morning coffee is getting a promotion. 📈 Tomorrow...." [ref=f81e564]'
+              - button "Instagram post opens in a popup" [ref=f81e565]:
+                - generic [ref=f81e566] [cursor=pointer]
+    - contentinfo [ref=f81e567]:
+      - generic [ref=f81e572]:
+        - generic [ref=f81e573]:
+          - generic [ref=f81e574]:
+            - list [ref=f81e579]:
+              - listitem [ref=f81e580]:
+                - link "Spacegoods on Facebook" [ref=f81e581] [cursor=pointer]:
+                  - /url: https://facebook.com/Space-Goods-104163495557745
+              - listitem [ref=f81e585]:
+                - link "Spacegoods on Instagram" [ref=f81e586] [cursor=pointer]:
+                  - /url: https://www.instagram.com/spacegoods/
+              - listitem [ref=f81e590]:
+                - link "Spacegoods on TikTok" [ref=f81e591] [cursor=pointer]:
+                  - /url: https://www.tiktok.com/@tryspacegoods
+              - listitem [ref=f81e595]:
+                - link "Spacegoods on Twitter" [ref=f81e596] [cursor=pointer]:
+                  - /url: https://twitter.com/spacegoods_co
+              - listitem [ref=f81e600]:
+                - link "Spacegoods on YouTube" [ref=f81e601] [cursor=pointer]:
+                  - /url: https://www.youtube.com/channel/UCRgqOS5NfE9KivsZ2b9QU4Q
+            - generic [ref=f81e605]:
+              - heading "Newsletter" [level=3] [ref=f81e606]
+              - paragraph [ref=f81e607]: Join our mailing list and get 10% off your next order
+              - generic [ref=f81e610]:
+                - textbox "Your email" [ref=f81e611]
+                - button "Subscribe" [ref=f81e612] [cursor=pointer]
+          - generic [ref=f81e615]:
+            - generic [ref=f81e616]:
+              - heading "SHOP ALL" [level=4] [ref=f81e617]
+              - list [ref=f81e618]:
+                - listitem [ref=f81e619]:
+                  - link "Shop all" [ref=f81e620] [cursor=pointer]:
+                    - /url: /en-int/collections/shop-all
+                - listitem [ref=f81e621]:
+                  - link "Day" [ref=f81e622] [cursor=pointer]:
+                    - /url: /en-int/collections/rainbow-dust
+                - listitem [ref=f81e623]:
+                  - link "Night" [ref=f81e624] [cursor=pointer]:
+                    - /url: /en-int/products/sleep-plus-starter-kit
+                - listitem [ref=f81e625]:
+                  - link "Samples" [ref=f81e626] [cursor=pointer]:
+                    - /url: /en-int/collections/samples
+                - listitem [ref=f81e627]:
+                  - link "Accessories" [ref=f81e628] [cursor=pointer]:
+                    - /url: /en-int/collections/accessories
+            - generic [ref=f81e629]:
+              - heading "LEARN MORE" [level=4] [ref=f81e630]
+              - list [ref=f81e631]:
+                - listitem [ref=f81e632]:
+                  - link "Store Locator" [ref=f81e633] [cursor=pointer]:
+                    - /url: https://spacegoods.com/pages/store-locator
+                - listitem [ref=f81e634]:
+                  - link "FAQs" [ref=f81e635] [cursor=pointer]:
+                    - /url: https://helpcenter.spacegoods.com/
+                - listitem [ref=f81e636]:
+                  - link "Terms" [ref=f81e637] [cursor=pointer]:
+                    - /url: https://spacegoods.com/policies/terms-of-service
+                - listitem [ref=f81e638]:
+                  - link "Privacy" [ref=f81e639] [cursor=pointer]:
+                    - /url: https://spacegoods.com/policies/privacy-policy
+            - generic [ref=f81e640]:
+              - heading "ABOUT US" [level=4] [ref=f81e641]
+              - list [ref=f81e642]:
+                - listitem [ref=f81e643]:
+                  - link "Reviews" [ref=f81e644] [cursor=pointer]:
+                    - /url: /en-int/pages/reviews
+                - listitem [ref=f81e645]:
+                  - link "Labs" [ref=f81e646] [cursor=pointer]:
+                    - /url: https://spacegoods.com/pages/labs
+                - listitem [ref=f81e647]:
+                  - link "Our Story" [ref=f81e648] [cursor=pointer]:
+                    - /url: /en-int/pages/our-story
+                - listitem [ref=f81e649]:
+                  - link "Science" [ref=f81e650] [cursor=pointer]:
+                    - /url: https://spacegoods.com/pages/health-claims
+            - generic [ref=f81e651]:
+              - heading "SUPPORT" [level=4] [ref=f81e652]
+              - list [ref=f81e653]:
+                - listitem [ref=f81e654]:
+                  - link "Shipping" [ref=f81e655] [cursor=pointer]:
+                    - /url: https://spacegoods.com/pages/delivery
+                - listitem [ref=f81e656]:
+                  - link "Returns" [ref=f81e657] [cursor=pointer]:
+                    - /url: /en-int/pages/returns
+                - listitem [ref=f81e658]:
+                  - link "Contact Us" [ref=f81e659] [cursor=pointer]:
+                    - /url: /en-int/pages/contact
+                - listitem [ref=f81e660]:
+                  - link "Manage Subscription" [ref=f81e661] [cursor=pointer]:
+                    - /url: https://spacegoods.com/a/account/login
+                - listitem [ref=f81e662]:
+                  - link "Submit review" [ref=f81e663] [cursor=pointer]:
+                    - /url: https://spacegoods.com/pages/submit-video-review
+                - listitem [ref=f81e664]:
+                  - link "Help Center" [ref=f81e665] [cursor=pointer]:
+                    - /url: https://helpcenter.spacegoods.com/en-US
+                - listitem [ref=f81e666]:
+                  - link "EU Withdrawal" [ref=f81e667] [cursor=pointer]:
+                    - /url: /en-int/pages/eu-withdrawal
+        - generic [ref=f81e668]:
+          - group [ref=f81e672]:
+            - generic "United Arab Emirates (AED د.إ)" [ref=f81e673]:
+              - generic [ref=f81e674] [cursor=pointer]:
+                - img "United Arab Emirates" [ref=f81e675]
+                - generic [ref=f81e676]: (AED د.إ)
+          - generic [ref=f81e682]:
+            - img "American Express" [ref=f81e683]
+            - img "Apple Pay" [ref=f81e688]
+            - img "Bancontact" [ref=f81e699]
+            - img "Bizum" [ref=f81e706]
+            - img "Diners Club" [ref=f81e710]
+            - img "Discover" [ref=f81e714]
+            - img "Google Pay" [ref=f81e723]
+            - img "iDEAL Wero" [ref=f81e731]
+            - img "Klarna" [ref=f81e746]
+            - img "Maestro" [ref=f81e750]
+            - img "Mastercard" [ref=f81e756]
+            - img "PayPal" [ref=f81e763]
+            - img "Satispay" [ref=f81e769]
+            - img "Shop Pay" [ref=f81e774]
+            - img "Union Pay" [ref=f81e778]
+            - img "Visa" [ref=f81e784]
+  - button "Try your luck" [ref=f81e792] [cursor=pointer]

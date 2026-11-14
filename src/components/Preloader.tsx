@@ -65,7 +65,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
     <AnimatePresence onExitComplete={() => doneRef.current()}>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-accent-dark text-bg grain"
+          className="grad-band fixed inset-0 z-[100] flex flex-col items-center justify-center text-white"
           exit={{ y: '-100%' }}
           transition={{ duration: EXIT_S, ease: EASE }}
           role="status"
@@ -73,22 +73,13 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
           aria-label="Loading Jupyter Labs"
         >
           <motion.div
-            initial={{ opacity: 0, y: 20, filter: 'blur(12px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
             className="overflow-hidden"
           >
-            <span className="inline-flex items-center gap-4 font-display leading-none">
-              <span
-                className="text-[14vw] font-medium lowercase tracking-[-0.05em] sm:text-[7rem]"
-                style={{ fontFeatureSettings: '"ss01", "cv01"' }}
-              >
-                <span className="italic text-bg/85">j</span>upyter
-              </span>
-              <span className="h-[7vw] w-px bg-bg/40 sm:h-[3.5rem]" />
-              <span className="text-[1.4vw] font-medium uppercase tracking-[0.34em] text-bg/85 sm:text-[0.7rem]">
-                Labs
-              </span>
+            <span className="font-display text-[11vw] font-medium lowercase leading-none sm:text-[4.91rem]">
+              jupyter labs
             </span>
           </motion.div>
 
@@ -96,16 +87,16 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.12, duration: 0.3 }}
-            className="mt-6 flex w-[min(78vw,420px)] items-center justify-between text-xs uppercase tracking-[0.3em] text-bg/60"
+            className="mt-6 flex w-[min(78vw,420px)] items-center justify-between text-[13px] uppercase text-white/70"
           >
-            <span>Elevate Daily Wellness</span>
+            <span>HPLC-verified research peptides</span>
             <span ref={pctRef} className="tabular-nums">
               0%
             </span>
           </motion.div>
 
-          <div className="mt-3 h-px w-[min(78vw,420px)] overflow-hidden bg-bg/15">
-            <div ref={barRef} className="h-full w-0 bg-bg/80" />
+          <div className="mt-3 h-px w-[min(78vw,420px)] overflow-hidden bg-white/25">
+            <div ref={barRef} className="h-full w-0 bg-white" />
           </div>
         </motion.div>
       )}

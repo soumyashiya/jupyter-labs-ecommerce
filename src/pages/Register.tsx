@@ -229,7 +229,7 @@ export default function Register() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 rounded-full bg-accent-dark px-7 py-3.5 text-sm font-medium text-bg transition-all hover:bg-accent hover:shadow-[0_20px_40px_-20px_rgba(15,118,110,0.6)] disabled:opacity-70"
+          className="mt-2 rounded-full bg-ink px-7 py-3.5 text-[16px] uppercase text-bg transition-all hover:bg-accent disabled:opacity-70"
         >
           {submitting ? 'Creating account…' : 'Create account'}
         </button>
@@ -238,7 +238,7 @@ export default function Register() {
           Already have an account?{' '}
           <Link
             to={`/signin${returnTo !== '/' ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
-            className="font-medium text-accent-dark hover:text-accent"
+            className="font-medium text-ink hover:text-accent"
           >
             Sign in
           </Link>

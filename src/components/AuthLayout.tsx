@@ -2,18 +2,22 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 /**
- * Shared premium layout for the auth pages (Sign in / Create account).
+ * Shared layout for the auth pages (Sign in / Create account).
  *
- * A two-column split: a branded teal panel carrying the wordmark, a line of
+ * A two-column split: the gradient panel carrying the wordmark, a line of
  * positioning and the trust signals the rest of the site leans on, beside a
- * clean form column. The brand panel is desktop-only; on smaller screens the
- * form takes the full width with a compact logo header. Visual language —
- * palette, Space Grotesk, grain texture, rounded-2xl fields — is unchanged from
- * the marketing site so the experience feels continuous.
+ * plain form column. The brand panel is desktop-only; on smaller screens the
+ * form takes the full width with a compact logo header.
+ *
+ * The panel uses the site's one piece of colour rather than a dark photograph
+ * behind a stack of blurred washes — it is the same gradient as the
+ * announcement bar and the footer, so signing in reads as part of the same
+ * site rather than a detour into a different design.
  */
 
+/** Shared field styling: a 48px hairline box with no fill and no focus ring. */
 export const authInputCls =
-  'w-full rounded-2xl border border-line bg-bg px-4 py-3.5 text-sm text-ink placeholder:text-muted/50 shadow-[0_1px_2px_rgba(20,32,42,0.04)] transition-all duration-200 focus:border-accent-dark focus:outline-none focus:ring-4 focus:ring-accent/15 disabled:opacity-60'
+  'h-12 w-full border border-line-strong bg-bg px-4 text-[16px] text-ink placeholder:text-faint transition-colors duration-200 focus:border-ink focus:outline-none disabled:opacity-60'
 
 const TRUST = [
   'HPLC-verified purity on every batch',
@@ -23,18 +27,13 @@ const TRUST = [
 ]
 
 function Wordmark({ tone = 'ink' }: { tone?: 'ink' | 'bg' }) {
-  const primary = tone === 'bg' ? 'text-bg' : 'text-ink'
-  const accent = tone === 'bg' ? 'text-bg/85' : 'text-accent-dark'
   return (
-    <span className={`inline-flex items-center gap-2.5 font-display ${primary}`}>
-      <span
-        className="text-2xl font-semibold lowercase tracking-[-0.05em]"
-        style={{ fontFeatureSettings: '"ss01", "cv01"' }}
-      >
-        <span className={`italic ${accent}`}>j</span>upyter
-      </span>
-      <span className={`h-5 w-px ${tone === 'bg' ? 'bg-bg/40' : 'bg-accent-dark/40'}`} />
-      <span className={`text-[0.7rem] uppercase tracking-[0.34em] ${accent}`}>Labs</span>
+    <span
+      className={`font-display text-[26px] font-medium lowercase leading-none ${
+        tone === 'bg' ? 'text-white' : 'text-ink'
+      }`}
+    >
+      jupyter labs
     </span>
   )
 }
@@ -58,34 +57,23 @@ export default function AuthLayout({ eyebrow, title, subtitle, children }: AuthL
   return (
     <main id="main-content" className="relative z-10 min-h-screen bg-bg lg:grid lg:grid-cols-[1.05fr_1fr]">
       {/* ───── Brand panel (desktop) ───── */}
-      <aside className="relative hidden overflow-hidden bg-accent-dark text-bg lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
-        <img
-          src="/images/jupyter-labs/jupyter-labs-research-facility.webp"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover opacity-[0.18]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-accent-dark via-accent-dark/95 to-ink/90" />
-        <div className="absolute inset-0 grain opacity-20" />
-        <div className="pointer-events-none absolute -right-28 top-1/4 h-96 w-96 rounded-full bg-accent/25 blur-[130px]" />
-        <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-gold/15 blur-[120px]" />
-
+      <aside className="grad-band relative hidden overflow-hidden text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="relative z-10">
-          <Link to="/" data-cursor aria-label="Jupyter Labs — back to home">
+          <Link to="/" aria-label="Jupyter Labs — back to home">
             <Wordmark tone="bg" />
           </Link>
         </div>
 
         <div className="relative z-10 max-w-md">
-          <h2 className="font-display text-[clamp(1.9rem,2.6vw,2.75rem)] font-light leading-[1.12] tracking-[-0.02em]">
+          <h2 className="font-display text-[33px] leading-[1.1] xl:text-[39px]">
             Research-grade peptides, documented to the milligram.
           </h2>
-          <ul className="mt-9 space-y-4">
+          <ul className="mt-9 space-y-3">
             {TRUST.map((t) => (
-              <li key={t} className="flex items-center gap-3 text-sm text-bg/85">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-bg/10 ring-1 ring-bg/20">
-                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M2 7.5L5.5 11L12 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <li key={t} className="flex items-center gap-3 text-[16px] text-white/85">
+                <span className="grid h-5 w-5 shrink-0 place-items-center border border-white/40">
+                  <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 7.5L5.5 11L12 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
                   </svg>
                 </span>
                 {t}
@@ -94,7 +82,7 @@ export default function AuthLayout({ eyebrow, title, subtitle, children }: AuthL
           </ul>
         </div>
 
-        <p className="relative z-10 text-[0.7rem] uppercase tracking-[0.24em] text-bg/55">
+        <p className="relative z-10 text-[13px] uppercase text-white/70">
           For laboratory R&amp;D use only · Not for human or veterinary use
         </p>
       </aside>
@@ -110,13 +98,13 @@ export default function AuthLayout({ eyebrow, title, subtitle, children }: AuthL
             shown ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
           }`}
         >
-          <p className="text-[0.65rem] uppercase tracking-[0.28em] text-accent-dark">{eyebrow}</p>
-          <h1 className="mt-3 font-display text-3xl tracking-[-0.02em] text-ink sm:text-4xl">{title}</h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{subtitle}</p>
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="type-section mt-3 font-display text-ink">{title}</h1>
+          <p className="mt-3 text-[16px] leading-[1.4] text-muted">{subtitle}</p>
 
           <div className="mt-8">{children}</div>
 
-          <p className="mt-8 border-t border-line pt-6 text-center text-[0.7rem] uppercase tracking-[0.2em] text-muted lg:hidden">
+          <p className="mt-8 border-t border-line pt-6 text-center text-[13px] uppercase text-muted lg:hidden">
             For laboratory R&amp;D use only · Not for human use
           </p>
         </div>
@@ -129,7 +117,7 @@ export default function AuthLayout({ eyebrow, title, subtitle, children }: AuthL
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="flex flex-col gap-2">
-      <span className="text-xs uppercase tracking-[0.22em] text-muted">{label}</span>
+      <span className="text-[14px] uppercase text-muted">{label}</span>
       {children}
     </label>
   )
@@ -175,7 +163,7 @@ export function PasswordField({
         <button
           type="button"
           onClick={() => setShow((s) => !s)}
-          className="absolute right-2.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:text-accent-dark focus-visible:text-accent-dark"
+          className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center text-muted transition-colors hover:text-ink focus-visible:text-ink"
           aria-label={show ? 'Hide password' : 'Show password'}
           aria-pressed={show}
           tabIndex={-1}

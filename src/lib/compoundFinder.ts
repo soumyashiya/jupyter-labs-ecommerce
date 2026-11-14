@@ -47,27 +47,34 @@ export const QUESTIONS: readonly Question[] = [
     options: [
       {
         value: 'metabolic',
-        label: 'Metabolic research',
+        label: 'Metabolic',
         hint: 'Receptor-signalling and metabolic-pathway assays',
-        // RESEARCH_AREAS "Metabolic Research" → triple/dual agonists.
+        // RESEARCH_AREAS "Metabolic" → triple/dual agonists.
         matches: ['retatrutide-20', 'retatrutide', 'tirzepatide'],
       },
       {
         value: 'cellular',
-        label: 'Cellular research',
+        label: 'Cellular',
         hint: 'Mitochondrial energetics, enzyme activity, redox balance',
-        // RESEARCH_AREAS "Cellular Research" → coenzyme reference material.
+        // RESEARCH_AREAS "Cellular" → coenzyme reference material.
         matches: ['nad-plus'],
       },
       {
+        value: 'skin-hair',
+        label: 'Skin & Hair',
+        hint: 'Collagen, matrix-remodelling and dermal assay models',
+        // RESEARCH_AREAS "Skin & Hair" → copper-tripeptide reference material.
+        matches: ['glow'],
+      },
+      {
         value: 'recovery',
-        label: 'Recovery research',
+        label: 'Recovery',
         hint: 'Actin-binding, cell-migration and angiogenesis models',
         matches: ['bpc-157'],
       },
       {
         value: 'formulation',
-        label: 'Formulation research',
+        label: 'Formulation',
         hint: 'Reconstitution and comparative stability study',
         matches: ['glow', 'tirzepatide'],
       },

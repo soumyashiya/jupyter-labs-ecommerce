@@ -174,8 +174,8 @@ function FaqItem({
           className="group flex w-full items-start justify-between gap-6 py-6 text-left"
         >
           <span
-            className={`font-display text-base font-medium leading-[1.35] tracking-[-0.01em] transition-colors duration-400 lg:text-lg ${
-              open ? 'text-accent-dark' : 'text-ink group-hover:text-accent-dark'
+            className={`font-display text-base font-medium leading-[1.35] transition-colors duration-400 lg:text-lg ${
+              open ? 'text-ink' : 'text-ink group-hover:text-ink'
             }`}
           >
             {q}
@@ -187,8 +187,8 @@ function FaqItem({
             aria-hidden="true"
             className={`relative mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors duration-400 ${
               open
-                ? 'border-accent-dark bg-accent-dark text-bg'
-                : 'border-line text-accent-dark group-hover:border-accent-dark'
+                ? 'border-ink bg-ink text-bg'
+                : 'border-line text-ink group-hover:border-ink'
             }`}
           >
             <span className="absolute h-px w-3 bg-current" />
@@ -246,7 +246,7 @@ export default function Research() {
   useSeo({
     title: 'Research Areas | Jupyter Labs',
     description:
-      'Explore Jupyter Labs research materials by scientific focus — metabolic, cellular, peptide, recovery and formulation research reference standards, each HPLC-verified and documented to the lot.',
+      'Explore Jupyter Labs research materials by scientific focus — metabolic, cellular, skin & hair, recovery and formulation reference standards, each HPLC-verified and documented to the lot.',
     path: '/research',
     jsonLd: [
       {
@@ -332,7 +332,7 @@ export default function Research() {
                     set of numbers about one standard, and boxing each would read
                     as four unrelated claims. */}
                 <Reveal delay={0.15}>
-                  <dl className="mt-11 grid grid-cols-2 overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-card">
+                  <dl className="mt-11 grid grid-cols-2 overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-bg">
                     {STATS.map((s, i) => (
                       <div
                         key={s.k}
@@ -342,7 +342,7 @@ export default function Research() {
                       >
                         <dt className="sr-only">{s.k}</dt>
                         <dd>
-                          <span className="block font-display text-2xl font-medium leading-none tracking-[-0.02em] text-accent-dark lg:text-[1.75rem]">
+                          <span className="block font-display text-2xl font-medium leading-none text-ink lg:text-[1.91rem]">
                             {s.v}
                           </span>
                           <span className="mt-2.5 block text-xs leading-[1.4] text-muted">{s.k}</span>
@@ -356,11 +356,11 @@ export default function Research() {
               <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
                 {STANDARD.map((s, i) => (
                   <Reveal key={s.t} delay={i * 0.08}>
-                    <div className="group h-full rounded-[var(--radius-xl2)] border border-line bg-card p-7 transition-[transform,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-accent-dark/30 hover:shadow-[0_30px_60px_-30px_rgba(15,118,110,0.3)]">
-                      <span className="inline-grid h-11 w-11 place-items-center rounded-full bg-bg-deep text-accent-dark transition-colors duration-500 group-hover:bg-accent-dark group-hover:text-bg">
+                    <div className="group h-full rounded-[var(--radius-xl2)] border border-line bg-bg p-7 transition-[transform,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-ink/30">
+                      <span className="inline-grid h-11 w-11 place-items-center rounded-full bg-bg-deep text-ink transition-colors duration-500 group-hover:bg-accent group-hover:text-bg">
                         <Glyph name={s.icon} />
                       </span>
-                      <h3 className="mt-5 font-display text-lg font-medium leading-[1.25] tracking-[-0.015em] text-ink">
+                      <h3 className="mt-5 font-display text-lg font-medium leading-[1.25] text-ink">
                         {s.t}
                       </h3>
                       <p className="mt-2.5 text-sm leading-[1.6] text-muted text-pretty">{s.d}</p>
@@ -380,14 +380,14 @@ export default function Research() {
           <div className="container-x">
             <div className="flex items-center gap-4">
               <span className="h-px w-12 bg-ink/30" />
-              <p className="text-[0.7rem] uppercase tracking-[0.3em] text-muted">Before it ships</p>
+              <p className="text-[0.76rem] uppercase text-muted">Before it ships</p>
             </div>
 
             <SplitReveal
               as="h2"
               mode="lines"
               stagger={0.12}
-              className="type-section mt-7 max-w-2xl font-display font-medium leading-[1.08] tracking-[-0.015em] text-ink"
+              className="type-section mt-7 max-w-2xl font-display font-medium leading-[1.08] text-ink"
             >
               {'How a batch earns\nits lot number.'}
             </SplitReveal>
@@ -397,12 +397,12 @@ export default function Research() {
                 <Reveal key={p.n} delay={i * 0.08} className="h-full">
                   <div className="group h-full bg-bg p-7 transition-colors duration-700 hover:bg-section lg:p-8">
                     <div className="flex items-center gap-3">
-                      <span className="font-display text-sm font-medium tracking-[0.08em] text-accent-dark">
+                      <span className="font-display text-sm font-medium text-ink">
                         {p.n}
                       </span>
-                      <span className="h-px flex-1 origin-left bg-line transition-colors duration-700 group-hover:bg-accent-dark/40" />
+                      <span className="h-px flex-1 origin-left bg-line transition-colors duration-700 group-hover:bg-accent/40" />
                     </div>
-                    <h3 className="mt-6 font-display text-lg font-medium leading-[1.25] tracking-[-0.015em] text-ink">
+                    <h3 className="mt-6 font-display text-lg font-medium leading-[1.25] text-ink">
                       {p.t}
                     </h3>
                     <p className="mt-2.5 text-sm leading-[1.6] text-muted text-pretty">{p.d}</p>
@@ -427,7 +427,7 @@ export default function Research() {
 
               <div className="lg:col-span-8">
                 <Reveal>
-                  <div className="rounded-[var(--radius-xl2)] border border-line bg-card px-7 lg:px-9">
+                  <div className="rounded-[var(--radius-xl2)] border border-line bg-bg px-7 lg:px-9">
                     {FAQ.map((f, i) => (
                       <FaqItem
                         key={f.q}
@@ -452,12 +452,12 @@ export default function Research() {
         <section className="section-pad bg-bg">
           <div className="container-x">
             <Reveal>
-              <div className="grain relative overflow-hidden rounded-[var(--radius-xl2)] bg-ink px-8 py-14 text-center lg:px-16 lg:py-20">
+              <div className="grain relative overflow-hidden rounded-[var(--radius-xl2)] bg-ink px-8 py-14 text-center lg:px-16 lg:py-20 uppercase">
                 {/* Teal bloom, offset rather than centred so the panel does not
                     read as a flat rectangle. */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-dark/35 blur-3xl"
+                  className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-ink/35 blur-3xl"
                 />
                 <span
                   aria-hidden="true"
@@ -465,8 +465,8 @@ export default function Research() {
                 />
 
                 <div className="relative">
-                  <p className="eyebrow !text-gold">Still deciding</p>
-                  <h2 className="mx-auto mt-5 max-w-2xl font-display text-[clamp(1.6rem,0.9rem+2.6vw,3rem)] font-medium leading-[1.1] tracking-[-0.02em] text-bg text-balance">
+                  <p className="eyebrow !text-accent">Still deciding</p>
+                  <h2 className="mx-auto mt-5 max-w-2xl font-display text-[clamp(1.6rem,0.9rem+2.6vw,3rem)] font-medium leading-[1.1] text-bg text-balance">
                     Not sure which area fits your protocol?
                   </h2>
                   <p className="mx-auto mt-5 max-w-xl text-sm leading-[1.6] text-bg/70 text-pretty lg:text-base">

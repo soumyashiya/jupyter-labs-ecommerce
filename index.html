@@ -39,24 +39,26 @@
       rel="preload"
       as="image"
       fetchpriority="high"
-      href="/images/jupyter-labs/jupyter-labs-research-grade-peptides-hero.webp"
+      href="/images/alluvi/alluvi-peptide-pen-hero.webp"
       imagesrcset="
-        /images/jupyter-labs/jupyter-labs-research-grade-peptides-hero-640.webp   640w,
-        /images/jupyter-labs/jupyter-labs-research-grade-peptides-hero-1024.webp 1024w,
-        /images/jupyter-labs/jupyter-labs-research-grade-peptides-hero-1536.webp 1536w,
-        /images/jupyter-labs/jupyter-labs-research-grade-peptides-hero.webp      2048w"
-      imagesizes="100vw"
+        /images/alluvi/alluvi-peptide-pen-hero-640.webp   640w,
+        /images/alluvi/alluvi-peptide-pen-hero-1024.webp 1024w,
+        /images/alluvi/alluvi-peptide-pen-hero-1536.webp 1536w,
+        /images/alluvi/alluvi-peptide-pen-hero.webp      1600w,
+        /images/alluvi/alluvi-peptide-pen-hero-2400.webp 2400w,
+        /images/alluvi/alluvi-peptide-pen-hero-3200.webp 3200w"
+      imagesizes="160vw"
     />
 
-    <!-- Font: Space Grotesk, self-hosted (see @font-face in src/index.css).
+    <!-- Font: General Sans, self-hosted (see @font-face in src/index.css).
          Preloaded so the fetch starts with the HTML rather than waiting for the
-         stylesheet to parse. Only the latin subset is preloaded — it is the one
-         English content actually resolves to. -->
+         stylesheet to parse. Only 400 is preloaded — it carries both body copy
+         and every heading, so it is the weight first paint actually needs. -->
     <link
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/space-grotesk-latin.woff2"
+      href="/fonts/general-sans-400.woff2"
       crossorigin
     />
 

@@ -30,12 +30,12 @@ export const PRODUCTS = [
     currency: 'USD',
     accent: '#0f766e',
     tint: '#E6F1EF',
-    image: '/images/products/bpc-front.webp',
+    image: '/images/alluvi/products/alluvi-bpc-157-tb-500-40mg.webp',
+    // Second shot, cross-faded in on hover of the product card.
+    hover: '/images/alluvi/products/hover/alluvi-bpc-157-tb-500-40mg-hover.webp',
     gallery: [
-      '/images/products/bpc-front.webp',
-      '/images/products/bpc-open.webp',
-      '/images/products/bpc-pen.webp',
-      '/images/products/bpc-uv.webp',
+      '/images/alluvi/products/alluvi-bpc-157-tb-500-40mg.webp',
+      '/images/alluvi/products/hover/alluvi-bpc-157-tb-500-40mg-hover.webp',
     ],
     stat: '99.2% HPLC purity',
     specs: [
@@ -105,12 +105,12 @@ export const PRODUCTS = [
     currency: 'USD',
     accent: '#7A8F87',
     tint: '#EAF0EC',
-    image: '/images/products/retatrutide-20-front.jpg',
+    image: '/images/alluvi/products/alluvi-retatrutide-20mg.webp',
+    hover: '/images/alluvi/products/hover/alluvi-retatrutide-20mg-hover.webp',
     gallery: [
-      '/images/products/retatrutide-20-front.jpg',
-      '/images/products/retatrutide-20-open.jpg',
-      '/images/products/retatrutide-20-pen.jpg',
-      '/images/products/retatrutide-20-uv.jpg',
+      '/images/alluvi/products/alluvi-retatrutide-20mg.webp',
+      '/images/alluvi/products/hover/alluvi-retatrutide-20mg-hover.webp',
+      '/images/alluvi/products/alluvi-retatrutide-20mg-lifestyle.webp',
     ],
     stat: '99.3% HPLC purity',
     specs: [
@@ -180,12 +180,12 @@ export const PRODUCTS = [
     currency: 'USD',
     accent: '#6B7F78',
     tint: '#E7EDE9',
-    image: '/images/products/retatrutide-front.webp',
+    image: '/images/alluvi/products/alluvi-retatrutide-40mg.webp',
+    hover: '/images/alluvi/products/hover/alluvi-retatrutide-40mg-hover.webp',
     gallery: [
-      '/images/products/retatrutide-front.webp',
-      '/images/products/retatrutide-open.webp',
-      '/images/products/retatrutide-pen.webp',
-      '/images/products/retatrutide-uv.webp',
+      '/images/alluvi/products/alluvi-retatrutide-40mg.webp',
+      '/images/alluvi/products/hover/alluvi-retatrutide-40mg-hover.webp',
+      '/images/alluvi/products/alluvi-retatrutide-40mg-cutout.webp',
     ],
     stat: '99.4% HPLC purity',
     specs: [
@@ -255,12 +255,12 @@ export const PRODUCTS = [
     currency: 'USD',
     accent: '#7E8FA6',
     tint: '#E6EAF0',
-    image: '/images/products/tirzepatide-front.webp',
+    image: '/images/alluvi/products/alluvi-tirzepatide-40mg.webp',
+    hover: '/images/alluvi/products/hover/alluvi-tirzepatide-40mg-hover.webp',
     gallery: [
-      '/images/products/tirzepatide-front.webp',
-      '/images/products/tirzepatide-open.webp',
-      '/images/products/tirzepatide-pen.webp',
-      '/images/products/tirzepatide-uv.webp',
+      '/images/alluvi/products/alluvi-tirzepatide-40mg.webp',
+      '/images/alluvi/products/hover/alluvi-tirzepatide-40mg-hover.webp',
+      '/images/alluvi/products/alluvi-tirzepatide-40mg-lifestyle.webp',
     ],
     stat: '99.1% HPLC purity',
     specs: [
@@ -331,12 +331,12 @@ export const PRODUCTS = [
     currency: 'USD',
     accent: '#B9A37E',
     tint: '#F3EEE2',
-    image: '/images/products/glow-front.webp',
+    image: '/images/alluvi/products/alluvi-glow-70mg-ghk-cu.webp',
+    hover: '/images/alluvi/products/hover/alluvi-glow-70mg-ghk-cu-hover.webp',
     gallery: [
-      '/images/products/glow-front.webp',
-      '/images/products/glow-open.webp',
-      '/images/products/glow-pen.webp',
-      '/images/products/glow-uv.webp',
+      '/images/alluvi/products/alluvi-glow-70mg-ghk-cu.webp',
+      '/images/alluvi/products/hover/alluvi-glow-70mg-ghk-cu-hover.webp',
+      '/images/alluvi/about/alluvi-about-garden.webp',
     ],
     stat: '99.5% HPLC purity',
     specs: [
@@ -406,12 +406,12 @@ export const PRODUCTS = [
     currency: 'USD',
     accent: '#7A6FA8',
     tint: '#ECE9F3',
-    image: '/images/products/nad-front.jpg',
+    image: '/images/alluvi/products/alluvi-nad-plus-1000mg.webp',
+    hover: '/images/alluvi/products/hover/alluvi-nad-plus-1000mg-hover.webp',
     gallery: [
-      '/images/products/nad-front.jpg',
-      '/images/products/nad-open.jpg',
-      '/images/products/nad-pen.jpg',
-      '/images/products/nad-uv.jpg',
+      '/images/alluvi/products/alluvi-nad-plus-1000mg.webp',
+      '/images/alluvi/products/hover/alluvi-nad-plus-1000mg-hover.webp',
+      '/images/alluvi/products/alluvi-nad-plus-1000mg-open.webp',
     ],
     stat: '99.0% HPLC purity',
     specs: [
@@ -483,37 +483,37 @@ export const TESTIMONIALS = [
     name: 'Amara N.',
     role: 'Lab Procurement Lead',
     quote: 'The batch-specific COA arrives with every order and the Janoshik task IDs verify independently. Documentation this clean makes procurement sign-off effortless.',
-    image: '/images/jupyter-labs/customer-stories/customer-testimonial-amara-creative-director.webp',
+    image: '/images/alluvi/reviews/alluvi-review-amara-n-procurement-lead.webp',
   },
   {
     name: 'Julien M.',
     role: 'Analytical Chemist',
     quote: 'Purity matches the certificate on our own HPLC re-tests. As a reference material, the lot-to-lot consistency is exactly what method development needs.',
-    image: '/images/jupyter-labs/customer-stories/customer-testimonial-julien-endurance-athlete.webp',
+    image: '/images/alluvi/reviews/alluvi-review-julien-m-analytical-chemist.webp',
   },
   {
     name: 'Sofia R.',
     role: 'Research Operations',
     quote: 'Sealed, stability-grade packaging and exact fill volumes — and the documentation was all in order. Straightforward from purchase to paperwork.',
-    image: '/images/jupyter-labs/customer-stories/customer-testimonial-sofia-founder.webp',
+    image: '/images/alluvi/reviews/alluvi-review-sofia-r-research-operations.webp',
   },
   {
     name: 'Daniel K.',
     role: 'Laboratory Manager',
     quote: 'Traceability to the lot and a published certificate for every batch. This is the transparency a research supplier should provide as standard.',
-    image: '/images/jupyter-labs/customer-stories/customer-testimonial-daniel-physician.webp',
+    image: '/images/alluvi/reviews/alluvi-review-daniel-k-laboratory-manager.webp',
   },
   {
     name: 'Lina P.',
     role: 'Quality Assurance',
     quote: 'Identity and content verified independently, MSDS included, storage guidance clear. Everything we need for compliant intake was in the box.',
-    image: '/images/jupyter-labs/customer-stories/customer-testimonial-lina-yoga-teacher.webp',
+    image: '/images/alluvi/reviews/alluvi-review-lina-p-quality-assurance.webp',
   },
   {
     name: 'Marcus T.',
     role: 'Procurement Director',
     quote: 'Accurate orders and certificates that verify against the lab portal. A supplier we can document and audit with confidence.',
-    image: '/images/jupyter-labs/customer-stories/customer-testimonial-marcus-investor.webp',
+    image: '/images/alluvi/reviews/alluvi-review-marcus-t-procurement-director.webp',
   },
 ] as const
 
@@ -529,46 +529,80 @@ export const TESTIMONIALS = [
  * Every `href` resolves to a route that already exists (see main.tsx): either
  * the catalogue at /products or a real product slug from PRODUCTS above.
  */
+/**
+ * The quality credentials. Rendered twice — scrolling in the band under the
+ * homepage hero, and as the claim list in the About page's quality band — so
+ * the two can never drift apart.
+ *
+ * Every claim here is already made, and substantiated, elsewhere on the site —
+ * the purity figure and the certificate on the product specifications, the
+ * cold-chain and research-use framing in the FAQ and the policy pages.
+ *
+ * COMPLIANCE: research-use framing only. Nothing here asserts anything the
+ * rest of the site does not already document.
+ */
+export const CREDENTIALS = [
+  'HPLC-verified at 99%+ purity',
+  'Independent Janoshik certificate of analysis',
+  'Traceable to the lot',
+  'Shipped at 2–8°C',
+  'For laboratory research use only',
+] as const
+
+/**
+ * The five areas the catalogue is organised by. Rendered by the Shop mega-menu,
+ * the homepage tiles and /research, so a visitor meets one set of areas
+ * wherever they enter.
+ *
+ * `href` points at the Shop filtered to the area rather than at a single
+ * product — `products` lists the ids that filter resolves to, and an empty
+ * list means "the whole catalogue" (Shop reads this; see pages/Shop.tsx).
+ */
 export const RESEARCH_AREAS = [
   {
-    name: 'Metabolic Research',
+    slug: 'metabolic',
+    name: 'Metabolic',
     desc: 'Triple- and dual-agonist reference compounds for in-vitro receptor-signalling and metabolic-pathway assays.',
-    img: '/images/jupyter-labs/research/metabolic-research-molecular-pathways.webp',
-    alt: 'Abstract molecular lattice visualising a metabolic pathway network',
-    href: '/products/retatrutide-40mg',
-    // Moving version of the same artwork, given without an extension — the
-    // component appends .webm/.mp4. `img` stays the poster, so the card paints
-    // instantly and is what reduced-motion visitors and the Shop menu see.
-    video: '/videos/research/metabolic-research-molecular-pathways',
+    img: '/images/alluvi/products/alluvi-retatrutide-40mg.webp',
+    alt: 'ALLUVI Retatrutide 40 mg carton and pre-filled pen',
+    href: '/products?area=metabolic',
+    products: ['retatrutide-20', 'retatrutide', 'tirzepatide'],
   },
   {
-    name: 'Cellular Research',
+    slug: 'cellular',
+    name: 'Cellular',
     desc: 'Coenzyme reference material for mitochondrial-energetics, enzyme-activity and redox-balance work.',
-    img: '/images/jupyter-labs/research/cellular-research-microscopy.webp',
-    alt: 'Microscopy-inspired visualisation of translucent cellular structures',
-    href: '/products/nad-plus-1000mg',
-    video: '/videos/research/cellular-research-microscopy',
+    img: '/images/alluvi/products/alluvi-nad-plus-1000mg.webp',
+    alt: 'ALLUVI NAD+ 1,000 mg carton and pre-filled pen',
+    href: '/products?area=cellular',
+    products: ['nad-plus'],
   },
   {
-    name: 'Peptide Research',
-    desc: 'The full catalogue of HPLC-verified peptide reference standards, each documented to the lot.',
-    img: '/images/jupyter-labs/research/peptide-research-molecular-structure.webp',
-    alt: 'Helical peptide chain rendered as translucent glass spheres and bonds',
-    href: '/products',
+    slug: 'skin-hair',
+    name: 'Skin & Hair',
+    desc: 'Copper-tripeptide reference material for collagen, matrix-remodelling and dermal in-vitro assay work.',
+    img: '/images/alluvi/products/alluvi-glow-70mg-ghk-cu.webp',
+    alt: 'ALLUVI Glow GHK-Cu carton and pre-filled pen',
+    href: '/products?area=skin-hair',
+    products: ['glow'],
   },
   {
-    name: 'Recovery Research',
+    slug: 'recovery',
+    name: 'Recovery',
     desc: 'Peptide complexes characterised for actin-binding, cell-migration and angiogenesis assay models.',
-    img: '/images/jupyter-labs/research/recovery-research-cellular-matrix.webp',
-    alt: 'Abstract scientific visualisation of woven cellular matrix filaments',
-    href: '/products/bpc-157-tb-500',
+    img: '/images/alluvi/products/alluvi-bpc-157-tb-500-40mg.webp',
+    alt: 'ALLUVI BPC-157 & TB-500 carton and pre-filled pen',
+    href: '/products?area=recovery',
+    products: ['bpc-157'],
   },
   {
-    name: 'Formulation Research',
-    desc: 'Copper-peptide complexes supplied for formulation, reconstitution and comparative stability study.',
-    img: '/images/jupyter-labs/research/formulation-research-laboratory.webp',
-    alt: 'Clean laboratory bench with unlabelled glass vials and a precision pipette',
-    href: '/products/glow-70mg',
+    slug: 'formulation',
+    name: 'Formulation',
+    desc: 'The full catalogue of HPLC-verified reference standards, supplied for formulation, reconstitution and comparative stability study.',
+    img: '/images/alluvi/products/alluvi-tirzepatide-40mg.webp',
+    alt: 'ALLUVI Tirzepatide 40 mg carton and pre-filled pen',
+    href: '/products',
+    products: [],
   },
 ] as const
 
@@ -620,29 +654,35 @@ export type NavItem = {
 export const FAQS = [
   {
     q: 'What are these materials supplied for?',
+    category: 'General',
     a: 'Everything in the catalogue is supplied as a reference material for laboratory research and in-vitro study only. It is not for human or veterinary use, and not for the diagnosis or treatment of any condition.',
   },
   {
     q: 'Does every order arrive with a certificate of analysis?',
+    category: 'Documentation',
     a: 'Yes. Each batch is issued an independent Janoshik certificate of analysis covering identity and purity, referenced to the exact lot you receive. Purity is HPLC-verified at 99%+ across the catalogue.',
   },
   {
     q: 'Can I check the batch I was sent?',
+    category: 'Documentation',
     a: 'Enter the lot number printed on your device into the batch lookup and it returns that batch’s testing record and documentation — so the paperwork can be matched to the material in front of you.',
     link: { label: 'Verify a batch', to: '#verify' },
   },
   {
     q: 'How should material be stored on arrival?',
+    category: 'General',
     a: 'Store sealed material at 2–8°C and do not freeze it. Sealed shelf life is 24–36 months; the handling guidance for each compound is printed on its product page alongside the full specification.',
     link: { label: 'Browse the catalogue', to: '/products' },
   },
   {
     q: 'How quickly will my order arrive?',
+    category: 'Orders & Shipping',
     a: 'UK orders typically arrive the next working day after dispatch. International delivery usually runs 3–10 working days depending on destination and customs handling. Every shipment is tracked, and the tracking number is sent as soon as the parcel leaves the fulfilment centre.',
     link: { label: 'Shipping policy', to: '/shipping-policy' },
   },
   {
     q: 'What if I need to return something?',
+    category: 'Orders & Shipping',
     a: 'Unopened, unused items in original condition can be returned within 7 days of delivery. Approved refunds are processed back to the original payment method within 5–10 business days.',
     link: { label: 'Refund policy', to: '/refund-policy' },
   },
@@ -663,7 +703,9 @@ export const NAV: NavItem[] = [
           // TEMPORARILY HIDDEN — the #difference section is commented out in
           // BelowFold.tsx, so this link would scroll to nothing. Restore both together.
           // { label: 'The Jupyter Labs Standard', href: '#difference' },
-          { label: 'How We Make It', href: '#craft' },
+          // TEMPORARILY HIDDEN — the #craft section is commented out in
+          // BelowFold.tsx, so this link would scroll to nothing. Restore both together.
+          // { label: 'How We Make It', href: '#craft' },
           // Its own route, not a homepage anchor — the grid moved off the
           // landing page so it can be entered directly.
           { label: 'Research Areas', href: '/research' },
@@ -684,8 +726,10 @@ export const NAV: NavItem[] = [
       label: 'Inside Jupyter Labs',
       desc: 'How every batch is sourced, formulated and verified before it reaches your bench.',
       href: '/about',
-      img: '/images/jupyter-labs/inside-jupyter-labs-scientist.webp',
-      alt: 'A Jupyter Labs scientist at work in the research facility',
+      // The About page's own opening band, so hovering Learn previews the
+      // page the card lands on rather than unrelated stock.
+      img: '/images/alluvi/about/alluvi-about-lounge.webp',
+      alt: 'A researcher with an ALLUVI Retatrutide pen and carton',
     },
   },
   {
@@ -711,3 +755,19 @@ export const NAV: NavItem[] = [
     ],
   },
 ]
+
+/**
+ * Rotating messages for the announcement bar above the header.
+ *
+ * Every line here restates a claim the site already makes elsewhere — the
+ * purity figure and certificate come from the product specifications, the
+ * delivery window and the batch lookup from the FAQ — so the bar can never
+ * promise something a policy page then contradicts.
+ *
+ * COMPLIANCE: research-use framing only, consistent with the rest of the site.
+ */
+export const ANNOUNCEMENTS = [
+  { text: 'HPLC-verified at 99%+ purity — certificate of analysis with every lot', href: '#verify' },
+  { text: 'UK orders typically arrive the next working day after dispatch', href: '/shipping-policy' },
+  { text: 'Check the lot number on your device in the batch lookup', href: '#verify' },
+] as const

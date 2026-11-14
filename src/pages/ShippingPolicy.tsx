@@ -46,7 +46,7 @@ export default function ShippingPolicy() {
         <p>
           All shipments include tracking. You'll receive a tracking number once your parcel leaves our fulfilment
           centre — you can also check status any time on our{' '}
-          <a href="/track" className="text-accent-dark underline">
+          <a href="/track" className="text-ink underline">
             order tracking page
           </a>
           .
@@ -70,7 +70,7 @@ export default function ShippingPolicy() {
       <PolicySection title="Delivery Issues">
         <p>
           If your parcel is delayed, lost, or arrives damaged, please contact us at{' '}
-          <a href="mailto:support@voralabs.com" className="text-accent-dark underline">
+          <a href="mailto:support@voralabs.com" className="text-ink underline">
             support@voralabs.com
           </a>{' '}
           within 72 hours of the expected delivery date. Include your order number and tracking details.
@@ -88,7 +88,7 @@ export default function ShippingPolicy() {
         <p>For any related queries, please contact:</p>
         <p>
           Email:{' '}
-          <a href="mailto:support@voralabs.com" className="text-accent-dark underline">
+          <a href="mailto:support@voralabs.com" className="text-ink underline">
             support@voralabs.com
           </a>
           <br />

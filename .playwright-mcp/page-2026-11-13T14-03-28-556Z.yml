@@ -1,0 +1,4 @@
+- generic [ref=f129e2]:
+  - link "Skip to content" [ref=f129e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - status "Loading" [ref=f129e4]

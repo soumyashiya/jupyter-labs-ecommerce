@@ -92,7 +92,7 @@ export default function CompoundFinder() {
                 left a third of the page empty at max-w-3xl. */}
             <div className="mt-12 max-w-5xl">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-muted">
+                <p className="text-xs uppercase text-muted">
                   {done ? 'Results' : `Step ${step + 1} of ${total}`}
                 </p>
                 {(step > 0 || done) && (
@@ -110,7 +110,7 @@ export default function CompoundFinder() {
                   <span
                     key={q.id}
                     className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${
-                      done || i < step ? 'bg-accent-dark' : i === step ? 'bg-accent' : 'bg-line'
+                      done || i < step ? 'bg-ink' : i === step ? 'bg-accent' : 'bg-line'
                     }`}
                   />
                 ))}
@@ -148,7 +148,7 @@ export default function CompoundFinder() {
                               />
                               <label
                                 htmlFor={id}
-                                className="flex h-full cursor-pointer flex-col rounded-2xl border border-line bg-card p-5 transition-all duration-400 hover:-translate-y-0.5 hover:border-accent-dark/40 peer-checked:border-accent-dark peer-checked:bg-accent-dark/[0.06] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-dark"
+                                className="flex h-full cursor-pointer flex-col rounded-2xl border border-line bg-bg p-5 transition-all duration-400 hover:border-ink/40 peer-checked:border-ink peer-checked:bg-ink/[0.06] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
                               >
                                 <span className="font-display text-base font-medium leading-[1.3] text-ink">
                                   {opt.label}
@@ -193,8 +193,8 @@ export default function CompoundFinder() {
                           >
                             <Link
                               to={`/products/${p.slug}`}
-                              className={`group flex h-full gap-5 rounded-2xl border bg-card p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(20,32,42,0.45)] ${
-                                featured ? 'border-accent-dark/40' : 'border-line'
+                              className={`group flex h-full gap-5 rounded-2xl border bg-bg p-5 transition-all duration-500 ${
+                                featured ? 'border-ink/40' : 'border-line'
                               }`}
                             >
                               <span
@@ -219,11 +219,11 @@ export default function CompoundFinder() {
                                     cards all reading "Best match" would be a
                                     contradiction, not emphasis. */}
                                 {featured && i === 0 && (
-                                  <span className="mb-2 inline-flex w-fit rounded-full bg-accent-dark px-3 py-1 text-[0.65rem] uppercase tracking-[0.16em] text-bg">
+                                  <span className="mb-2 inline-flex w-fit rounded-full bg-ink px-3 py-1 text-[0.71rem] uppercase text-bg">
                                     {result.featured > 1 ? 'Closest match' : 'Best match'}
                                   </span>
                                 )}
-                                <span className="text-xs uppercase tracking-[0.16em] text-muted">
+                                <span className="text-xs uppercase text-muted">
                                   {p.tagline}
                                 </span>
                                 <span className="mt-1.5 font-display text-lg font-medium leading-[1.2] text-ink">
@@ -235,7 +235,7 @@ export default function CompoundFinder() {
                                   </span>
                                 )}
                                 <span className="mt-auto flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-3">
-                                  <span className="text-sm text-accent-dark">{p.stat}</span>
+                                  <span className="text-sm text-ink">{p.stat}</span>
                                   <span className="text-sm text-ink">${p.price}</span>
                                 </span>
                               </span>
@@ -249,7 +249,7 @@ export default function CompoundFinder() {
                       <button
                         type="button"
                         onClick={restart}
-                        className="rounded-full border border-accent-dark px-6 py-3 text-sm tracking-wide text-accent-dark transition-colors duration-500 hover:bg-accent-dark hover:text-bg"
+                        className="rounded-full border border-ink px-6 py-3 text-sm text-ink transition-colors duration-500 hover:bg-accent hover:text-bg"
                       >
                         Start again
                       </button>

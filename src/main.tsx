@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
+import WelcomeModal from './components/WelcomeModal.tsx'
+import ImageReveal from './components/ImageReveal.tsx'
 import { CartProvider } from './lib/CartContext.tsx'
 import { AuthProvider } from './lib/AuthContext.tsx'
 
@@ -55,7 +57,10 @@ function RouteFallback() {
       aria-live="polite"
       aria-label="Loading"
     >
-      <span className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent-dark" />
+      {/* `is-round` opts this out of the global zero-radius reset. A spinner is
+          the one shape on the site that has to stay a circle — squared off, a
+          rotating bordered box reads as a glitch rather than as loading. */}
+      <span className="is-round h-8 w-8 animate-spin border-2 border-line border-t-ink" />
     </div>
   )
 }
@@ -66,12 +71,16 @@ createRoot(document.getElementById('root')!).render(
       <AuthProvider>
         <CartProvider>
           <ScrollToTop />
+          <ImageReveal />
           <a
             href="#main-content"
-            className="sr-only z-[100] rounded-full bg-accent-dark px-5 py-3 text-sm text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+            className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-[16px] uppercase text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
           >
             Skip to content
           </a>
+          {/* Outside <Routes> so it is armed by the first page the visitor
+              lands on, whichever that is, and is not remounted by navigation. */}
+          <WelcomeModal />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route path="/" element={<App />} />

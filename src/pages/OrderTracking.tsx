@@ -18,7 +18,7 @@ function statusIndex(status: string): number {
 }
 
 const inputCls =
-  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-accent-dark focus:outline-none'
+  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:outline-none'
 
 export default function OrderTracking() {
   const { orderNumber: paramOrder } = useParams<{ orderNumber: string }>()
@@ -83,8 +83,8 @@ export default function OrderTracking() {
         <div className="container-x pb-16">
           {/* Header */}
           <div className="border-b border-line pb-8">
-            <p className="text-[0.65rem] uppercase tracking-[0.28em] text-accent-dark">Order Tracking</p>
-            <h1 className="mt-2 font-display text-4xl tracking-[-0.02em] text-ink lg:text-5xl">Track your order</h1>
+            <p className="text-[0.71rem] uppercase text-ink">Order Tracking</p>
+            <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">Track your order</h1>
             <p className="mt-3 max-w-xl text-sm text-muted">
               Enter the order number from your confirmation email (e.g. <span className="text-ink">ORD-…</span>) to see its
               current status.
@@ -104,7 +104,7 @@ export default function OrderTracking() {
             <button
               type="submit"
               disabled={loading}
-              className="shrink-0 rounded-full bg-accent-dark px-7 py-3 text-sm font-medium text-bg transition-all hover:bg-accent disabled:opacity-70"
+              className="shrink-0 rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent disabled:opacity-70"
             >
               {loading ? 'Searching…' : 'Track order'}
             </button>
@@ -117,7 +117,7 @@ export default function OrderTracking() {
 
           {loading && (
             <div className="mt-10 flex items-center gap-3 text-sm text-muted" role="status" aria-live="polite">
-              <span className="h-5 w-5 animate-spin rounded-full border-2 border-line border-t-accent-dark" />
+              <span className="h-5 w-5 is-round animate-spin border-2 border-line border-t-ink" />
               Looking up your order…
             </div>
           )}
@@ -131,16 +131,16 @@ export default function OrderTracking() {
                 <section className="rounded-[var(--radius-xl2)] border border-line bg-section p-7">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="text-[0.6rem] uppercase tracking-[0.22em] text-muted">Order</p>
+                      <p className="text-[0.65rem] uppercase text-muted">Order</p>
                       <p className="mt-1 font-display text-lg text-ink">{order.order_number}</p>
                     </div>
                     <span
-                      className={`rounded-full px-3 py-1 text-[0.65rem] uppercase tracking-[0.18em] ${
+                      className={`rounded-full px-3 py-1 text-[0.71rem] uppercase ${
                         cancelled
                           ? 'bg-red-100 text-red-700'
                           : idx >= 2
-                            ? 'bg-accent-dark text-bg'
-                            : 'bg-bg text-accent-dark'
+                            ? 'bg-ink text-bg'
+                            : 'bg-bg text-ink'
                       }`}
                     >
                       {order.status}
@@ -154,9 +154,9 @@ export default function OrderTracking() {
                       {TIMELINE.map((step, i) => (
                         <li key={step}>
                           <div className="h-[3px] w-full overflow-hidden rounded-full bg-line">
-                            <div className={`h-full rounded-full bg-accent-dark transition-[width] duration-700 ${i <= idx ? 'w-full' : 'w-0'}`} />
+                            <div className={`h-full rounded-full bg-ink transition-[width] duration-700 ${i <= idx ? 'w-full' : 'w-0'}`} />
                           </div>
-                          <span className={`mt-3 block text-xs capitalize tracking-wide ${i <= idx ? 'text-ink' : 'text-muted'}`}>
+                          <span className={`mt-3 block text-xs capitalize ${i <= idx ? 'text-ink' : 'text-muted'}`}>
                             {step}
                           </span>
                         </li>
@@ -205,14 +205,14 @@ export default function OrderTracking() {
                     <Row label="Total" value={formatApiMoney(order.total, order.currency)} strong />
                   </dl>
                   {order.promo_valid != null && (
-                    <p className="mt-4 text-[0.65rem] uppercase tracking-[0.2em] text-muted">
+                    <p className="mt-4 text-[0.71rem] uppercase text-muted">
                       Promo {toBool(order.promo_valid) ? 'applied' : 'not applied'}
                     </p>
                   )}
                 </section>
 
-                <section className="rounded-[var(--radius-xl2)] border border-line bg-card p-7">
-                  <h2 className="font-display text-sm uppercase tracking-[0.2em] text-ink">Customer</h2>
+                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-7">
+                  <h2 className="font-display text-sm uppercase text-ink">Customer</h2>
                   <div className="mt-4 space-y-1 text-sm text-muted">
                     <p className="text-ink">{order.customer_name}</p>
                     <p>{order.customer_email}</p>
@@ -220,8 +220,8 @@ export default function OrderTracking() {
                   </div>
                 </section>
 
-                <section className="rounded-[var(--radius-xl2)] border border-line bg-card p-7">
-                  <h2 className="font-display text-sm uppercase tracking-[0.2em] text-ink">Address</h2>
+                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-7">
+                  <h2 className="font-display text-sm uppercase text-ink">Address</h2>
                   <address className="mt-4 space-y-1 text-sm not-italic text-muted">
                     {order.shipping_address && <p>{order.shipping_address}</p>}
                     <p>{[order.shipping_city, order.shipping_zip].filter(Boolean).join(', ')}</p>
@@ -250,7 +250,7 @@ function moneyIsZero(v: string | null): boolean {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[0.6rem] uppercase tracking-[0.22em] text-muted">{label}</dt>
+      <dt className="text-[0.65rem] uppercase text-muted">{label}</dt>
       <dd className="mt-1 text-sm capitalize text-ink">{value}</dd>
     </div>
   )
@@ -260,7 +260,7 @@ function Row({ label, value, strong, accent }: { label: string; value: string; s
   return (
     <div className={`flex justify-between ${strong ? 'font-display text-lg' : ''}`}>
       <dt className="text-muted">{label}</dt>
-      <dd className={accent ? 'text-accent-dark' : 'text-ink'}>{value}</dd>
+      <dd className={accent ? 'text-ink' : 'text-ink'}>{value}</dd>
     </div>
   )
 }

@@ -1,0 +1,282 @@
+- generic [ref=f7e2]:
+  - link "Skip to content" [ref=f7e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f7e6]:
+    - generic [ref=f7e8]:
+      - button "Previous announcement" [ref=f7e9]
+      - paragraph [ref=f7e12]:
+        - link "HPLC-verified at 99%+ purity — certificate of analysis with every lot" [ref=f7e13] [cursor=pointer]:
+          - /url: /#verify
+      - button "Next announcement" [ref=f7e14]
+    - generic [ref=f7e17]:
+      - link "Jupyter Labs — home" [ref=f7e18] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f7e19]: Jupyter
+        - generic [ref=f7e21]: Labs
+      - navigation [ref=f7e22]:
+        - button "Shop" [ref=f7e24]
+        - button "Learn" [ref=f7e27]
+        - button "Support" [ref=f7e30]
+      - generic [ref=f7e32]:
+        - link "Sign in" [ref=f7e34] [cursor=pointer]:
+          - /url: /signin
+        - link "Cart (0 items)" [ref=f7e38] [cursor=pointer]:
+          - /url: /cart
+  - main [ref=f7e43]:
+    - generic [ref=f7e44]:
+      - navigation [ref=f7e45]:
+        - link "Home" [ref=f7e46] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f7e47]: /
+        - link "Shop" [ref=f7e48] [cursor=pointer]:
+          - /url: /#products
+        - generic [ref=f7e49]: /
+        - generic [ref=f7e50]: Retatrutide 20mg
+      - generic [ref=f7e51]:
+        - generic [ref=f7e52]:
+          - generic [ref=f7e53]:
+            - img "Retatrutide 20mg" [ref=f7e54]
+            - generic [ref=f7e55]: Triple Agonist
+          - generic [ref=f7e56]:
+            - button "View image 1" [ref=f7e57]
+            - button "View image 2" [ref=f7e58]
+            - button "View image 3" [ref=f7e59]
+        - generic [ref=f7e60]:
+          - paragraph [ref=f7e61]: Compound Analysis
+          - heading "Growth hormone secretagogue" [level=1] [ref=f7e62]
+          - paragraph [ref=f7e63]: $100
+          - paragraph [ref=f7e64]: A 20mg Retatrutide research formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D. Retatrutide is characterized as a triple receptor agonist (GIP, GLP-1 and glucagon receptors). Supplied in sealed format to support compound-stability analysis, formulation studies and delivery-mechanism evaluation. For laboratory research use only — not for human or veterinary use.
+          - paragraph [ref=f7e70]: For research purposes only. Not intended for human or veterinary use. Not intended to diagnose, treat, cure, or prevent any disease. Supplied strictly for laboratory and analytical research conducted by qualified professionals.
+          - button "View Janoshik Analytical Report" [ref=f7e71]
+          - generic [ref=f7e75]:
+            - paragraph [ref=f7e76]: Janoshik Third-Party Lab Analysis
+            - paragraph [ref=f7e77]: Independently tested and verified by Janoshik Analytical
+            - generic [ref=f7e78]:
+              - generic [ref=f7e79]:
+                - paragraph [ref=f7e80]: Assay ID
+                - paragraph [ref=f7e81]: "163215"
+              - generic [ref=f7e82]:
+                - paragraph [ref=f7e83]: Fill Volume
+                - paragraph [ref=f7e84]: 2.4 mL
+              - generic [ref=f7e85]:
+                - paragraph [ref=f7e86]: Purity
+                - paragraph [ref=f7e87]: 99.216%
+            - generic [ref=f7e88]:
+              - generic [ref=f7e89]:
+                - paragraph [ref=f7e90]: Compound
+                - paragraph [ref=f7e91]: Retatrutide
+              - generic [ref=f7e92]:
+                - paragraph [ref=f7e93]: Sequence
+                - paragraph [ref=f7e94]: C221H343N53O68
+              - generic [ref=f7e95]:
+                - paragraph [ref=f7e96]: Total Content
+                - paragraph [ref=f7e97]: 22.96 mg
+            - paragraph [ref=f7e98]: Concentration is measured per mL; combined content reflects the total quantity across the dispenser barrel (9.57 mg/mL).
+          - generic [ref=f7e99]:
+            - generic [ref=f7e100]:
+              - button "Package Contents" [ref=f7e101]
+              - button "Storage Logic" [ref=f7e102]
+            - generic [ref=f7e103]:
+              - paragraph [ref=f7e104]: "Each Retatrutide 20mg research kit includes:"
+              - list [ref=f7e105]:
+                - listitem [ref=f7e106]:
+                  - generic [ref=f7e108]: Pre-filled research device · 20mg total (4 × 5mg)
+                - listitem [ref=f7e109]:
+                  - generic [ref=f7e111]: Batch-specific Janoshik Certificate of Analysis
+                - listitem [ref=f7e112]:
+                  - generic [ref=f7e114]: Material Safety Data Sheet (MSDS)
+                - listitem [ref=f7e115]:
+                  - generic [ref=f7e117]: Reconstitution & storage guidelines
+                - listitem [ref=f7e118]:
+                  - generic [ref=f7e120]: Research information sheet
+          - generic [ref=f7e121]:
+            - generic [ref=f7e122]:
+              - button "Decrease quantity" [ref=f7e123]: −
+              - generic [ref=f7e124]: "1"
+              - button "Increase quantity" [ref=f7e125]: +
+            - button "Add to Cart" [ref=f7e126]
+          - paragraph [ref=f7e127]: For research purposes only. Not intended for human or veterinary use. Not intended to diagnose, treat, cure, or prevent any disease. Products are supplied strictly for laboratory and analytical research conducted by qualified professionals.
+      - generic [ref=f7e128]:
+        - generic [ref=f7e129]:
+          - generic [ref=f7e130]:
+            - heading "Continue Your Research" [level=2] [ref=f7e131]
+            - paragraph [ref=f7e132]: Handpicked research kits that pair well with Retatrutide 20mg.
+          - link "View all →" [ref=f7e133] [cursor=pointer]:
+            - /url: /#products
+        - generic [ref=f7e134]:
+          - link [ref=f7e135] [cursor=pointer]:
+            - /url: /products/bpc-157-tb-500
+            - img "BPC-157 & TB-500" [ref=f7e137]
+            - generic [ref=f7e138]:
+              - paragraph [ref=f7e139]: Compound
+              - heading "BPC-157 & TB-500" [level=3] [ref=f7e140]
+              - paragraph [ref=f7e141]: $130
+          - link [ref=f7e142] [cursor=pointer]:
+            - /url: /products/retatrutide-40mg
+            - img "Retatrutide 40mg" [ref=f7e144]
+            - generic [ref=f7e145]:
+              - paragraph [ref=f7e146]: Compound
+              - heading "Retatrutide 40mg" [level=3] [ref=f7e147]
+              - paragraph [ref=f7e148]: $180
+          - link [ref=f7e149] [cursor=pointer]:
+            - /url: /products/tirzepatide-40mg
+            - img "Tirzepatide 40mg" [ref=f7e151]
+            - generic [ref=f7e152]:
+              - paragraph [ref=f7e153]: Compound
+              - heading "Tirzepatide 40mg" [level=3] [ref=f7e154]
+              - paragraph [ref=f7e155]: $100
+      - generic [ref=f7e156]:
+        - paragraph [ref=f7e157]: Compliance Notice
+        - paragraph [ref=f7e158]: FOR RESEARCH PURPOSES ONLY. Not intended for human or veterinary use. Not intended to diagnose, treat, cure, or prevent any disease. Products are supplied strictly for laboratory and analytical research conducted by qualified professionals. Nothing on this page constitutes medical, therapeutic or usage guidance.
+  - dialog "Janoshik Certificate of Analysis — Retatrutide 20mg" [ref=f7e159]:
+    - generic [ref=f7e161]:
+      - generic [ref=f7e162]:
+        - generic [ref=f7e163]:
+          - paragraph [ref=f7e164]: Janoshik Analytical
+          - paragraph [ref=f7e166]: COA · Batch AR1721TRT
+        - generic [ref=f7e167]:
+          - link "Verify on Janoshik →" [ref=f7e168] [cursor=pointer]:
+            - /url: https://verify.janoshik.com/tests/163215-ALLUVI_RETATRUTIDE_20MG_KIT_GBHEFN58JXXZ
+          - button "Close certificate" [ref=f7e169]
+      - generic [ref=f7e173]:
+        - complementary [ref=f7e174]:
+          - paragraph [ref=f7e176]: Specimen
+          - heading "Retatrutide 20mg" [level=2] [ref=f7e177]
+          - generic [ref=f7e178]:
+            - paragraph [ref=f7e179]: Assayed Purity
+            - paragraph [ref=f7e180]:
+              - text: 99.216%
+              - generic "Passed" [ref=f7e181]: ✓
+          - generic [ref=f7e182]:
+            - generic [ref=f7e183]:
+              - term [ref=f7e184]: Batch No.
+              - definition [ref=f7e186]: AR1721TRT
+            - generic [ref=f7e187]:
+              - term [ref=f7e188]: Task ID
+              - definition [ref=f7e190]: "163215"
+            - generic [ref=f7e191]:
+              - term [ref=f7e192]: Fill Volume
+              - definition [ref=f7e194]: 2.4 mL
+            - generic [ref=f7e195]:
+              - term [ref=f7e196]: Test Date
+              - definition [ref=f7e198]: 14 May 2026
+            - generic [ref=f7e199]:
+              - term [ref=f7e200]: Compound
+              - definition [ref=f7e202]: Retatrutide
+            - generic [ref=f7e203]:
+              - term [ref=f7e204]: Concentration
+              - definition [ref=f7e206]: 9.57 mg/mL
+            - generic [ref=f7e207]:
+              - term [ref=f7e208]: Verified Content
+              - definition [ref=f7e210]: 22.96 mg
+          - paragraph [ref=f7e211]: Concentration is measured per mL; verified content reflects the total assayed mass across the stated fill volume. Issued by Janoshik Analytical and specific to this batch.
+        - generic [ref=f7e212]:
+          - paragraph [ref=f7e213]: Exhibit A · Full Janoshik Report
+          - img "Janoshik Certificate of Analysis — Retatrutide 20mg" [ref=f7e214]
+          - generic [ref=f7e215]:
+            - paragraph [ref=f7e216]: Exhibit B · Sample as received · Batch AR1721TRT
+            - generic [ref=f7e217]:
+              - link "Open Janoshik sample photo 1" [ref=f7e218] [cursor=pointer]:
+                - /url: /images/certificates/alluvi-retatrutide-20mg-sample-1.jpg
+                - img "Janoshik sample photo 1 — Retatrutide 20mg" [ref=f7e219]
+              - link "Open Janoshik sample photo 2" [ref=f7e220] [cursor=pointer]:
+                - /url: /images/certificates/alluvi-retatrutide-20mg-sample-2.jpg
+                - img "Janoshik sample photo 2 — Retatrutide 20mg" [ref=f7e221]
+      - generic [ref=f7e222]: Issued by Janoshik Analytical · Document is batch-specific
+  - contentinfo [ref=f7e224]:
+    - generic [ref=f7e225]:
+      - generic [ref=f7e226]:
+        - generic [ref=f7e227]:
+          - link "jupyter labs" [ref=f7e228] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=f7e229]: Jupyter Labs does not operate on any social media platforms. Please beware of scam accounts claiming to represent us.
+          - heading "Newsletter" [level=3] [ref=f7e230]
+          - paragraph [ref=f7e231]: Research notes, worth opening.
+          - generic [ref=f7e233]:
+            - generic [ref=f7e234]: Your email address
+            - textbox "Your email address" [ref=f7e235]:
+              - /placeholder: Your email
+            - button "Subscribe" [ref=f7e236]
+        - generic [ref=f7e239]:
+          - heading "Catalogue" [level=3] [ref=f7e240]:
+            - button "Catalogue"
+          - list [ref=f7e241]:
+            - listitem [ref=f7e242]:
+              - link "BPC-157 & TB-500" [ref=f7e243] [cursor=pointer]:
+                - /url: /products/bpc-157-tb-500
+            - listitem [ref=f7e244]:
+              - link "Retatrutide 20mg" [ref=f7e245] [cursor=pointer]:
+                - /url: /products/retatrutide-20mg
+            - listitem [ref=f7e246]:
+              - link "Retatrutide 40mg" [ref=f7e247] [cursor=pointer]:
+                - /url: /products/retatrutide-40mg
+            - listitem [ref=f7e248]:
+              - link "Tirzepatide 40mg" [ref=f7e249] [cursor=pointer]:
+                - /url: /products/tirzepatide-40mg
+            - listitem [ref=f7e250]:
+              - link "Glow 70mg (GHK-Cu)" [ref=f7e251] [cursor=pointer]:
+                - /url: /products/glow-70mg
+            - listitem [ref=f7e252]:
+              - link "NAD+ 1,000mg" [ref=f7e253] [cursor=pointer]:
+                - /url: /products/nad-plus-1000mg
+            - listitem [ref=f7e254]:
+              - link "Find your compound" [ref=f7e255] [cursor=pointer]:
+                - /url: /compound-finder
+        - generic [ref=f7e256]:
+          - heading "Company" [level=3] [ref=f7e257]:
+            - button "Company"
+          - list [ref=f7e258]:
+            - listitem [ref=f7e259]:
+              - link "About Us" [ref=f7e260] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f7e261]:
+              - link "Wholesale" [ref=f7e262] [cursor=pointer]:
+                - /url: /wholesale
+            - listitem [ref=f7e263]:
+              - link "Why Us" [ref=f7e264] [cursor=pointer]:
+                - /url: /#why
+            - listitem [ref=f7e265]:
+              - link "Testimonials" [ref=f7e266] [cursor=pointer]:
+                - /url: /#testimonials
+            - listitem [ref=f7e267]:
+              - link "Contact" [ref=f7e268] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=f7e269]:
+              - link "Shop All" [ref=f7e270] [cursor=pointer]:
+                - /url: /products
+        - generic [ref=f7e271]:
+          - heading "Account" [level=3] [ref=f7e272]:
+            - button "Account"
+          - list [ref=f7e273]:
+            - listitem [ref=f7e274]:
+              - link "Cart" [ref=f7e275] [cursor=pointer]:
+                - /url: /cart
+            - listitem [ref=f7e276]:
+              - link "Track Order" [ref=f7e277] [cursor=pointer]:
+                - /url: /track
+            - listitem [ref=f7e278]:
+              - link "Sign In" [ref=f7e279] [cursor=pointer]:
+                - /url: /signin
+            - listitem [ref=f7e280]:
+              - link "Create Account" [ref=f7e281] [cursor=pointer]:
+                - /url: /register
+        - generic [ref=f7e282]:
+          - heading "Legal" [level=3] [ref=f7e283]:
+            - button "Legal"
+          - list [ref=f7e284]:
+            - listitem [ref=f7e285]:
+              - link "Privacy Policy" [ref=f7e286] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=f7e287]:
+              - link "Terms & Conditions" [ref=f7e288] [cursor=pointer]:
+                - /url: /terms-of-service
+      - generic [ref=f7e289]:
+        - paragraph [ref=f7e290]: © 2026 Jupyter Labs. All rights reserved.
+        - generic [ref=f7e291]:
+          - link "Sign in" [ref=f7e292] [cursor=pointer]:
+            - /url: /signin
+          - link "Create account" [ref=f7e293] [cursor=pointer]:
+            - /url: /register
+          - link "Track order" [ref=f7e294] [cursor=pointer]:
+            - /url: /track
+        - paragraph [ref=f7e295]: For research use only · Not for human consumption

@@ -1,0 +1,87 @@
+import { Link } from 'react-router-dom'
+import Heading from '../ui/Heading'
+import Reveal from '../ui/Reveal'
+import Img from '../ui/Img'
+import CtaLink from '../ui/CtaLink'
+import { RESEARCH_AREAS } from '../../lib/content'
+
+/** Three is what fits the row without the tiles getting too narrow to read. */
+const TILES = RESEARCH_AREAS.slice(0, 3)
+
+/**
+ * "Browse by research area" — the category tiles.
+ *
+ * This is the reference design's `collection_list`: a heading with the catalogue
+ * button on its first line, then a row of tiles, each a photograph above a
+ * hairline box carrying a title, one line of description and a divided arrow
+ * cell on the trailing edge.
+ *
+ * These are boxed, where the product cards further down are not. That is the
+ * rule the reference follows consistently: a border means the card ends in an
+ * action, and the arrow cell is that action. Product cards end in a price, so
+ * they get no box.
+ *
+ * Content comes from `RESEARCH_AREAS` in lib/content.ts — the same list the
+ * Shop mega-menu and the /research page render, so a visitor entering by
+ * research area sees one set of areas wherever they meet them.
+ */
+export default function CategoryTiles() {
+  return (
+    <section id="areas" className="section-pad relative bg-bg">
+      <div className="container-x">
+        <Heading
+          eyebrow="Browse Jupyter Labs"
+          title="Shop by research area."
+          action={
+            <CtaLink to="/products" arrow>
+              Shop All
+            </CtaLink>
+          }
+        />
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {TILES.map((a, i) => (
+            <Reveal key={a.name} delay={i * 0.06} className="h-full">
+              <Link to={a.href} className="group flex h-full flex-col focus-visible:outline-offset-4">
+                <div className="overflow-hidden bg-section">
+                  <Img
+                    src={a.img}
+                    alt={a.alt}
+                    aspectRatio="4/3"
+                    sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 90vw"
+                    className="w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                  />
+                </div>
+
+                {/* The box's top border is the rule under the photograph, so the
+                    tile reads as one object rather than a picture with a label
+                    stuck beneath it. */}
+                <div className="flex grow border border-line">
+                  <div className="flex grow flex-col justify-center p-5">
+                    <h3 className="font-display text-[22px] uppercase leading-[1.2] text-ink">{a.name}</h3>
+                    <p className="mt-1.5 text-[15px] leading-[1.4] text-muted">{a.desc}</p>
+                  </div>
+
+                  <div
+                    aria-hidden="true"
+                    className="grid w-12 shrink-0 place-items-center border-l border-line text-ink"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      className="transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] group-hover:translate-x-1"
+                    >
+                      <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+                    </svg>
+                  </div>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
