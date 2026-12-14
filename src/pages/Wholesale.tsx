@@ -42,7 +42,7 @@ function validate(v: typeof EMPTY): Errors {
 }
 
 const inputCls =
-  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink disabled:opacity-60'
+  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-[16px] text-ink sm:text-sm placeholder:text-muted/60 transition-colors focus:border-ink disabled:opacity-60'
 const invalidCls = 'border-red-500/70 focus:border-red-500'
 const labelCls = 'block text-xs uppercase text-muted'
 
@@ -94,7 +94,13 @@ export default function Wholesale() {
       setErrors(found)
       setFormError(null)
       const first = (['name', 'email', 'phone', 'quantity', 'country'] as Field[]).find((f) => found[f])
-      if (first) formRef.current?.querySelector<HTMLElement>(`#${CSS.escape(fieldId(first))}`)?.focus()
+      if (first) {
+        // On phones the quantity <select> is swapped for tap tiles, so fall
+        // back to the first visible control carrying that field's marker.
+        const el = formRef.current?.querySelector<HTMLElement>(`#${CSS.escape(fieldId(first))}`)
+        const alt = formRef.current?.querySelector<HTMLElement>(`[data-focus-alt="${first}"]`)
+        ;(el && el.offsetParent !== null ? el : alt ?? el)?.focus()
+      }
       return
     }
 
@@ -147,6 +153,17 @@ export default function Wholesale() {
           <div className="mt-5 max-w-3xl sm:mt-8 lg:mt-10 mx-auto">
             <Heading as="h1" align="center" title={'Wholesale supply for\nresearch partners.'} />
           </div>
+
+          {/* Phone: three short reasons to enquire, so the form isn't the
+              only thing on the page. */}
+          <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[13px] text-muted sm:hidden">
+            {['Tiered volume pricing', 'Batch COA included', 'Reply in 1 business day'].map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
+                {t}
+              </li>
+            ))}
+          </ul>
 
           <Reveal delay={0.1} className="mt-6 max-w-3xl sm:mt-10 mx-auto">
             <div className="rounded-[var(--radius-xl2)] border border-line bg-section p-5 sm:p-9">
@@ -219,6 +236,7 @@ export default function Wholesale() {
                         error={errors.phone}
                         disabled={busy}
                       />
+                      <div className="max-sm:hidden">
                       <SelectField
                         id={fieldId('quantity')}
                         errorId={errorId('quantity')}
@@ -232,6 +250,43 @@ export default function Wholesale() {
                         error={errors.quantity}
                         disabled={busy}
                       />
+                      </div>
+
+                      {/* Phone: the three order sizes as tap tiles instead of a
+                          dropdown — one tap, and every option visible. */}
+                      <fieldset className="sm:hidden" aria-describedby={errors.quantity ? `${errorId('quantity')}-m` : undefined}>
+                        <legend className={labelCls}>
+                          Quantity <span className="text-ink">*</span>
+                        </legend>
+                        <div className="mt-2 grid grid-cols-3 gap-2">
+                          {QUANTITIES.map((q, i) => {
+                            const on = values.quantity === q
+                            return (
+                              <label
+                                key={q}
+                                className={`flex min-h-[3.25rem] cursor-pointer items-center justify-center border px-1.5 py-2 text-center text-[13px] leading-tight transition-colors has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ink ${
+                                  on ? 'border-ink bg-ink text-bg' : errors.quantity ? 'border-red-500/70 bg-bg text-ink' : 'border-line bg-bg text-ink'
+                                }`}
+                              >
+                                <input
+                                  type="radio"
+                                  name={`${uid}-quantity-m`}
+                                  value={q}
+                                  checked={on}
+                                  disabled={busy}
+                                  onChange={() => set('quantity', q)}
+                                  data-focus-alt={i === 0 ? 'quantity' : undefined}
+                                  className="sr-only"
+                                />
+                                {q.replace(' Pens', '')}
+                                <span className="sr-only"> pens</span>
+                              </label>
+                            )
+                          })}
+                        </div>
+                        <p className="mt-1.5 text-[12px] text-muted">Pens per order</p>
+                        <FieldError id={`${errorId('quantity')}-m`} message={errors.quantity} />
+                      </fieldset>
                     </div>
 
                     <SelectField

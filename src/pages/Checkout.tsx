@@ -79,6 +79,7 @@ export default function Checkout() {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
+  const [summaryOpen, setSummaryOpen] = useState(false)
   const [showPopup, setShowPopup] = useState(false)
   const [confirmedOrder, setConfirmedOrder] = useState<{
     orderNumber: string
@@ -224,7 +225,7 @@ export default function Checkout() {
   }
 
   const inputCls =
-    'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:outline-none'
+    'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-[16px] text-ink sm:text-sm placeholder:text-muted/60 transition-colors focus:border-ink focus:outline-none'
 
   return (
     <>
@@ -239,30 +240,78 @@ export default function Checkout() {
             </Link>
           </div>
 
-          <form onSubmit={placeOrder} className="mt-6 grid gap-7 sm:mt-10 sm:gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+          {/* Phone only: a collapsible order summary above the form, so the
+              total is visible from the first screen without scrolling past
+              every field. */}
+          <div className="mt-5 border border-line bg-section sm:hidden">
+            <button
+              type="button"
+              onClick={() => setSummaryOpen((o) => !o)}
+              aria-expanded={summaryOpen}
+              aria-controls="checkout-mobile-summary"
+              className="flex w-full items-center gap-3 px-4 py-3.5 text-left"
+            >
+              <span className="flex-1 text-sm text-ink">
+                {summaryOpen ? 'Hide' : 'Show'} order summary
+                <span className="text-muted"> · {lineItems.reduce((n, l) => n + l.qty, 0)} items</span>
+              </span>
+              <svg
+                width="12"
+                height="8"
+                viewBox="0 0 12 8"
+                fill="none"
+                aria-hidden="true"
+                className={`shrink-0 text-ink transition-transform duration-300 ${summaryOpen ? 'rotate-180' : ''}`}
+              >
+                <path d="M0.9 1.2L6 6.3L11.1 1.2" stroke="currentColor" strokeWidth="1.4" />
+              </svg>
+              <span className="font-display text-lg text-ink">{formatPrice(total)}</span>
+            </button>
+            {summaryOpen && (
+              <ul id="checkout-mobile-summary" className="flex flex-col gap-4 border-t border-line px-4 py-4">
+                {lineItems.map(({ product, qty }) => (
+                  <li key={product.id} className="flex items-center gap-3">
+                    <div className="relative h-14 w-14 shrink-0">
+                      <div className="h-full w-full overflow-hidden border border-line bg-bg">
+                        <img src={product.image} alt="" className="h-full w-full object-contain p-1" />
+                      </div>
+                      <span className="absolute -right-2 -top-2 grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-ink px-1 text-[0.71rem] text-bg ring-2 ring-section">
+                        {qty}
+                      </span>
+                    </div>
+                    <p className="min-w-0 flex-1 truncate font-display text-sm text-ink">{product.name}</p>
+                    <p className="text-sm text-ink">{formatPrice(product.price * qty, product.currency)}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <form onSubmit={placeOrder} className="mt-5 grid gap-7 sm:mt-10 sm:gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
             {/* Form column */}
             <div className="flex flex-col gap-7 sm:gap-10">
               <section>
                 <h2 className="font-display text-xl text-ink">Contact</h2>
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-4">
-                  <input className={inputCls} required maxLength={50} placeholder="First name" value={form.firstName} onChange={(e) => set('firstName', e.target.value)} />
-                  <input className={inputCls} required maxLength={50} placeholder="Last name" value={form.lastName} onChange={(e) => set('lastName', e.target.value)} />
-                  <input className={`${inputCls} max-sm:col-span-2`} required maxLength={50} type="email" placeholder="Email address" value={form.email} onChange={(e) => set('email', e.target.value)} />
-                  <input className={`${inputCls} max-sm:col-span-2`} required maxLength={50} type="tel" placeholder="Mobile number" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+                  <input className={inputCls} required maxLength={50} autoComplete="given-name" placeholder="First name" value={form.firstName} onChange={(e) => set('firstName', e.target.value)} />
+                  <input className={inputCls} required maxLength={50} autoComplete="family-name" placeholder="Last name" value={form.lastName} onChange={(e) => set('lastName', e.target.value)} />
+                  <input className={`${inputCls} max-sm:col-span-2`} required maxLength={50} type="email" autoComplete="email" inputMode="email" placeholder="Email address" value={form.email} onChange={(e) => set('email', e.target.value)} />
+                  <input className={`${inputCls} max-sm:col-span-2`} required maxLength={50} type="tel" autoComplete="tel" inputMode="tel" placeholder="Mobile number" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
                 </div>
               </section>
 
               <section>
                 <h2 className="font-display text-xl text-ink">Address</h2>
                 <div className="mt-3 grid gap-3 sm:mt-5 sm:gap-4">
-                  <input className={inputCls} required maxLength={50} placeholder="Address line 1" value={form.address1} onChange={(e) => set('address1', e.target.value)} />
-                  <input className={inputCls} maxLength={50} placeholder="Address line 2 (optional)" value={form.address2} onChange={(e) => set('address2', e.target.value)} />
+                  <input className={inputCls} required maxLength={50} autoComplete="address-line1" placeholder="Address line 1" value={form.address1} onChange={(e) => set('address1', e.target.value)} />
+                  <input className={inputCls} maxLength={50} autoComplete="address-line2" placeholder="Address line 2 (optional)" value={form.address2} onChange={(e) => set('address2', e.target.value)} />
                   <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                    <input className={inputCls} required maxLength={50} placeholder="City" value={form.city} onChange={(e) => set('city', e.target.value)} />
-                    <input className={inputCls} required maxLength={50} placeholder="Postcode" value={form.postcode} onChange={(e) => set('postcode', e.target.value)} />
+                    <input className={inputCls} required maxLength={50} autoComplete="address-level2" placeholder="City" value={form.city} onChange={(e) => set('city', e.target.value)} />
+                    <input className={inputCls} required maxLength={50} autoComplete="postal-code" placeholder="Postcode" value={form.postcode} onChange={(e) => set('postcode', e.target.value)} />
                   </div>
                   <select
                     className={inputCls}
+                    autoComplete="country-name"
                     value={form.country}
                     onChange={(e) => set('country', e.target.value)}
                   >
@@ -273,7 +322,7 @@ export default function Checkout() {
                 </div>
               </section>
 
-              <div className="rounded-2xl border border-line bg-section px-4 py-3 text-xs leading-relaxed text-muted">
+              <div className="rounded-2xl border border-line bg-section px-4 py-3 text-xs leading-relaxed text-muted max-sm:hidden">
                 <p>
                   By proceeding with this purchase, you acknowledge that these products are intended solely for laboratory
                   research purposes and are not intended for human or veterinary use.
@@ -284,9 +333,13 @@ export default function Checkout() {
 
             {/* Summary column */}
             <aside className="h-fit rounded-[var(--radius-xl2)] border border-line bg-section p-5 sm:p-7 lg:sticky lg:top-28">
-              <h2 className="font-display text-xl text-ink">Order summary</h2>
+              {/* Phone: the items are already listed in the collapsible summary
+                  at the top of the page, so this card is just code, totals and
+                  the Place Order button. */}
+              <h2 className="font-display text-xl text-ink max-sm:hidden">Order summary</h2>
+              <h2 className="font-display text-xl text-ink sm:hidden">Payment</h2>
 
-              <ul className="mt-4 flex flex-col gap-4 border-b border-line pb-5 sm:mt-6 sm:pb-6">
+              <ul className="mt-4 flex flex-col gap-4 border-b border-line pb-5 max-sm:hidden sm:mt-6 sm:pb-6">
                 {lineItems.map(({ product, qty }) => (
                   <li key={product.id} className="flex items-center gap-4">
                     <div className="relative h-16 w-16 shrink-0">
@@ -306,7 +359,7 @@ export default function Checkout() {
                 ))}
               </ul>
 
-              <div className="mt-5">
+              <div className="mt-5 max-sm:mt-4">
                 {promo ? (
                   <div className="flex items-center justify-between rounded-2xl border border-ink/30 bg-bg px-4 py-3 text-sm">
                     <span className="text-ink">
@@ -370,7 +423,7 @@ export default function Checkout() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-5 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-bg transition-all hover:bg-accent disabled:opacity-70 sm:mt-7"
+                className="mt-5 h-[52px] w-full rounded-full bg-ink text-[15px] font-medium uppercase text-bg transition-all hover:bg-accent disabled:opacity-70 sm:mt-7 sm:h-auto sm:py-3.5 sm:text-sm sm:normal-case"
               >
                 {submitting ? 'Placing order…' : 'Place Order'}
               </button>
@@ -378,7 +431,7 @@ export default function Checkout() {
                 By placing this order you confirm these products are for laboratory research use only — not for human or
                 veterinary use.
               </p>
-              <Link to="/cart" className="mt-4 block text-center text-sm text-ink hover:text-accent">
+              <Link to="/cart" className="mt-4 block text-center text-sm text-ink hover:text-accent max-sm:hidden">
                 Back to cart
               </Link>
             </aside>
@@ -404,7 +457,7 @@ export default function Checkout() {
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md overflow-hidden rounded-[var(--radius-xl2)] bg-bg p-8 text-center"
+              className="relative max-h-[90svh] w-full max-w-md overflow-y-auto rounded-[var(--radius-xl2)] bg-bg p-6 text-center sm:max-h-none sm:overflow-hidden sm:p-8"
             >
               <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-ink text-bg">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

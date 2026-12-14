@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import Reveal from '../ui/Reveal'
 import SplitReveal from '../ui/SplitReveal'
 import CtaLink from '../ui/CtaLink'
@@ -63,7 +64,7 @@ export default function Faq() {
               </Reveal>
 
               <Reveal delay={0.24}>
-                <div className="mt-5 sm:mt-8">
+                <div className="mt-5 max-sm:hidden sm:mt-8">
                   <CtaLink to="/contact" arrow>
                     Contact Support
                   </CtaLink>
@@ -73,18 +74,19 @@ export default function Faq() {
           </div>
 
           {/* ── Questions ── */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             {/* Category chips, as in the reference. Six questions is few enough
                 to list in full, but the chips are what let the section grow
                 without turning into a scroll of its own. */}
             <Reveal>
-              <div role="tablist" aria-label="Question categories" className="mb-4 flex flex-wrap gap-2 sm:mb-6">
+              <div role="tablist" aria-label="Question categories" className="mb-4 flex flex-wrap gap-2 max-sm:grid max-sm:grid-cols-3 max-sm:gap-1.5 sm:mb-6">
                 {CATEGORIES.map((c) => (
                   <Chip
                     key={c}
                     tab
                     id={`faq-tab-${c}`}
                     controls="faq-panel"
+                    className="max-sm:m-0 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal max-sm:px-1.5 max-sm:py-1.5 max-sm:text-center max-sm:text-[13px] max-sm:leading-tight"
                     active={category === c}
                     onClick={() => {
                       setCategory(c)
@@ -116,6 +118,15 @@ export default function Faq() {
                 </li>
               ))}
             </ul>
+
+            {/* Phone: the support ask sits after the answers rather than
+                between the heading and the questions. */}
+            <p className="mt-5 text-[14px] text-muted sm:hidden">
+              Still have a question?{' '}
+              <Link to="/contact" className="text-ink underline underline-offset-4">
+                Contact support
+              </Link>
+            </p>
           </div>
         </div>
       </div>
@@ -187,7 +198,7 @@ function Item({
           >
             {/* Indented to the question text, not the number, so the answer
                 hangs off the same line the eye is already following. */}
-            <div className="pb-5 pl-[2.6rem] pr-6 sm:pb-6 sm:pr-8">
+            <div className="pb-5 pl-[2.6rem] pr-2 sm:pb-6 sm:pr-8">
               <p className="max-w-xl text-[15px] leading-[1.5] sm:text-[16px] text-muted text-pretty">{faq.a}</p>
 
               {'link' in faq && faq.link && (

@@ -96,11 +96,15 @@ export default function OrderTracking() {
           {/* Search */}
           <form
             onSubmit={onSubmit}
-            className="mt-6 flex max-w-xl flex-col gap-3 max-sm:border max-sm:border-line max-sm:bg-section max-sm:p-5 sm:mt-8 sm:flex-row"
+            className={`mt-6 flex max-w-xl gap-3 sm:mt-8 sm:flex-row ${
+              order && !loading
+                ? 'max-sm:mt-5 max-sm:flex-row max-sm:gap-2'
+                : 'flex-col max-sm:border max-sm:border-line max-sm:bg-section max-sm:p-5'
+            }`}
           >
             {/* Phone only: the header sentence is hidden there, so the field
                 carries its own label and hint inside the card. */}
-            <div className="sm:hidden">
+            <div className={order && !loading ? 'hidden' : 'sm:hidden'}>
               <label htmlFor="track-order-number" className="text-[13px] uppercase text-ink">
                 Order number
               </label>
@@ -120,9 +124,18 @@ export default function OrderTracking() {
             <button
               type="submit"
               disabled={loading}
-              className="shrink-0 rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent disabled:opacity-70"
+              className={`shrink-0 rounded-full bg-ink py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent disabled:opacity-70 ${
+                order && !loading ? 'px-5 sm:px-7' : 'px-7'
+              }`}
             >
-              {loading ? 'Searching…' : 'Track order'}
+              {loading ? 'Searching…' : order ? (
+                <>
+                  <span className="sm:hidden">Track</span>
+                  <span className="max-sm:hidden">Track order</span>
+                </>
+              ) : (
+                'Track order'
+              )}
             </button>
           </form>
 
@@ -166,7 +179,43 @@ export default function OrderTracking() {
                   {cancelled ? (
                     <p className="mt-6 text-sm text-muted">This order was cancelled. Contact support if you believe this is an error.</p>
                   ) : (
-                    <ol className="mt-6 grid grid-cols-3 gap-3 sm:mt-8">
+                    <>
+                    {/* Phone: numbered stepper — a dot per stage joined by a
+                        rule, done stages ticked, the current one ringed. */}
+                    <ol className="mt-5 flex items-start sm:hidden" aria-label="Order progress">
+                      {TIMELINE.map((step, i) => (
+                        <li key={step} className="relative flex flex-1 flex-col items-center text-center">
+                          {i > 0 && (
+                            <span
+                              aria-hidden="true"
+                              className={`absolute right-1/2 top-[11px] h-[2px] w-full ${i <= idx ? 'bg-ink' : 'bg-line'}`}
+                            />
+                          )}
+                          <span
+                            className={`is-round relative z-10 grid h-6 w-6 place-items-center text-[11px] ${
+                              i < idx
+                                ? 'bg-ink text-bg'
+                                : i === idx
+                                  ? 'bg-ink text-bg ring-4 ring-accent/25'
+                                  : 'border border-line bg-bg text-muted'
+                            }`}
+                          >
+                            {i < idx || (i === idx && idx === TIMELINE.length - 1) ? (
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+                                <path d="M5 12l5 5L20 7" />
+                              </svg>
+                            ) : (
+                              i + 1
+                            )}
+                          </span>
+                          <span className={`mt-2 block text-[12px] capitalize ${i <= idx ? 'text-ink' : 'text-muted'}`}>
+                            {step}
+                            {i === idx && <span className="sr-only"> (current)</span>}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                    <ol className="mt-6 grid grid-cols-3 gap-3 max-sm:hidden sm:mt-8">
                       {TIMELINE.map((step, i) => (
                         <li key={step}>
                           <div className="h-[3px] w-full overflow-hidden rounded-full bg-line">
@@ -178,9 +227,10 @@ export default function OrderTracking() {
                         </li>
                       ))}
                     </ol>
+                    </>
                   )}
 
-                  <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-line pt-5 sm:mt-8 sm:gap-x-6 sm:pt-6">
+                  <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-line pt-5 sm:mt-8 sm:gap-x-6 sm:pt-6">
                     <Field label="Payment status" value={order.payment_status} />
                     <Field label="Payment method" value={order.payment_method} />
                     <Field label="Tracking number" value={order.tracking_number || 'Not yet assigned'} />
@@ -190,15 +240,24 @@ export default function OrderTracking() {
 
                 {/* Purchased products */}
                 <section>
-                  <h2 className="font-display text-xl text-ink">Purchased products</h2>
+                  <h2 className="font-display text-xl text-ink">
+                    <span className="max-sm:hidden">Purchased products</span>
+                    <span className="sm:hidden">Items</span>
+                  </h2>
                   <ul className="mt-3 flex flex-col divide-y sm:mt-5 divide-line rounded-[var(--radius-xl2)] border border-line">
                     {data!.items.map((it) => (
                       <li key={it.id} className="flex items-center justify-between gap-4 p-4 sm:p-5">
-                        <div>
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="grid h-8 min-w-8 shrink-0 place-items-center bg-section px-1.5 text-[13px] text-ink sm:hidden" aria-hidden="true">
+                            {it.quantity}×
+                          </span>
+                          <div className="min-w-0">
                           <p className="font-display text-sm text-ink">{it.name}</p>
                           <p className="mt-0.5 text-xs text-muted">
-                            {it.sku ? `${it.sku} · ` : ''}Qty {it.quantity} · {formatApiMoney(it.unit_price, order.currency)} each
+                            <span className="max-sm:hidden">{it.sku ? `${it.sku} · ` : ''}Qty {it.quantity} · </span>
+                            {formatApiMoney(it.unit_price, order.currency)} each
                           </p>
+                          </div>
                         </div>
                         <p className="text-sm text-ink">{formatApiMoney(it.line_total, order.currency)}</p>
                       </li>
@@ -227,7 +286,7 @@ export default function OrderTracking() {
                   )}
                 </section>
 
-                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-5 sm:p-7">
+                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-5 max-sm:hidden sm:p-7">
                   <h2 className="font-display text-sm uppercase text-ink">Customer</h2>
                   <div className="mt-4 space-y-1 text-sm text-muted">
                     <p className="text-ink">{order.customer_name}</p>
@@ -236,7 +295,7 @@ export default function OrderTracking() {
                   </div>
                 </section>
 
-                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-5 sm:p-7">
+                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-5 max-sm:hidden sm:p-7">
                   <h2 className="font-display text-sm uppercase text-ink">Address</h2>
                   <address className="mt-4 space-y-1 text-sm not-italic text-muted">
                     {order.shipping_address && <p>{order.shipping_address}</p>}
@@ -244,6 +303,28 @@ export default function OrderTracking() {
                     {order.shipping_country && <p>{order.shipping_country}</p>}
                   </address>
                 </section>
+
+                {/* Phone: customer and address in one card. */}
+                <section className="border border-line bg-bg p-5 sm:hidden">
+                  <h2 className="font-display text-sm uppercase text-ink">Delivery details</h2>
+                  <div className="mt-3 space-y-0.5 text-sm text-muted">
+                    <p className="text-ink">{order.customer_name}</p>
+                    <p className="break-all">{order.customer_email}</p>
+                    {order.customer_phone && <p>{order.customer_phone}</p>}
+                  </div>
+                  <address className="mt-3 space-y-0.5 border-t border-line pt-3 text-sm not-italic text-muted">
+                    {order.shipping_address && <p>{order.shipping_address}</p>}
+                    <p>{[order.shipping_city, order.shipping_zip].filter(Boolean).join(', ')}</p>
+                    {order.shipping_country && <p>{order.shipping_country}</p>}
+                  </address>
+                </section>
+
+                <p className="text-center text-[13px] text-muted sm:hidden">
+                  Question about this order?{' '}
+                  <Link to="/contact" className="text-ink underline underline-offset-2">
+                    Contact support
+                  </Link>
+                </p>
               </aside>
             </div>
           )}

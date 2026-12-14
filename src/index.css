@@ -43,6 +43,16 @@
    phones. Dropping the gate gives mobile the same interaction richness. */
 @custom-variant hover (&:hover);
 
+/* Hero "wide" layout: any desktop width, plus shorter landscape windows from
+   sm up (a half-snapped or zoomed desktop browser, a landscape tablet). Those
+   are too short for the stacked phone/tablet hero, which pushed the copy and
+   CTA below the fold. */
+@custom-variant wide {
+  @media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
+    @slot;
+  }
+}
+
 /* ─────────────────────────────  DESIGN SYSTEM  ─────────────────────────────
    Values below are measured from the reference design, not approximated:
    every colour, radius, easing and type step was read off its computed styles.

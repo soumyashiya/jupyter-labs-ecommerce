@@ -48,8 +48,8 @@ const HERO_SIZES = '160vw'
  */
 export default function Hero() {
   return (
-    <section id="top" className="flex h-[100svh] min-h-[40rem] flex-col bg-ink sm:h-auto sm:min-h-[100svh] lg:h-[100svh] lg:min-h-[560px]">
-      <div className="relative isolate flex flex-1 flex-col overflow-hidden lg:flex-row">
+    <section id="top" className="flex flex-col bg-ink sm:h-auto sm:min-h-[100svh] wide:h-[100svh] wide:min-h-[560px]">
+      <div className="relative isolate flex flex-1 flex-col overflow-hidden wide:flex-row">
         <img
           src={HERO_IMG}
           srcSet={HERO_SRCSET}
@@ -58,9 +58,10 @@ export default function Hero() {
           fetchPriority="high"
           decoding="async"
           /* Two layouts.
-             lg+: full-bleed background, centred — the band is wide enough to
+             wide (lg+, or any landscape window from sm up — see index.css):
+             full-bleed background, centred — the band is wide enough to
              show the whole 2.4:1 scene.
-             Below lg: a full-height portrait band can only show ~20% of this
+             Below wide: a full-height portrait band can only show ~20% of this
              photo, which always lost her face or the pen. So the image is
              stacked instead: it starts under the fixed announcement bar +
              header (108px). On phones it takes whatever height is left over
@@ -69,24 +70,24 @@ export default function Hero() {
              tablets it is 16:10. Framed at ~73% so face, pen and carton are all in shot (and
              the man in the background mostly out of it), then
              fades into ink where the copy begins. */
-          className="relative mt-[108px] min-h-[12rem] w-full flex-1 basis-0 object-cover object-[72%_35%] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] sm:aspect-[16/10] sm:min-h-0 sm:flex-none sm:basis-auto sm:object-[72%_40%] lg:absolute lg:inset-0 lg:-z-10 lg:mt-0 lg:aspect-auto lg:h-full lg:object-center lg:[mask-image:none]"
+          className="relative mt-[108px] aspect-[4/3] max-h-[calc(100svh-108px-22rem)] min-h-[12rem] w-full flex-none object-cover object-[72%_center] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] sm:aspect-[16/10] sm:max-h-none sm:min-h-0 sm:flex-none sm:basis-auto sm:object-[72%_40%] wide:absolute wide:inset-0 wide:-z-10 wide:mt-0 wide:aspect-auto wide:h-full wide:object-center wide:[mask-image:none] [@media(min-width:640px)_and_(max-width:1023px)_and_(orientation:landscape)]:object-[20%_center]"
         />
 
         {/* Legibility scrims — desktop only; below lg the copy sits on plain
             ink under the photograph. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/70 via-ink/30 to-transparent lg:block"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/70 via-ink/30 to-transparent wide:block"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 hidden h-48 bg-gradient-to-b from-ink/40 to-transparent lg:block"
+          className="absolute inset-x-0 top-0 -z-10 hidden h-48 bg-gradient-to-b from-ink/40 to-transparent wide:block"
         />
 
-        {/* lg: top padding clears the fixed announcement bar + header. Below
+        {/* wide: top padding clears the fixed announcement bar + header. Below
             lg the copy follows the photograph, pulled up into its fade. */}
-        <div className="container-x relative -mt-6 flex w-full flex-none flex-col justify-center pb-7 sm:-mt-10 sm:flex-1 sm:pb-14 lg:mt-0 lg:pb-10 lg:pt-[132px]">
-          <div className="max-w-[30rem] lg:max-w-[34rem]">
+        <div className="container-x relative -mt-6 flex w-full flex-1 flex-col justify-center pb-7 sm:-mt-10 sm:flex-1 sm:pb-14 wide:mt-0 wide:pb-10 wide:pt-[132px]">
+          <div className="max-w-[30rem] wide:max-w-[34rem]">
             <Reveal className="max-sm:hidden">
               <p className="text-[14px] font-medium uppercase leading-none text-white">
                 Research-grade peptides

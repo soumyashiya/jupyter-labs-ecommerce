@@ -46,7 +46,12 @@ export default function MyOrders() {
           <div className="border-b border-line pb-5 sm:pb-8">
             <p className="text-[0.71rem] uppercase text-ink">Account</p>
             <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">My orders</h1>
-            <p className="mt-3 max-w-xl text-sm text-muted">Every order placed with this account, newest first.</p>
+            <p className="mt-3 max-w-xl text-sm text-muted max-sm:hidden">Every order placed with this account, newest first.</p>
+            {orders && orders.length > 0 && (
+              <p className="mt-2 text-sm text-muted sm:hidden">
+                {orders.length} {orders.length === 1 ? 'order' : 'orders'} · newest first
+              </p>
+            )}
           </div>
 
           {status === 'loading' && (
@@ -108,7 +113,7 @@ export default function MyOrders() {
                 <li key={order.id}>
                   <Link
                     to={`/track/${order.order_number}`}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-xl2)] border border-line bg-bg p-4 transition-colors hover:border-ink/40 sm:p-6"
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-xl2)] border border-line bg-bg p-4 transition-colors hover:border-ink/40 max-sm:hidden sm:p-6"
                   >
                     <div className="min-w-0">
                       <p className="font-display text-sm text-ink">{order.order_number}</p>
@@ -123,13 +128,76 @@ export default function MyOrders() {
                       <span className="text-sm font-medium text-ink">{formatApiMoney(order.total, order.currency)}</span>
                     </div>
                   </Link>
+
+                  {/* Phone: a stacked card — number and status, date and
+                      payment, what was in it, then total and a clear
+                      "Track" affordance on a ruled footer row. */}
+                  <Link
+                    to={`/track/${order.order_number}`}
+                    className="block border border-line bg-bg active:bg-section sm:hidden"
+                  >
+                    <div className="px-4 pb-3 pt-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="min-w-0 truncate font-display text-[16px] text-ink">{order.order_number}</p>
+                        <span className="inline-flex shrink-0 items-center gap-1.5 bg-section px-2.5 py-1 text-[0.68rem] uppercase text-ink">
+                          <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${statusDot(order.status)}`} />
+                          {order.status}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[13px] text-muted">
+                        {formatOrderDate(order.created_at)} · {paymentLabel(order.payment_status)}
+                      </p>
+                      {order.items_text && (
+                        <p className="mt-2 line-clamp-2 text-[13px] leading-snug text-ink/80">{order.items_text}</p>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between border-t border-line px-4 py-3">
+                      <span className="font-display text-[17px] text-ink">{formatApiMoney(order.total, order.currency)}</span>
+                      <span className="inline-flex items-center gap-1.5 text-[13px] uppercase text-ink">
+                        Track order
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                          <path d="M3 8h10M9 4l4 4-4 4" />
+                        </svg>
+                      </span>
+                    </div>
+                  </Link>
                 </li>
               ))}
             </ul>
+          )}
+
+          {isAuthenticated && !loading && orders && orders.length > 0 && (
+            <p className="mt-6 text-center text-[13px] text-muted sm:hidden">
+              Ordered with a different email?{' '}
+              <Link to="/track" className="text-ink underline underline-offset-2">
+                Track by order number
+              </Link>
+            </p>
           )}
         </div>
       </main>
       <Footer />
     </>
   )
+}
+
+/** Phone card helpers. */
+function statusDot(status: string): string {
+  const s = status.toLowerCase()
+  if (s.includes('deliver') || s.includes('complete')) return 'bg-emerald-500'
+  if (s.includes('ship') || s.includes('transit') || s.includes('dispatch')) return 'bg-sky-500'
+  if (s.includes('cancel') || s.includes('fail') || s.includes('refund')) return 'bg-red-500'
+  return 'bg-amber-500'
+}
+
+function paymentLabel(status: string): string {
+  const s = status.toLowerCase()
+  if (s === 'paid' || s === 'completed') return 'Paid'
+  if (s === 'pending') return 'Payment pending'
+  return status.charAt(0).toUpperCase() + status.slice(1)
+}
+
+function formatOrderDate(iso: string): string {
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }

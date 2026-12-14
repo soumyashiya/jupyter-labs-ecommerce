@@ -44,6 +44,7 @@ export default function PaymentCapture() {
   const [uploadError, setUploadError] = useState('')
   const [uploadResult, setUploadResult] = useState<PaymentCaptureUploadResponse | null>(null)
   const [copiedField, setCopiedField] = useState<string | null>(null)
+  const [itemsOpen, setItemsOpen] = useState(false)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -191,12 +192,12 @@ export default function PaymentCapture() {
       <main id="main-content" className="relative z-10 bg-bg pt-[7.75rem] sm:pt-28 lg:pt-32">
         <div className="container-x pb-12 sm:pb-16">
           <Reveal>
-            <div className="border-b border-line pb-8">
+            <div className="border-b border-line pb-5 sm:pb-8">
               <p className="text-[0.71rem] uppercase text-ink">Complete payment</p>
               <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">
                 Order {order.order_number}
               </h1>
-              <p className="mt-3 max-w-xl text-sm text-muted">
+              <p className="mt-3 max-w-xl text-sm text-muted max-sm:hidden">
                 Transfer the total below to the account, then upload a screenshot of your transfer so we can confirm
                 it.
               </p>
@@ -207,7 +208,7 @@ export default function PaymentCapture() {
             {/* Left — order summary + amount + bank details */}
             <div className="flex flex-col gap-6">
               {items.length > 0 && (
-                <Reveal className="rounded-[var(--radius-xl2)] border border-line bg-bg p-6">
+                <Reveal className="rounded-[var(--radius-xl2)] border border-line bg-bg p-6 max-sm:hidden">
                   <h2 className="flex items-center gap-2 font-display text-sm text-ink">
                     <PackageIcon className="h-4 w-4 text-ink" /> Order summary
                   </h2>
@@ -250,9 +251,60 @@ export default function PaymentCapture() {
                   <WalletIcon className="h-3.5 w-3.5" /> Amount due
                 </p>
                 <p className="mt-3 font-display text-4xl">{formatApiMoney(order.total, order.currency)}</p>
+
+                {/* Phone: the order summary card is hidden, so what the
+                    amount covers folds out here instead. */}
+                {items.length > 0 && (
+                  <div className="mt-4 border-t border-bg/15 pt-3 sm:hidden">
+                    <button
+                      type="button"
+                      onClick={() => setItemsOpen((o) => !o)}
+                      aria-expanded={itemsOpen}
+                      className="flex w-full items-center justify-between text-[13px] text-bg/80"
+                    >
+                      <span>
+                        {items.reduce((n, it) => n + it.quantity, 0)} items
+                        {order.discount_amount && parseFloat(order.discount_amount) > 0
+                          ? ` · ${formatApiMoney(order.discount_amount, order.currency)} discount`
+                          : ''}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        {itemsOpen ? 'Hide' : 'Details'}
+                        <svg width="10" height="7" viewBox="0 0 12 8" fill="none" aria-hidden="true" className={`transition-transform ${itemsOpen ? 'rotate-180' : ''}`}>
+                          <path d="M0.9 1.2L6 6.3L11.1 1.2" stroke="currentColor" strokeWidth="1.4" />
+                        </svg>
+                      </span>
+                    </button>
+                    {itemsOpen && (
+                      <ul className="mt-3 space-y-2 text-[13px]">
+                        {items.map((it) => (
+                          <li key={it.id} className="flex justify-between gap-3">
+                            <span className="min-w-0 truncate text-bg/90">
+                              {it.quantity}× {it.name}
+                            </span>
+                            <span className="shrink-0 text-bg/90">{formatApiMoney(it.line_total, order.currency)}</span>
+                          </li>
+                        ))}
+                        <li className="flex justify-between gap-3 border-t border-bg/15 pt-2 text-bg/70">
+                          <span>Subtotal</span>
+                          <span>{formatApiMoney(order.subtotal, order.currency)}</span>
+                        </li>
+                        {order.discount_amount && parseFloat(order.discount_amount) > 0 && (
+                          <li className="flex justify-between gap-3 text-bg/70">
+                            <span>Discount</span>
+                            <span>−{formatApiMoney(order.discount_amount, order.currency)}</span>
+                          </li>
+                        )}
+                      </ul>
+                    )}
+                  </div>
+                )}
               </motion.div>
 
-              <Reveal className="flex flex-col gap-3 rounded-[var(--radius-xl2)] border border-line bg-section p-6">
+              <Reveal className="flex flex-col gap-3 rounded-[var(--radius-xl2)] border border-line bg-section p-6 max-sm:gap-2 max-sm:p-4">
+                <p className="text-[13px] uppercase text-ink sm:hidden">
+                  <span className="text-muted">Step 1 ·</span> Transfer to this account
+                </p>
                 <BankRow
                   icon={Building2Icon}
                   label="Payee"
@@ -289,10 +341,13 @@ export default function PaymentCapture() {
 
             {/* Right — upload proof */}
             <Reveal className="h-fit rounded-[var(--radius-xl2)] border border-line bg-section p-5 sm:p-7 lg:sticky lg:top-28">
-              <h2 className="flex items-center gap-2 font-display text-xl text-ink">
+              <h2 className="flex items-center gap-2 font-display text-xl text-ink max-sm:hidden">
                 <UploadIcon className="h-5 w-5 text-ink" /> Upload payment screenshot
               </h2>
-              <p className="mt-2 text-sm text-muted">PNG, JPG, or PDF · max 25 MB.</p>
+              <p className="text-[13px] uppercase text-ink sm:hidden">
+                <span className="text-muted">Step 2 ·</span> Upload your transfer screenshot
+              </p>
+              <p className="mt-2 text-sm text-muted max-sm:mt-1 max-sm:text-[13px]">PNG, JPG, or PDF · max 25 MB.</p>
 
               <label
                 onDragOver={(e) => {
@@ -305,17 +360,22 @@ export default function PaymentCapture() {
                   setDragOver(false)
                   pickFile(e.dataTransfer.files?.[0])
                 }}
-                className={`mt-5 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
+                className={`mt-5 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-6 py-10 text-center max-sm:mt-4 max-sm:py-7 transition-colors ${
                   dragOver ? 'border-ink bg-accent/5' : 'border-line bg-bg hover:border-ink/40'
                 }`}
               >
                 <UploadIcon className={`h-7 w-7 ${dragOver ? 'text-ink' : 'text-muted'}`} />
                 {file ? (
-                  <p className="text-sm font-medium text-ink">{file.name}</p>
+                  <>
+                    <p className="max-w-full truncate text-sm font-medium text-ink">{file.name}</p>
+                    <p className="text-xs text-muted sm:hidden">Tap to choose a different file</p>
+                  </>
                 ) : (
                   <>
-                    <p className="text-sm font-medium text-ink">Drop your screenshot here, or browse</p>
-                    <p className="text-xs text-muted">Click to select a file</p>
+                    <p className="text-sm font-medium text-ink max-sm:hidden">Drop your screenshot here, or browse</p>
+                    <p className="text-xs text-muted max-sm:hidden">Click to select a file</p>
+                    <p className="text-sm font-medium text-ink sm:hidden">Tap to choose a screenshot</p>
+                    <p className="text-xs text-muted sm:hidden">From your photos or files</p>
                   </>
                 )}
                 <input
@@ -354,7 +414,7 @@ export default function PaymentCapture() {
                 type="button"
                 onClick={submitScreenshot}
                 disabled={!file || uploadStatus === 'uploading'}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-sm font-medium text-bg transition-all hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-sm font-medium text-bg max-sm:mt-4 max-sm:text-[15px] max-sm:uppercase transition-all hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
               >
                 {uploadStatus === 'uploading' ? (
                   <>
@@ -389,23 +449,24 @@ function BankRow({
   copied: boolean
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-bg px-4 py-3.5">
+    <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-bg px-4 py-3.5 max-sm:gap-3 max-sm:py-3">
       <div className="flex min-w-0 items-center gap-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-section text-ink">
+        <span className="grid h-9 w-9 shrink-0 max-sm:hidden place-items-center rounded-full bg-section text-ink">
           <Icon className="h-4 w-4" />
         </span>
         <div className="min-w-0">
           <p className="text-[11px] uppercase text-muted">{label}</p>
-          <p className={`truncate text-sm font-medium text-ink ${mono ? 'font-mono' : ''}`}>{value}</p>
+          <p className={`truncate text-sm font-medium text-ink max-sm:text-[15px] ${mono ? 'font-mono' : ''}`}>{value}</p>
         </div>
       </div>
       <button
         type="button"
         onClick={onCopy}
         aria-label={`Copy ${label}`}
-        className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-section hover:text-ink"
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-section hover:text-ink max-sm:flex max-sm:h-9 max-sm:w-auto max-sm:items-center max-sm:gap-1.5 max-sm:border max-sm:border-line max-sm:px-3 max-sm:text-[12px] max-sm:uppercase max-sm:text-ink"
       >
         {copied ? <CheckSmallIcon className="h-4 w-4 text-ink" /> : <CopyIcon className="h-4 w-4" />}
+        <span className="sm:hidden">{copied ? 'Copied' : 'Copy'}</span>
       </button>
     </div>
   )
