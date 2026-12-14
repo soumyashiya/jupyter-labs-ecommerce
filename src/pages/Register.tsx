@@ -130,8 +130,9 @@ export default function Register() {
       eyebrow="Researcher access"
       title="Create your account"
       subtitle="Join Jupyter Labs to access certificates of analysis, order history and members-only research notes."
+      hideSubtitleOnMobile
     >
-      <form onSubmit={onSubmit} className="flex flex-col gap-4">
+      <form onSubmit={onSubmit} className="flex flex-col gap-3 sm:gap-4">
         <Field label="Full name">
           <input
             className={authInputCls}
@@ -158,7 +159,7 @@ export default function Register() {
           />
         </Field>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
           <PasswordField
             label="Password"
             value={form.password}
@@ -191,7 +192,7 @@ export default function Register() {
           />
         </Field>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <Field label="Nationality">
             <select
               className={authInputCls}
@@ -234,7 +235,7 @@ export default function Register() {
           {submitting ? 'Creating account…' : 'Create account'}
         </button>
 
-        <p className="mt-4 text-center text-sm text-muted">
+        <p className="mt-4 text-center text-sm text-muted max-lg:hidden">
           Already have an account?{' '}
           <Link
             to={`/signin${returnTo !== '/' ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}

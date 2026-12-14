@@ -23,7 +23,7 @@ import Img from '../ui/Img'
 export default function AboutBand() {
   return (
     <section id="about-band" className="section-pad relative bg-bg">
-      <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="container-x grid items-center gap-7 sm:gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="max-w-xl">
           <Reveal>
             <p className="eyebrow">About Jupyter Labs</p>
@@ -34,13 +34,13 @@ export default function AboutBand() {
           </SplitReveal>
 
           <Reveal delay={0.16}>
-            <p className="mt-6 text-[16px] leading-[1.4] text-muted text-pretty">
+            <p className="mt-4 text-[15px] leading-[1.4] text-muted text-pretty sm:mt-6 sm:text-[16px]">
               Jupyter Labs exists to make peptide sourcing transparent: clear information,
               documented quality, and a batch-specific certificate with every order.
             </p>
           </Reveal>
 
-          <Reveal delay={0.22}>
+          <Reveal delay={0.22} className="max-sm:hidden">
             <blockquote className="mt-10 border-l-2 border-ink pl-5">
               <p className="font-display text-[17px] uppercase leading-[1.35] text-ink">
                 “The COA is provided with every peptide pen. Clear batch data, transparent testing and
@@ -51,7 +51,7 @@ export default function AboutBand() {
           </Reveal>
 
           <Reveal delay={0.3}>
-            <div className="mt-10">
+            <div className="mt-6 sm:mt-10">
               <CtaLink to="/about" arrow>
                 Our Story
               </CtaLink>
@@ -65,7 +65,7 @@ export default function AboutBand() {
             alt="An ALLUVI BPC-157 & TB-500 carton and pre-filled pen on a café table"
             aspectRatio="10/11"
             sizes="(min-width: 1024px) 46vw, 92vw"
-            className="w-full"
+            className="w-full max-sm:aspect-[4/3]! max-sm:[&>img]:object-[50%_30%]"
           />
         </Reveal>
       </div>

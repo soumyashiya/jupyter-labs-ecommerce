@@ -56,6 +56,7 @@ export default function SignIn() {
       eyebrow="Researcher access"
       title="Sign in"
       subtitle="Welcome back. Sign in to review orders, certificates of analysis and account history."
+      mobileTrust
     >
       <form onSubmit={onSubmit} className="flex flex-col gap-4">
         <Field label="Email">
@@ -104,7 +105,7 @@ export default function SignIn() {
           {submitting ? 'Signing in…' : 'Sign in'}
         </button>
 
-        <p className="mt-4 text-center text-sm text-muted">
+        <p className="mt-4 text-center text-sm text-muted max-lg:hidden">
           New to Jupyter Labs?{' '}
           <Link
             to={`/register${returnTo !== '/' ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}

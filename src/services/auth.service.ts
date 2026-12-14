@@ -1,4 +1,4 @@
-import { http } from './http'
+import { http, STOREFRONT } from './http'
 import type {
   AuthResponse,
   VerifyResponse,
@@ -18,8 +18,15 @@ export const authService = {
   /** GET /api/auth/verify — hydrate session on load. Requires bearer token. */
   verify: () => http.get<VerifyResponse>('/api/auth/verify').then((r) => r.data),
 
+  /**
+   * `storeDomain` brands the reset email and the link inside it. Without it an
+   * unrecognised Origin falls back to Alluvi, which would mail the customer a
+   * reset link pointing at the wrong site.
+   */
   forgotPassword: (email: string) =>
-    http.post<MessageResponse>('/api/auth/forgot-password', { email }).then((r) => r.data),
+    http
+      .post<MessageResponse>('/api/auth/forgot-password', { email, storeDomain: STOREFRONT })
+      .then((r) => r.data),
 
   resetPassword: (token: string, password: string) =>
     http.post<MessageResponse>('/api/auth/reset-password', { token, password }).then((r) => r.data),

@@ -258,7 +258,7 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-0 min-[360px]:gap-2 sm:gap-3">
             <div ref={accountRef} className="relative">
               {isAuthenticated ? (
                 <button

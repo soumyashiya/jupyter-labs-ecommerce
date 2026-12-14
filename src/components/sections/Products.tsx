@@ -32,7 +32,7 @@ export default function Products() {
           }
         />
 
-        <Reveal delay={0.3}>
+        <Reveal delay={0.3} className="max-sm:hidden">
           <p className="mt-6 max-w-2xl text-[16px] leading-[1.4] text-muted text-pretty">
             Six compounds. Every one HPLC-verified, independently tested, traceable to the lot and
             packed stability-grade.
@@ -40,7 +40,7 @@ export default function Products() {
         </Reveal>
       </div>
 
-      <Rail className="mt-12" label="Featured compounds">
+      <Rail className="mt-6 sm:mt-12" label="Featured compounds">
         {PRODUCTS.map((p, i) => (
           <ProductCard key={p.id} p={p} i={i} />
         ))}

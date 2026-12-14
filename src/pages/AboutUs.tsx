@@ -189,13 +189,13 @@ export default function AboutUs() {
           title="We believed researchers deserved more than a label."
         >
           <Reveal delay={0.16}>
-            <p className="mt-4 text-[16px] leading-[1.5] text-ink/70 text-pretty">
+            <p className="mt-3 text-[15px] leading-[1.5] text-ink/70 text-pretty sm:mt-4 sm:text-[16px]">
               Jupyter Labs was founded by two scientists frustrated by the lack of transparency in
               peptide sourcing.
             </p>
           </Reveal>
 
-          <Reveal delay={0.22}>
+          <Reveal delay={0.22} className="max-sm:hidden">
             <p className="mt-4 text-[16px] leading-[1.5] text-ink/70 text-pretty">
               They deserved clear documentation, traceability, and measurable quality information —
               the same evidence any analytical lab would expect of a reference material.
@@ -203,7 +203,7 @@ export default function AboutUs() {
           </Reveal>
 
           <Reveal delay={0.3}>
-            <div className="mt-8">
+            <div className="mt-6 sm:mt-8">
               <CtaLink to="/research" arrow>
                 Explore research areas
               </CtaLink>
@@ -227,7 +227,7 @@ export default function AboutUs() {
           eyebrow="Quality Guarantee"
           title="We document, not just market."
         >
-          <Reveal delay={0.16}>
+          <Reveal delay={0.16} className="max-sm:hidden">
             <p className="mt-4 text-[16px] leading-[1.5] text-ink/70 text-pretty">
               Every Jupyter Labs peptide is backed by a quality-focused process spanning sourcing,
               production, testing, and packaging. Where applicable, batches undergo HPLC analysis and
@@ -236,11 +236,11 @@ export default function AboutUs() {
           </Reveal>
 
           <Reveal delay={0.22}>
-            <ul className="mt-7 grid gap-2">
+            <ul className="mt-5 flex flex-wrap gap-1.5 sm:mt-7 sm:grid sm:gap-2">
               {CREDENTIALS.map((c) => (
                 <li
                   key={c}
-                  className="border border-ink/15 px-4 py-3 text-[15px] uppercase leading-[1.3] text-ink"
+                  className="border border-ink/15 px-3 py-2 text-[13px] uppercase leading-[1.3] text-ink sm:px-4 sm:py-3 sm:text-[15px]"
                 >
                   {c}
                 </li>
@@ -249,7 +249,7 @@ export default function AboutUs() {
           </Reveal>
 
           <Reveal delay={0.3}>
-            <div className="mt-8">
+            <div className="mt-6 sm:mt-8">
               <CtaLink to="#verify" arrow>
                 Verify a batch
               </CtaLink>

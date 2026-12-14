@@ -7,7 +7,7 @@ import { PRODUCTS } from '../lib/content'
 import { useCart, formatPrice } from '../lib/CartContext'
 import { useAuth } from '../lib/AuthContext'
 import { orderService } from '../services/order.service'
-import { emailService } from '../services/email.service'
+import { STOREFRONT } from '../services/http'
 import { promoService } from '../services/promo.service'
 import type { ApiError } from '../types/api'
 import { useSeo } from '../lib/useSeo'
@@ -85,12 +85,12 @@ export default function Checkout() {
     total: number
     email: string
     /**
-     * Reflects the companion email server (server/index.js) — the process that
-     * actually sends the branded confirmation. It starts as 'sending' because
-     * the order succeeds before the mail does, and the customer should not be
-     * told the mail failed while it is still in flight.
+     * Mirrors `email_debug.orderConfirmation` from POST /api/user-orders — the
+     * backend sends the mail as part of creating the order, so this is already
+     * final by the time the popup opens (there is no in-flight state to show).
+     * 'unknown' means the response carried no email_debug at all.
      */
-    emailStatus: 'sending' | 'sent' | 'failed'
+    emailStatus: 'sent' | 'failed' | 'unknown'
     emailError: string | null
   } | null>(null)
 
@@ -160,6 +160,11 @@ export default function Checkout() {
         subtotal,
         discountAmount: discount,
         total,
+        // Explicit so the backend's email prints these rather than deriving
+        // them (see CreateOrderRequest). `shipping` is 0 today but is read from
+        // the same value the totals above use, so it stays right if that changes.
+        shipping,
+        tax: 0,
         items: lineItems.map(({ product, qty }) => ({
           productId: product.id,
           name: product.name,
@@ -168,42 +173,43 @@ export default function Checkout() {
           unitPrice: product.price,
         })),
         paymentMethod: 'manual',
+        /*
+         * Names the storefront so the backend brands its email as Jupyter Labs.
+         * It normally reads the brand off the browser's Origin header, but an
+         * Origin not in its `domains` table — a Vercel preview, localhost, a
+         * host not yet registered — is attributed to the default store and the
+         * customer gets an Alluvi-branded email, or none. Harmless where Origin
+         * already works. See user-order-api-new.md §For storefront developers.
+         */
+        storeDomain: STOREFRONT,
       })
-      // NB: res.email_debug.orderConfirmation is the *shared backend's* own mail
-      // attempt. This brand does not send confirmations that way — server/index.js
-      // does, via the call below — so email_debug is only logged for diagnostics
-      // and must not drive what the customer is told. Reading it was reporting a
-      // failed send while the real one was succeeding.
+      // POST /api/user-orders sends the branded confirmation itself — it picks the
+      // brand off the X-Storefront header (see services/http.ts), so there is no
+      // second send to trigger or wait for. email_debug.orderConfirmation is that
+      // attempt's own outcome, which makes it the thing the customer is told.
       if (res.email_debug) {
-        console.debug('[checkout] backend email_debug (not the send we rely on):', res.email_debug)
+        console.debug('[checkout] backend email_debug:', res.email_debug)
       }
+      const conf = res.email_debug?.orderConfirmation
 
-      // Show the confirmation as soon as the order is safe. The email is still in
-      // flight at this point, so it starts as 'sending' rather than 'failed'.
+      // 'unknown' is deliberate: a response without email_debug tells us nothing
+      // about the mail, and claiming either outcome would be a guess. `attempted:
+      // false` IS reportable though — the backend deciding not to send still means
+      // nothing arrives.
       setConfirmedOrder({
         orderNumber: res.orderNumber,
         total,
         email: normalizedEmail,
-        emailStatus: 'sending',
-        emailError: null,
+        emailStatus: conf ? (conf.ok ? 'sent' : 'failed') : 'unknown',
+        emailError: conf?.error ?? null,
       })
       setShowPopup(true)
-
-      // The send that actually delivers the branded mail. Built from the API's own
-      // persisted record (via a getByNumber refetch), not local form/cart state, so
-      // it reflects what was saved server-side. Never throws — it reports instead.
-      const mail = await emailService.sendOrderConfirmationEmail(res.orderNumber)
-      setConfirmedOrder((prev) =>
-        prev && prev.orderNumber === res.orderNumber
-          ? { ...prev, emailStatus: mail.ok ? 'sent' : 'failed', emailError: mail.error }
-          : prev,
-      )
     } catch (err) {
       const e = err as Error & { status?: number }
       console.error('Order submission failed:', e.status, e.message)
       const friendly =
         e.status && e.status >= 500
-          ? "We couldn't process your order right now — your card was not charged. Please try again in a moment, or contact support@jupyterlabs.example.com if it persists."
+          ? "We couldn't process your order right now — your card was not charged. Please try again in a moment, or contact support@jupyterlabs.net if it persists."
           : e.message || 'Could not place your order. Please check your details and try again.'
       setSubmitError(friendly)
     } finally {
@@ -223,35 +229,35 @@ export default function Checkout() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
-        <div className="container-x pb-16">
-          <div className="border-b border-line pb-8">
+      <main id="main-content" className="relative z-10 bg-bg pt-[7.75rem] sm:pt-28 lg:pt-32">
+        <div className="container-x pb-12 sm:pb-16">
+          <div className="border-b border-line pb-5 sm:pb-8">
             <p className="text-[0.71rem] uppercase text-ink">Checkout</p>
-            <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">Complete your order</h1>
+            <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">Complete your order</h1>
             <Link to="/cart" className="mt-3 inline-block text-sm text-ink hover:text-accent">
               ← Back to cart
             </Link>
           </div>
 
-          <form onSubmit={placeOrder} className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+          <form onSubmit={placeOrder} className="mt-6 grid gap-7 sm:mt-10 sm:gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
             {/* Form column */}
-            <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-7 sm:gap-10">
               <section>
                 <h2 className="font-display text-xl text-ink">Contact</h2>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-4">
                   <input className={inputCls} required maxLength={50} placeholder="First name" value={form.firstName} onChange={(e) => set('firstName', e.target.value)} />
                   <input className={inputCls} required maxLength={50} placeholder="Last name" value={form.lastName} onChange={(e) => set('lastName', e.target.value)} />
-                  <input className={inputCls} required maxLength={50} type="email" placeholder="Email address" value={form.email} onChange={(e) => set('email', e.target.value)} />
-                  <input className={inputCls} required maxLength={50} type="tel" placeholder="Mobile number" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+                  <input className={`${inputCls} max-sm:col-span-2`} required maxLength={50} type="email" placeholder="Email address" value={form.email} onChange={(e) => set('email', e.target.value)} />
+                  <input className={`${inputCls} max-sm:col-span-2`} required maxLength={50} type="tel" placeholder="Mobile number" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
                 </div>
               </section>
 
               <section>
                 <h2 className="font-display text-xl text-ink">Address</h2>
-                <div className="mt-5 grid gap-4">
+                <div className="mt-3 grid gap-3 sm:mt-5 sm:gap-4">
                   <input className={inputCls} required maxLength={50} placeholder="Address line 1" value={form.address1} onChange={(e) => set('address1', e.target.value)} />
                   <input className={inputCls} maxLength={50} placeholder="Address line 2 (optional)" value={form.address2} onChange={(e) => set('address2', e.target.value)} />
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <input className={inputCls} required maxLength={50} placeholder="City" value={form.city} onChange={(e) => set('city', e.target.value)} />
                     <input className={inputCls} required maxLength={50} placeholder="Postcode" value={form.postcode} onChange={(e) => set('postcode', e.target.value)} />
                   </div>
@@ -277,10 +283,10 @@ export default function Checkout() {
             </div>
 
             {/* Summary column */}
-            <aside className="h-fit rounded-[var(--radius-xl2)] border border-line bg-section p-7 lg:sticky lg:top-28">
+            <aside className="h-fit rounded-[var(--radius-xl2)] border border-line bg-section p-5 sm:p-7 lg:sticky lg:top-28">
               <h2 className="font-display text-xl text-ink">Order summary</h2>
 
-              <ul className="mt-6 flex flex-col gap-4 border-b border-line pb-6">
+              <ul className="mt-4 flex flex-col gap-4 border-b border-line pb-5 sm:mt-6 sm:pb-6">
                 {lineItems.map(({ product, qty }) => (
                   <li key={product.id} className="flex items-center gap-4">
                     <div className="relative h-16 w-16 shrink-0">
@@ -337,7 +343,7 @@ export default function Checkout() {
                 )}
               </div>
 
-              <dl className="mt-6 space-y-3 text-sm">
+              <dl className="mt-5 space-y-3 text-sm sm:mt-6">
                 <div className="flex justify-between">
                   <dt className="text-muted">Subtotal</dt>
                   <dd className="text-ink">{formatPrice(subtotal)}</dd>
@@ -364,7 +370,7 @@ export default function Checkout() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-7 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-bg transition-all hover:bg-accent disabled:opacity-70"
+                className="mt-5 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-bg transition-all hover:bg-accent disabled:opacity-70 sm:mt-7"
               >
                 {submitting ? 'Placing order…' : 'Place Order'}
               </button>
@@ -408,10 +414,11 @@ export default function Checkout() {
               <h3 className="mt-6 font-display text-2xl text-ink">Order placed</h3>
               <p className="mt-2 text-sm text-muted">
                 Thanks {form.firstName || 'researcher'} — we've received your order.{' '}
-                {confirmedOrder.emailStatus === 'sending' && (
+                {confirmedOrder.emailStatus === 'unknown' && (
                   <>
-                    Your order was saved successfully. We're sending your confirmation to{' '}
-                    <span className="text-ink">{confirmedOrder.email}</span> now…
+                    Your order was saved successfully, so no need to place it again. Your
+                    confirmation should arrive at{' '}
+                    <span className="text-ink">{confirmedOrder.email}</span> shortly.
                   </>
                 )}
                 {confirmedOrder.emailStatus === 'sent' && (
@@ -436,8 +443,8 @@ export default function Checkout() {
                     We couldn't send the confirmation to{' '}
                     <span className="font-medium">{confirmedOrder.email}</span> right now. Please save
                     your order number below and contact{' '}
-                    <a href="mailto:support@jupyterlabs.example.com" className="underline">
-                      support@jupyterlabs.example.com
+                    <a href="mailto:support@jupyterlabs.net" className="underline">
+                      support@jupyterlabs.net
                     </a>{' '}
                     if you don't receive it within an hour. You can also track this order at{' '}
                     <Link to={`/track/${confirmedOrder.orderNumber}`} className="underline">

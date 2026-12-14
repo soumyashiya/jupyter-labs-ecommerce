@@ -83,6 +83,7 @@ export default function CompoundFinder() {
               as="h1"
               eyebrow="Compound Finder"
               title={'Find the standard\nyour study needs.'}
+              hideIntroOnMobile
               intro="Three questions about the research — not about you. We match your area and study model to the reference standards supplied for that work, every one HPLC-verified and documented to the lot."
             />
 
@@ -90,7 +91,7 @@ export default function CompoundFinder() {
             {/* Wider than the heading's own measure. The heading is prose and
                 wants a short line; the options and result cards are a grid and
                 left a third of the page empty at max-w-3xl. */}
-            <div className="mt-12 max-w-5xl">
+            <div className="mt-6 max-w-5xl sm:mt-12">
               <div className="flex items-center justify-between gap-4">
                 <p className="text-xs uppercase text-muted">
                   {done ? 'Results' : `Step ${step + 1} of ${total}`}
@@ -117,7 +118,7 @@ export default function CompoundFinder() {
               </div>
             </div>
 
-            <div className="mt-10 max-w-5xl">
+            <div className="mt-6 max-w-5xl sm:mt-10">
               <AnimatePresence mode="wait">
                 {!done && (
                   <motion.div key={QUESTIONS[step].id} {...slide}>
@@ -125,9 +126,16 @@ export default function CompoundFinder() {
                       <legend className="font-display text-[clamp(1.4rem,1.1rem+1vw,2rem)] font-medium leading-[1.15] text-ink">
                         {QUESTIONS[step].legend}
                       </legend>
-                      <p className="mt-3 text-sm text-muted">{QUESTIONS[step].help}</p>
+                      <p className="mt-3 text-sm text-muted max-sm:hidden">{QUESTIONS[step].help}</p>
 
-                      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                      {/* Six options stacked one per row run past a phone screen, so a long
+                          list goes two-up there and drops the hints — the
+                          area names carry the choice on their own. */}
+                      <div
+                        className={`mt-4 grid gap-2 sm:mt-8 sm:grid-cols-2 sm:gap-3 ${
+                          QUESTIONS[step].options.length > 4 ? 'max-sm:grid-cols-2' : ''
+                        }`}
+                      >
                         {QUESTIONS[step].options.map((opt) => {
                           const id = `${uid}-${QUESTIONS[step].id}-${opt.value}`
                           const selected = answers[QUESTIONS[step].id] === opt.value
@@ -148,13 +156,13 @@ export default function CompoundFinder() {
                               />
                               <label
                                 htmlFor={id}
-                                className="flex h-full cursor-pointer flex-col rounded-2xl border border-line bg-bg p-5 transition-all duration-400 hover:border-ink/40 peer-checked:border-ink peer-checked:bg-ink/[0.06] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
+                                className="flex h-full cursor-pointer flex-col rounded-2xl border border-line bg-bg px-4 py-3 transition-all duration-400 sm:p-5 hover:border-ink/40 peer-checked:border-ink peer-checked:bg-ink/[0.06] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
                               >
                                 <span className="font-display text-base font-medium leading-[1.3] text-ink">
                                   {opt.label}
                                 </span>
                                 {opt.hint && (
-                                  <span className="mt-2 text-sm leading-[1.5] text-muted text-pretty">
+                                  <span className={`mt-1 text-[13px] leading-[1.4] ${QUESTIONS[step].options.length > 4 ? 'max-sm:hidden' : ''} text-muted text-pretty sm:mt-2 sm:text-sm sm:leading-[1.5]`}>
                                     {opt.hint}
                                   </span>
                                 )}
@@ -183,7 +191,7 @@ export default function CompoundFinder() {
                         : 'Matched on the applications each standard is supplied for. All are supplied strictly for laboratory research use.'}
                     </p>
 
-                    <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+                    <ul className="mt-5 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
                       {result.products.map((p, i) => {
                         const featured = !result.isFallback && i < result.featured
                         return (
@@ -193,12 +201,12 @@ export default function CompoundFinder() {
                           >
                             <Link
                               to={`/products/${p.slug}`}
-                              className={`group flex h-full gap-5 rounded-2xl border bg-bg p-5 transition-all duration-500 ${
+                              className={`group flex h-full gap-4 rounded-2xl border bg-bg p-4 transition-all duration-500 sm:gap-5 sm:p-5 ${
                                 featured ? 'border-ink/40' : 'border-line'
                               }`}
                             >
                               <span
-                                className="shrink-0 overflow-hidden rounded-xl"
+                                className="shrink-0 self-start overflow-hidden rounded-xl sm:self-auto"
                                 style={{ background: p.tint }}
                               >
                                 <img
@@ -207,7 +215,7 @@ export default function CompoundFinder() {
                                   loading="lazy"
                                   decoding="async"
                                   className={`object-contain transition-transform duration-700 group-hover:scale-105 ${
-                                    featured ? 'h-28 w-28' : 'h-20 w-20'
+                                    featured ? 'h-20 w-20 sm:h-28 sm:w-28' : 'h-16 w-16 sm:h-20 sm:w-20'
                                   }`}
                                 />
                               </span>
@@ -230,7 +238,7 @@ export default function CompoundFinder() {
                                   {p.name}
                                 </span>
                                 {featured && (
-                                  <span className="mt-2 text-sm leading-[1.5] text-muted text-pretty">
+                                  <span className="mt-2 text-sm leading-[1.5] text-muted text-pretty max-sm:line-clamp-2">
                                     {p.desc}
                                   </span>
                                 )}
@@ -245,7 +253,7 @@ export default function CompoundFinder() {
                       })}
                     </ul>
 
-                    <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-10">
                       <button
                         type="button"
                         onClick={restart}
@@ -266,7 +274,7 @@ export default function CompoundFinder() {
             </div>
 
             <Reveal delay={0.1}>
-              <p className="mt-14 max-w-3xl border-t border-line pt-6 text-xs leading-[1.6] text-muted">
+              <p className="mt-8 max-w-3xl border-t border-line pt-5 text-xs sm:mt-14 sm:pt-6 leading-[1.6] text-muted">
                 This finder routes you to reference materials by research area and study model. It
                 is not advice, and nothing here is supplied for human or veterinary use.
               </p>

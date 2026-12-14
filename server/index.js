@@ -1,21 +1,18 @@
 // Tiny server-side endpoint for jupyter-labs.
 //
 // jupyter-labs is a static Vite SPA (not Next.js) — it has no server of its
-// own, and sendOrderConfirmationEmail() must run server-side (it holds the
-// Resend API key / SMTP password). This process is that server: it exposes
-// one endpoint that the frontend calls right after the shared backend
-// confirms an order, and it forwards the request to the shared-email module.
+// own, and sending mail must run server-side (it holds the Resend API key /
+// SMTP password). This process is that server, and it now exists solely for
+// the contact form.
 //
-// The backend (user-order-service) is unchanged and still creates the
-// order; it just returns the order response. This service only sends the
-// per-brand confirmation email for jupyter-labs.
+// Order confirmations are NOT sent here. POST /api/user-orders on the shared
+// backend sends them itself, branded by the X-Storefront header the frontend
+// sends (see src/services/http.ts), and reports the outcome as
+// `email_debug.orderConfirmation`. This server used to duplicate that send via
+// /api/send-order-confirmation; that endpoint is gone and the frontend no
+// longer calls it.
 
 import express from 'express';
-// Path depth depends on where this file lives relative to /var/www/. On the
-// VPS, sites are deployed flat as /var/www/<site>/, sibling to
-// /var/www/shared-email/, so this needs exactly 2 levels up
-// (server/ -> jupyter-labs/ -> /var/www/) before descending into shared-email/.
-import { sendOrderConfirmationEmail } from '../../shared-email/order-email.js';
 
 const PORT = Number(process.env.PORT) || 4001;
 const BRAND_DOMAIN = process.env.BRAND_DOMAIN || 'jupyterlabs.net';
@@ -39,31 +36,6 @@ app.use((req, res, next) => {
   }
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
-});
-
-app.post('/api/send-order-confirmation', async (req, res) => {
-  const { customer, order } = req.body || {};
-  console.log('[jupyter-labs-email-server] request received', {
-    to: customer?.email,
-    orderNumber: order?.orderNumber,
-  });
-
-  if (!customer?.email || !customer?.name) {
-    console.warn('[jupyter-labs-email-server] rejected: missing customer.name/email');
-    return res.status(400).json({ success: false, error: '"customer.name" and "customer.email" are required.' });
-  }
-  if (!order?.orderNumber || !Array.isArray(order?.items)) {
-    console.warn('[jupyter-labs-email-server] rejected: missing order.orderNumber/items');
-    return res.status(400).json({ success: false, error: '"order.orderNumber" and "order.items" are required.' });
-  }
-
-  // Domain is fixed to this frontend's own brand rather than taken from the
-  // request — otherwise a caller could pass an arbitrary domain and send
-  // mail under a different brand's letterhead through this endpoint.
-  const result = await sendOrderConfirmationEmail({ domain: BRAND_DOMAIN, customer, order });
-  console.log('[jupyter-labs-email-server] result', result);
-
-  res.status(result.success ? 200 : 502).json(result);
 });
 
 /* ─────────────────────────── contact form ─────────────────────────── */

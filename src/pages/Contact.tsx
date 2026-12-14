@@ -127,17 +127,18 @@ export default function Contact() {
     <>
       <Navbar />
       <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
-        <div className="container-x pb-16">
+        <div className="container-x pb-12 sm:pb-16">
           <Heading
             as="h1"
             eyebrow="Get in touch"
             // H1 text from the SEO sheet, passed through the existing Heading
             // component unchanged — same styling, same SplitReveal animation.
             title={'Contact Jupyter Labs | Support\n& Laboratory Research Products'}
+            hideIntroOnMobile
             intro="Certificates of analysis, batch documentation, bulk research quotes or an existing order — send us the details and we'll come back to you within one business day."
           />
 
-          <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+          <div className="mt-6 grid gap-8 sm:mt-14 sm:gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
             {/* ───── Form ───── */}
             <div>
               {status === 'sent' ? (
@@ -168,7 +169,7 @@ export default function Contact() {
                   </button>
                 </div>
               ) : (
-                <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5">
+                <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-4 sm:gap-5">
                   <TextField
                     id={fieldId('name')}
                     errorId={errorId('name')}
@@ -183,7 +184,7 @@ export default function Contact() {
                     onBlur={() => onBlur('name')}
                   />
 
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
                     <TextField
                       id={fieldId('email')}
                       errorId={errorId('email')}
@@ -244,7 +245,7 @@ export default function Contact() {
                       aria-describedby={errors.message ? errorId('message') : undefined}
                       onChange={(e) => set('message', e.target.value)}
                       onBlur={() => onBlur('message')}
-                      className={`mt-2 resize-y ${inputCls} ${errors.message ? invalidCls : ''}`}
+                      className={`mt-2 resize-y max-sm:h-28 ${inputCls} ${errors.message ? invalidCls : ''}`}
                     />
                     <FieldError id={errorId('message')} message={errors.message} />
                   </div>
@@ -299,9 +300,9 @@ export default function Contact() {
 
             {/* ───── Aside ───── */}
             <aside className="lg:pt-2">
-              <div className="rounded-3xl border border-line bg-section p-8">
+              <div className="rounded-3xl border border-line bg-section p-6 sm:p-8">
                 <h2 className="font-display text-xl text-ink">Before you write</h2>
-                <ul className="mt-5 space-y-4 text-sm leading-[1.7] text-muted">
+                <ul className="mt-4 space-y-3 text-sm leading-[1.6] text-muted sm:mt-5 sm:space-y-4 sm:leading-[1.7]">
                   <li>
                     Chasing an existing order?{' '}
                     <Link to="/track" className={linkCls}>
@@ -329,12 +330,12 @@ export default function Contact() {
                   </li>
                 </ul>
 
-                <p className="mt-7 border-t border-line pt-6 text-xs uppercase text-muted">
+                <p className="mt-5 border-t border-line pt-5 text-xs uppercase text-muted sm:mt-7 sm:pt-6">
                   For research use only · Not for human consumption
                 </p>
               </div>
 
-              <SocialLinks className="mt-8" />
+              <SocialLinks className="mt-6 sm:mt-8" />
             </aside>
           </div>
         </div>

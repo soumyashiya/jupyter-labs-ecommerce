@@ -11,16 +11,30 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), tailwindcss()],
 
+    /**
+     * Build timestamp, baked in as a literal at build time.
+     *
+     * The 404 page prints this. A route that exists in the source but 404s in
+     * production means one thing — the deploy predates it — and that fact is
+     * otherwise invisible from the browser: the SPA fallback answers 200/304
+     * for every path, so the network tab shows a perfectly healthy response for
+     * a page that is not in the bundle. One date on screen replaces reading the
+     * deployed bundle's route table by hand.
+     */
+    define: {
+      __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+    },
+
     server: {
       proxy: {
         /**
-         * The order-confirmation email is sent by the companion server in
+         * The contact form is handled by the companion server in
          * server/index.js, which runs as its own process on :4001.
          *
-         * email.service.ts posts to a RELATIVE '/api/send-order-confirmation'.
-         * In production that is same-origin and nginx proxies it to the
-         * companion server. In dev the same relative URL resolves against the
-         * Vite dev server, which has no such route — hence the 404.
+         * contact.service.ts posts to a RELATIVE '/api/contact'. In production
+         * that is same-origin and nginx proxies it to the companion server. In
+         * dev the same relative URL resolves against the Vite dev server, which
+         * has no such route — hence the 404.
          *
          * Proxying it here makes dev behave exactly like production, so the
          * frontend keeps one code path and nobody has to remember to comment a
@@ -28,14 +42,10 @@ export default defineConfig(({ mode }) => {
          * the browser's point of view, so the companion server's CORS allowlist
          * stops mattering (it only lists :5173, and Vite happily starts on
          * :5174 when that port is taken).
+         *
+         * Order confirmations do not appear here: the shared backend sends them
+         * as part of POST /api/user-orders (branded via X-Storefront).
          */
-        '/api/send-order-confirmation': {
-          target: env.EMAIL_SERVER_URL || 'http://localhost:4001',
-          changeOrigin: true,
-        },
-        // Same arrangement for the contact form (see contact.service.ts): it
-        // posts to a relative /api/contact, which is same-origin in production
-        // via nginx and needs proxying to the companion server in dev.
         '/api/contact': {
           target: env.EMAIL_SERVER_URL || 'http://localhost:4001',
           changeOrigin: true,

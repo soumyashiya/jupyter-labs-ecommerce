@@ -15,6 +15,9 @@ const PILLARS = [
     t: 'Dosed',
     d: 'Clearly specified milligram amounts on every peptide pen, with transparent product documentation for laboratory research.',
     image: '/images/alluvi/alluvi-cjc-1295-dosed.webp',
+    // Portrait shot: a 4:3 phone crop can't hold both her eyes and the carton;
+    // 40% keeps her face and the CJC-1295 label instead of cutting her eyes.
+    imageClassName: 'max-sm:[&>img]:object-[50%_40%]',
     to: '/products',
     link: 'See the catalogue',
   },
@@ -59,10 +62,11 @@ export default function WhyChoose() {
         <Heading
           eyebrow="Why Jupyter Labs"
           title={'Proof, in writing. Peptides, in your hand.'}
+          hideIntroOnMobile
           intro="Sourced, dosed, tested, crafted — and documented at every step. Four reasons labs reorder from Jupyter Labs."
         />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="m-rail mt-6 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((p, i) => (
             <Card
               key={p.t}
@@ -73,6 +77,7 @@ export default function WhyChoose() {
               body={p.d}
               linkLabel={p.link}
               to={p.to}
+              imageClassName={'imageClassName' in p ? p.imageClassName : undefined}
             />
           ))}
         </div>

@@ -33,12 +33,12 @@ export default function Cart() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
-        <div className="container-x pb-16">
-          <div className="flex items-end justify-between border-b border-line pb-8">
+      <main id="main-content" className="relative z-10 bg-bg pt-[7.75rem] sm:pt-28 lg:pt-32">
+        <div className="container-x pb-12 sm:pb-16">
+          <div className="flex items-end justify-between border-b border-line pb-5 sm:pb-8">
             <div>
               <p className="text-[0.71rem] uppercase text-ink">Your Cart</p>
-              <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">
+              <h1 className="mt-1.5 font-display text-[30px] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">
                 {lineItems.length ? `${lineItems.length} ${lineItems.length === 1 ? 'item' : 'items'}` : 'Cart is empty'}
               </h1>
             </div>
@@ -48,7 +48,7 @@ export default function Cart() {
           </div>
 
           {lineItems.length === 0 ? (
-            <div className="mt-12 flex flex-col items-center justify-center rounded-[var(--radius-xl2)] border border-line bg-section py-14 text-center">
+            <div className="mt-6 flex flex-col items-center justify-center rounded-[var(--radius-xl2)] border border-line bg-section px-5 py-10 text-center sm:mt-12 sm:px-0 sm:py-14">
               <div className="grid h-16 w-16 place-items-center rounded-full bg-bg text-ink">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                   <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6" />
@@ -63,31 +63,31 @@ export default function Cart() {
               </Link>
             </div>
           ) : (
-            <div className="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+            <div className="mt-6 grid gap-6 sm:mt-12 sm:gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
               {/* Line items */}
-              <ul className="flex flex-col gap-4">
+              <ul className="flex flex-col gap-3 sm:gap-4">
                 {lineItems.map(({ product, qty }) => (
                   <li
                     key={product.id}
-                    className="flex flex-col gap-4 rounded-[var(--radius-xl2)] border border-line bg-bg p-5 sm:flex-row sm:items-center"
+                    className="flex flex-row items-start gap-4 rounded-[var(--radius-xl2)] border border-line bg-bg p-4 sm:items-center sm:p-5"
                   >
                     <Link
                       to={`/products/${product.slug}`}
-                      className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-section"
+                      className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-section sm:h-28 sm:w-28"
                     >
-                      <img src={product.image} alt={product.name} className="absolute inset-0 h-full w-full object-contain p-3" />
+                      <img src={product.image} alt={product.name} className="absolute inset-0 h-full w-full object-contain p-2 sm:p-3" />
                     </Link>
 
-                    <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                    <div className="flex min-w-0 flex-1 flex-col gap-3 sm:gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                       <div>
-                        <p className="text-[0.65rem] uppercase text-muted">{product.category}</p>
-                        <Link to={`/products/${product.slug}`} className="mt-1 block font-display text-lg text-ink hover:text-ink">
+                        <p className="text-[0.65rem] uppercase text-muted max-sm:hidden">{product.category}</p>
+                        <Link to={`/products/${product.slug}`} className="block font-display text-lg text-ink hover:text-ink sm:mt-1">
                           {product.name}
                         </Link>
                         <p className="mt-1 text-xs text-muted">{product.stat}</p>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-5">
                         <div className="flex items-center rounded-full border border-line">
                           <button
                             type="button"
@@ -107,7 +107,7 @@ export default function Cart() {
                             +
                           </button>
                         </div>
-                        <p className="w-20 text-right font-display text-base text-ink">
+                        <p className="text-right font-display text-base text-ink sm:w-20">
                           {formatPrice(product.price * qty, product.currency)}
                         </p>
                         <button
@@ -135,10 +135,10 @@ export default function Cart() {
               </ul>
 
               {/* Summary */}
-              <aside className="h-fit rounded-[var(--radius-xl2)] border border-line bg-section p-7 lg:sticky lg:top-28">
+              <aside className="h-fit rounded-[var(--radius-xl2)] border border-line bg-section p-5 sm:p-7 lg:sticky lg:top-28">
                 <h2 className="font-display text-xl text-ink">Order summary</h2>
 
-                <dl className="mt-6 space-y-3 text-sm">
+                <dl className="mt-4 space-y-3 text-sm sm:mt-6">
                   <div className="flex justify-between">
                     <dt className="text-muted">Subtotal</dt>
                     <dd className="text-ink">{formatPrice(subtotal)}</dd>
@@ -153,7 +153,7 @@ export default function Cart() {
                 <button
                   type="button"
                   onClick={checkout}
-                  className="mt-7 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-bg transition-all hover:bg-accent"
+                  className="mt-5 w-full rounded-full bg-ink py-3.5 sm:mt-7 text-sm font-medium text-bg transition-all hover:bg-accent"
                 >
                   Checkout
                 </button>
@@ -161,7 +161,7 @@ export default function Cart() {
                   Continue shopping
                 </Link>
 
-                <div className="mt-7 border-t border-line pt-5 text-[0.76rem] leading-relaxed text-muted">
+                <div className="mt-5 border-t border-line pt-4 text-[0.76rem] sm:mt-7 sm:pt-5 leading-relaxed text-muted">
                   <p>
                     By proceeding to checkout, you acknowledge that these products are intended solely for laboratory research
                     purposes and are not intended for human or veterinary use.

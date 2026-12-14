@@ -1,10 +1,13 @@
 /**
  * Contact form submission.
  *
- * Mirrors email.service.ts: jupyter-labs is a static Vite SPA with no API
- * routes of its own, so the form posts to the companion Express server in
- * /server, which owns the mail transport and its credentials. No key or secret
- * is referenced here — this module only ever sees the visitor's own input.
+ * jupyter-labs is a static Vite SPA with no API routes of its own, so the form
+ * posts to the companion Express server in /server, which owns the mail
+ * transport and its credentials. No key or secret is referenced here — this
+ * module only ever sees the visitor's own input.
+ *
+ * This is the only thing that companion server still does: order confirmations
+ * are sent by the shared backend itself (see services/http.ts).
  *
  * The path is relative in every environment:
  *   - production: same-origin, nginx proxies /api/contact to the companion server

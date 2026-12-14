@@ -171,7 +171,7 @@ function FaqItem({
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           id={`${id}-trigger`}
-          className="group flex w-full items-start justify-between gap-6 py-6 text-left"
+          className="group flex w-full items-start justify-between gap-4 py-3.5 text-left sm:gap-6 sm:py-6"
         >
           <span
             className={`font-display text-base font-medium leading-[1.35] transition-colors duration-400 lg:text-lg ${
@@ -214,7 +214,7 @@ function FaqItem({
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <p className="max-w-2xl pb-7 pr-10 text-sm leading-[1.6] text-muted text-pretty">{a}</p>
+            <p className="max-w-2xl pb-5 pr-6 text-sm sm:pb-7 sm:pr-10 leading-[1.6] text-muted text-pretty">{a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -320,11 +320,12 @@ export default function Research() {
             enough" is the question the cards leave open. */}
         <section className="section-pad bg-section">
           <div className="container-x">
-            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="grid gap-6 sm:gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
                 <Heading
                   eyebrow="The standard"
                   title={'The same floor,\nwhichever area\nyou start in.'}
+                  hideIntroOnMobile
                   intro="A research area changes the pathway you are working on. It does not change what the material has to clear before it leaves the lab."
                 />
 
@@ -332,11 +333,11 @@ export default function Research() {
                     set of numbers about one standard, and boxing each would read
                     as four unrelated claims. */}
                 <Reveal delay={0.15}>
-                  <dl className="mt-11 grid grid-cols-2 overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-bg">
+                  <dl className="mt-6 grid grid-cols-2 sm:mt-11 overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-bg">
                     {STATS.map((s, i) => (
                       <div
                         key={s.k}
-                        className={`px-6 py-7 ${i % 2 === 0 ? 'border-r border-line' : ''} ${
+                        className={`px-4 py-4 sm:px-6 sm:py-7 ${i % 2 === 0 ? 'border-r border-line' : ''} ${
                           i < 2 ? 'border-b border-line' : ''
                         }`}
                       >
@@ -353,14 +354,14 @@ export default function Research() {
                 </Reveal>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
+              <div className="m-rail grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
                 {STANDARD.map((s, i) => (
                   <Reveal key={s.t} delay={i * 0.08}>
-                    <div className="group h-full rounded-[var(--radius-xl2)] border border-line bg-bg p-7 transition-[transform,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-ink/30">
+                    <div className="group h-full rounded-[var(--radius-xl2)] border border-line bg-bg p-5 sm:p-7 transition-[transform,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-ink/30">
                       <span className="inline-grid h-11 w-11 place-items-center rounded-full bg-bg-deep text-ink transition-colors duration-500 group-hover:bg-accent group-hover:text-bg">
                         <Glyph name={s.icon} />
                       </span>
-                      <h3 className="mt-5 font-display text-lg font-medium leading-[1.25] text-ink">
+                      <h3 className="mt-4 font-display text-lg font-medium leading-[1.25] text-ink sm:mt-5">
                         {s.t}
                       </h3>
                       <p className="mt-2.5 text-sm leading-[1.6] text-muted text-pretty">{s.d}</p>
@@ -387,22 +388,22 @@ export default function Research() {
               as="h2"
               mode="lines"
               stagger={0.12}
-              className="type-section mt-7 max-w-2xl font-display font-medium leading-[1.08] text-ink"
+              className="type-section mt-4 max-w-2xl sm:mt-7 font-display font-medium leading-[1.08] text-ink"
             >
               {'How a batch earns\nits lot number.'}
             </SplitReveal>
 
-            <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+            <div className="m-rail mt-6 grid gap-px overflow-hidden rounded-[var(--radius-xl2)] border-line max-sm:bg-transparent sm:mt-12 sm:border sm:bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
               {PROCESS.map((p, i) => (
                 <Reveal key={p.n} delay={i * 0.08} className="h-full">
-                  <div className="group h-full bg-bg p-7 transition-colors duration-700 hover:bg-section lg:p-8">
+                  <div className="group h-full bg-bg p-5 transition-colors duration-700 hover:bg-section max-sm:border max-sm:border-line sm:p-7 lg:p-8">
                     <div className="flex items-center gap-3">
                       <span className="font-display text-sm font-medium text-ink">
                         {p.n}
                       </span>
                       <span className="h-px flex-1 origin-left bg-line transition-colors duration-700 group-hover:bg-accent/40" />
                     </div>
-                    <h3 className="mt-6 font-display text-lg font-medium leading-[1.25] text-ink">
+                    <h3 className="mt-4 font-display text-lg font-medium leading-[1.25] text-ink sm:mt-6">
                       {p.t}
                     </h3>
                     <p className="mt-2.5 text-sm leading-[1.6] text-muted text-pretty">{p.d}</p>
@@ -416,18 +417,19 @@ export default function Research() {
         {/* ───── FAQ ───── */}
         <section className="section-pad bg-section">
           <div className="container-x">
-            <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-4">
                 <Heading
                   eyebrow="Common questions"
                   title={'Before you\npick an area.'}
+                  hideIntroOnMobile
                   intro="The questions the lab gets most often, answered in full."
                 />
               </div>
 
               <div className="lg:col-span-8">
                 <Reveal>
-                  <div className="rounded-[var(--radius-xl2)] border border-line bg-bg px-7 lg:px-9">
+                  <div className="rounded-[var(--radius-xl2)] border border-line bg-bg px-5 sm:px-7 lg:px-9">
                     {FAQ.map((f, i) => (
                       <FaqItem
                         key={f.q}
@@ -452,7 +454,7 @@ export default function Research() {
         <section className="section-pad bg-bg">
           <div className="container-x">
             <Reveal>
-              <div className="grain relative overflow-hidden rounded-[var(--radius-xl2)] bg-ink px-8 py-14 text-center lg:px-16 lg:py-20 uppercase">
+              <div className="grain relative overflow-hidden rounded-[var(--radius-xl2)] bg-ink px-6 py-10 text-center sm:px-8 sm:py-14 lg:px-16 lg:py-20 uppercase">
                 {/* Teal bloom, offset rather than centred so the panel does not
                     read as a flat rectangle. */}
                 <span

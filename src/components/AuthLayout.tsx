@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 /**
  * Shared layout for the auth pages (Sign in / Create account).
@@ -26,14 +26,18 @@ const TRUST = [
   'Independent third-party lab testing',
 ]
 
+/** Same lockup as the site header (Navbar), so the auth pages carry one logo. */
 function Wordmark({ tone = 'ink' }: { tone?: 'ink' | 'bg' }) {
   return (
     <span
-      className={`font-display text-[26px] font-medium lowercase leading-none ${
+      className={`inline-flex items-center gap-2.5 leading-none ${
         tone === 'bg' ? 'text-white' : 'text-ink'
       }`}
     >
-      jupyter labs
+      <span className="font-display text-[26px] font-semibold uppercase tracking-[-0.02em]">Jupyter</span>
+      {/* White on the gradient panel — the accent pink vanishes against it. */}
+      <span aria-hidden="true" className={`h-2 w-2 shrink-0 ${tone === 'bg' ? 'bg-white' : 'bg-accent'}`} />
+      <span className="text-[12px] font-medium uppercase tracking-[0.32em] opacity-75">Labs</span>
     </span>
   )
 }
@@ -43,9 +47,22 @@ interface AuthLayoutProps {
   title: string
   subtitle: string
   children: ReactNode
+  /** Drop the subtitle below 640px. For subtitles that are welcome copy
+      rather than information the form depends on. */
+  hideSubtitleOnMobile?: boolean
+  /** Below lg, show the trust list at the foot of the sheet. For short forms
+      (sign in), where it fills space that would otherwise be empty. */
+  mobileTrust?: boolean
 }
 
-export default function AuthLayout({ eyebrow, title, subtitle, children }: AuthLayoutProps) {
+export default function AuthLayout({
+  eyebrow,
+  title,
+  subtitle,
+  children,
+  hideSubtitleOnMobile = false,
+  mobileTrust = false,
+}: AuthLayoutProps) {
   // Gentle entrance for the form column — CSS-only, no animation library pulled
   // onto these lazily-loaded routes.
   const [shown, setShown] = useState(false)
@@ -55,7 +72,7 @@ export default function AuthLayout({ eyebrow, title, subtitle, children }: AuthL
   }, [])
 
   return (
-    <main id="main-content" className="relative z-10 min-h-screen bg-bg lg:grid lg:grid-cols-[1.05fr_1fr]">
+    <main id="main-content" className="relative z-10 flex min-h-[100svh] flex-col bg-bg lg:grid lg:min-h-screen lg:grid-cols-[1.05fr_1fr]">
       {/* ───── Brand panel (desktop) ───── */}
       <aside className="grad-band relative hidden overflow-hidden text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="relative z-10">
@@ -87,26 +104,69 @@ export default function AuthLayout({ eyebrow, title, subtitle, children }: AuthL
         </p>
       </aside>
 
-      {/* ───── Form panel ───── */}
-      <div className="flex min-h-screen flex-col px-5 py-10 sm:px-8 lg:min-h-0 lg:justify-center lg:px-14 xl:px-20">
-        <Link to="/" className="mb-10 inline-flex lg:hidden" data-cursor aria-label="Jupyter Labs — back to home">
-          <Wordmark />
-        </Link>
+      {/* ───── Brand band (below lg) ─────
+          The desktop panel condensed to a strip: the same gradient, the logo,
+          a way back to the shop and the one-line promise. Without it the
+          phone view was a bare form under a black wordmark — nothing said
+          which site this was beyond the logo. */}
+      <div className="grad-band relative px-5 pb-12 pt-5 text-white sm:px-8 sm:pb-14 sm:pt-8 lg:hidden">
+        <div className="flex items-center justify-between gap-4">
+          <Link to="/" aria-label="Jupyter Labs — back to home">
+            <Wordmark tone="bg" />
+          </Link>
+          <Link
+            to="/products"
+            className="text-[13px] uppercase text-white/85 underline-offset-4 hover:underline"
+          >
+            Shop
+          </Link>
+        </div>
+        <p className="mt-6 max-w-xs font-display text-[20px] leading-[1.2] sm:max-w-sm sm:text-[24px]">
+          Research-grade peptides, documented to the milligram.
+        </p>
+      </div>
 
+      {/* ───── Form panel ─────
+          Below lg it is a sheet pulled up over the band's bottom edge. */}
+      <div className="relative -mt-6 flex flex-1 flex-col bg-bg px-5 pb-6 pt-6 sm:mx-8 sm:-mt-8 sm:px-8 sm:py-10 lg:mx-0 lg:mt-0 lg:min-h-0 lg:justify-center lg:px-14 xl:px-20">
         <div
-          className={`mx-auto w-full max-w-md transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`mx-auto flex w-full max-w-md flex-1 flex-col transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:block lg:flex-none ${
             shown ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
           }`}
         >
-          <p className="eyebrow">{eyebrow}</p>
-          <h1 className="type-section mt-3 font-display text-ink">{title}</h1>
-          <p className="mt-3 text-[16px] leading-[1.4] text-muted">{subtitle}</p>
+          <AuthTabs />
 
-          <div className="mt-8">{children}</div>
-
-          <p className="mt-8 border-t border-line pt-6 text-center text-[13px] uppercase text-muted lg:hidden">
-            For laboratory R&amp;D use only · Not for human use
+          <p className="eyebrow max-lg:hidden">{eyebrow}</p>
+          <h1 className="type-section mt-2 font-display text-ink sm:mt-3">{title}</h1>
+          <p
+            className={`mt-2 text-[15px] leading-[1.4] text-muted sm:mt-3 sm:text-[16px] ${
+              hideSubtitleOnMobile ? 'max-sm:hidden' : ''
+            }`}
+          >
+            {subtitle}
           </p>
+
+          <div className="mt-6 sm:mt-8">{children}</div>
+
+          {/* Pinned to the bottom of the sheet on short forms, so sign-in does
+              not end in a block of empty white. */}
+          <div className="mt-auto pt-8 lg:hidden">
+            {mobileTrust && (
+              <ul className="mb-5 grid grid-cols-2 gap-2">
+                {TRUST.map((t) => (
+                  <li key={t} className="flex items-start gap-2 border border-line p-3 text-[13px] leading-[1.3] text-muted">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="mt-0.5 shrink-0 text-accent">
+                      <path d="M2 7.5L5.5 11L12 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+                    </svg>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="border-t border-line pt-5 text-center text-[12px] uppercase text-muted sm:pt-6 sm:text-[13px]">
+              For laboratory R&amp;D use only · Not for human use
+            </p>
+          </div>
         </div>
       </div>
     </main>
@@ -116,8 +176,8 @@ export default function AuthLayout({ eyebrow, title, subtitle, children }: AuthL
 /** Labelled field wrapper matching the auth form rhythm. */
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="flex flex-col gap-2">
-      <span className="text-[14px] uppercase text-muted">{label}</span>
+    <label className="flex flex-col gap-1.5 sm:gap-2">
+      <span className="text-[13px] uppercase text-muted sm:text-[14px]">{label}</span>
       {children}
     </label>
   )
@@ -182,5 +242,43 @@ export function PasswordField({
         </button>
       </div>
     </Field>
+  )
+}
+
+const AUTH_TABS = [
+  { to: '/signin', label: 'Sign in' },
+  { to: '/register', label: 'Create account' },
+] as const
+
+/**
+ * Sign in / Create account switch, below lg only. On a phone the two pages are
+ * the same screen with a different form, and a segmented switch at the top
+ * says so — the "New to Jupyter Labs?" link at the bottom of each form is
+ * below the keyboard once a field has focus. Not shown on the password-reset
+ * pages, which are neither.
+ */
+function AuthTabs() {
+  const { pathname } = useLocation()
+  if (!AUTH_TABS.some((t) => t.to === pathname)) return null
+
+  return (
+    <nav aria-label="Account" className="mb-6 grid grid-cols-2 border border-line-strong p-1 lg:hidden">
+      {AUTH_TABS.map((t) => {
+        const active = t.to === pathname
+        return (
+          <Link
+            key={t.to}
+            to={t.to}
+            replace
+            aria-current={active ? 'page' : undefined}
+            className={`grid h-10 place-items-center text-[14px] uppercase transition-colors duration-200 ${
+              active ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
+            }`}
+          >
+            {t.label}
+          </Link>
+        )
+      })}
+    </nav>
   )
 }

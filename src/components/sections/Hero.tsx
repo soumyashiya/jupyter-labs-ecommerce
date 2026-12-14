@@ -48,8 +48,8 @@ const HERO_SIZES = '160vw'
  */
 export default function Hero() {
   return (
-    <section id="top" className="flex h-[100svh] min-h-[560px] flex-col bg-ink">
-      <div className="relative isolate flex flex-1 overflow-hidden">
+    <section id="top" className="flex h-[100svh] min-h-[40rem] flex-col bg-ink sm:h-auto sm:min-h-[100svh] lg:h-[100svh] lg:min-h-[560px]">
+      <div className="relative isolate flex flex-1 flex-col overflow-hidden lg:flex-row">
         <img
           src={HERO_IMG}
           srcSet={HERO_SRCSET}
@@ -57,30 +57,44 @@ export default function Hero() {
           alt="A researcher holding an ALLUVI GLOW GHK-Cu pre-filled peptide pen beside its carton"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          /* Two layouts.
+             lg+: full-bleed background, centred — the band is wide enough to
+             show the whole 2.4:1 scene.
+             Below lg: a full-height portrait band can only show ~20% of this
+             photo, which always lost her face or the pen. So the image is
+             stacked instead: it starts under the fixed announcement bar +
+             header (108px). On phones it takes whatever height is left over
+             after the copy (12rem minimum, no maximum), so the copy and the credential strip
+             always fit one screen however tall the browser chrome is; on
+             tablets it is 16:10. Framed at ~73% so face, pen and carton are all in shot (and
+             the man in the background mostly out of it), then
+             fades into ink where the copy begins. */
+          className="relative mt-[108px] min-h-[12rem] w-full flex-1 basis-0 object-cover object-[72%_35%] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] sm:aspect-[16/10] sm:min-h-0 sm:flex-none sm:basis-auto sm:object-[72%_40%] lg:absolute lg:inset-0 lg:-z-10 lg:mt-0 lg:aspect-auto lg:h-full lg:object-center lg:[mask-image:none]"
         />
 
-        {/* Legibility scrim, heaviest at the left where the copy sits. */}
+        {/* Legibility scrims — desktop only; below lg the copy sits on plain
+            ink under the photograph. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/70 via-ink/30 to-transparent"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/70 via-ink/30 to-transparent lg:block"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-ink/40 to-transparent"
+          className="absolute inset-x-0 top-0 -z-10 hidden h-48 bg-gradient-to-b from-ink/40 to-transparent lg:block"
         />
 
-        {/* Top padding clears the fixed announcement bar + header. */}
-        <div className="container-x flex w-full flex-col justify-center pb-14 pt-[150px] lg:pb-10 lg:pt-[132px]">
+        {/* lg: top padding clears the fixed announcement bar + header. Below
+            lg the copy follows the photograph, pulled up into its fade. */}
+        <div className="container-x relative -mt-6 flex w-full flex-none flex-col justify-center pb-7 sm:-mt-10 sm:flex-1 sm:pb-14 lg:mt-0 lg:pb-10 lg:pt-[132px]">
           <div className="max-w-[30rem] lg:max-w-[34rem]">
-            <Reveal>
+            <Reveal className="max-sm:hidden">
               <p className="text-[14px] font-medium uppercase leading-none text-white">
                 Research-grade peptides
               </p>
             </Reveal>
 
             <Reveal delay={0.06}>
-              <div className="mt-6 flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 sm:mt-6">
                 <div className="flex">
                   {[1, 2, 3].map((n) => (
                     <img
@@ -112,15 +126,15 @@ export default function Hero() {
                 visitor has scrolled anywhere. Every claim in it is made and
                 substantiated further down the page. */}
             <Reveal delay={0.22}>
-              <p className="mt-4 max-w-md text-[16px] leading-[1.45] text-white/85 text-pretty">
+              <p className="mt-4 max-w-md text-[15px] leading-[1.45] text-white/85 text-pretty sm:text-[16px]">
                 HPLC-verified at 99%+. Independently tested. Shipped sealed and cold, with the
                 certificate in the box.
               </p>
             </Reveal>
 
             <Reveal delay={0.3}>
-              <div className="mt-8">
-                <CtaLink to="/products" variant="solid-light" arrow>
+              <div className="mt-6 sm:mt-8">
+                <CtaLink to="/products" variant="solid-light" arrow className="max-sm:w-full">
                   Shop peptides now
                 </CtaLink>
               </div>

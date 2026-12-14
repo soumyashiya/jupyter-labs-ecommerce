@@ -27,11 +27,16 @@ export default function Testimonials() {
         <Heading
           eyebrow="From The Bench"
           title={'Why labs choose Jupyter Labs.'}
+          hideIntroOnMobile
           intro="Buyers, analytical chemists and QA teams on what it is like to order from us."
         />
       </div>
 
-      <Rail className="mt-12" label="Customer testimonials">
+      <Rail
+        className="mt-6 sm:mt-12"
+        label="Customer testimonials"
+        slideClass="w-[64vw] sm:w-[46vw] lg:w-[31%] xl:w-[24%]"
+      >
         {TESTIMONIALS.map((t, i) => (
           <Quote key={t.name} t={t} i={i} />
         ))}
@@ -48,8 +53,8 @@ function Quote({ t, i }: { t: T; i: number }) {
           src={t.image}
           alt={`${t.name}, ${t.role}`}
           aspectRatio="3/4"
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 78vw"
-          className="w-full"
+          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 64vw"
+          className="w-full max-sm:aspect-square!"
         />
 
         {/* No box. The reference leaves testimonials unboxed — the photograph
@@ -63,7 +68,7 @@ function Quote({ t, i }: { t: T; i: number }) {
             ))}
           </div>
 
-          <blockquote className="mt-3 font-display text-[16px] uppercase leading-[1.35] text-ink">
+          <blockquote className="mt-3 font-display text-[15px] uppercase leading-[1.35] text-ink sm:text-[16px]">
             “{t.quote}”
           </blockquote>
 

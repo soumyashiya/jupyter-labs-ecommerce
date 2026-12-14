@@ -100,16 +100,17 @@ export default function BatchVerification() {
             texture under a form only competes with the field the visitor is
             meant to be looking at. */}
         <div ref={panelRef} className="relative border border-line bg-section">
-          <div className="relative grid gap-10 p-7 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:p-14">
+          <div className="relative grid gap-6 p-5 sm:gap-10 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:p-14">
             {/* ── Left: what this is ── */}
             <div className="flex flex-col">
               <Heading
                 eyebrow="Verify Your Batch"
                 title={'Check the batch in front of you.'}
+                hideIntroOnMobile
                 intro="Check the documentation and verification details associated with your Jupyter Labs batch. The number is printed on the carton and on the pen label."
               />
 
-              <ul className="mt-8 flex flex-col gap-2.5">
+              <ul className="mt-8 flex-col gap-2.5 max-sm:hidden sm:flex">
                 {TRUST.map((t) => (
                   <li key={t} className="flex items-center gap-3 text-[16px] text-muted">
                     <span
@@ -129,7 +130,7 @@ export default function BatchVerification() {
                   Doubles as the loading indicator: it advances to Analysis while
                   the lookup runs and completes only on a verified result, so the
                   motion always describes something true. */}
-              <div className="mt-10 lg:mt-auto lg:pt-12">
+              <div className="mt-5 sm:mt-10 lg:mt-auto lg:pt-12">
                 <ol className="flex items-start gap-2">
                   {STAGES.map((stage, i) => {
                     const lit = i < litThrough
@@ -166,7 +167,7 @@ export default function BatchVerification() {
 
             {/* ── Right: the lookup ── */}
             <Reveal delay={0.1}>
-              <div className="border border-line bg-bg p-6 sm:p-8">
+              <div className="border border-line bg-bg p-5 sm:p-8">
                 <BatchVerificationForm
                   value={code}
                   onChange={(v) => {

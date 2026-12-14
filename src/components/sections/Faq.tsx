@@ -43,7 +43,7 @@ export default function Faq() {
   return (
     <section id="faq" className="section-pad relative bg-bg">
       <div className="container-x">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-16">
           {/* ── Ask ── */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
@@ -56,14 +56,14 @@ export default function Faq() {
               </SplitReveal>
 
               <Reveal delay={0.16}>
-                <p className="mt-4 max-w-md text-[16px] leading-[1.4] text-muted text-pretty">
+                <p className="mt-4 max-w-md max-sm:hidden text-[16px] leading-[1.4] text-muted text-pretty">
                   Testing, documentation, storage and delivery — the answers behind every order. Anything
                   not covered here, the lab will answer directly.
                 </p>
               </Reveal>
 
               <Reveal delay={0.24}>
-                <div className="mt-8">
+                <div className="mt-5 sm:mt-8">
                   <CtaLink to="/contact" arrow>
                     Contact Support
                   </CtaLink>
@@ -78,7 +78,7 @@ export default function Faq() {
                 to list in full, but the chips are what let the section grow
                 without turning into a scroll of its own. */}
             <Reveal>
-              <div role="tablist" aria-label="Question categories" className="mb-6 flex flex-wrap gap-2">
+              <div role="tablist" aria-label="Question categories" className="mb-4 flex flex-wrap gap-2 sm:mb-6">
                 {CATEGORIES.map((c) => (
                   <Chip
                     key={c}
@@ -146,13 +146,13 @@ function Item({
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           id={`${id}-trigger`}
-          className="flex w-full items-center gap-5 py-5 text-left"
+          className="flex w-full items-center gap-4 py-4 text-left sm:gap-5 sm:py-5"
         >
           <span className="shrink-0 font-display text-[14px] tabular-nums text-muted" aria-hidden="true">
             0{index + 1}
           </span>
 
-          <span className="flex-1 font-display text-[17px] uppercase leading-[1.2] text-ink">{faq.q}</span>
+          <span className="flex-1 font-display text-[16px] sm:text-[17px] uppercase leading-[1.2] text-ink">{faq.q}</span>
 
           {/* A chevron that rotates to point up when open — one shape rotating
               reads as a state change, where swapping two glyphs reads as a
@@ -187,8 +187,8 @@ function Item({
           >
             {/* Indented to the question text, not the number, so the answer
                 hangs off the same line the eye is already following. */}
-            <div className="pb-6 pl-[2.6rem] pr-8">
-              <p className="max-w-xl text-[16px] leading-[1.5] text-muted text-pretty">{faq.a}</p>
+            <div className="pb-5 pl-[2.6rem] pr-6 sm:pb-6 sm:pr-8">
+              <p className="max-w-xl text-[15px] leading-[1.5] sm:text-[16px] text-muted text-pretty">{faq.a}</p>
 
               {'link' in faq && faq.link && (
                 <div className="mt-5">

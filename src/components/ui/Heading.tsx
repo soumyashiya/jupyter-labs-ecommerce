@@ -24,6 +24,8 @@ interface Props {
    * edge, sharing a baseline with the heading rather than sitting under it.
    */
   action?: ReactNode
+  /** Drop the intro below 640px, where it pushes the section past one screen. */
+  hideIntroOnMobile?: boolean
 }
 
 /**
@@ -53,6 +55,7 @@ export default function Heading({
   eyebrowGap = 'mb-1.5',
   as = 'h2',
   action,
+  hideIntroOnMobile = false,
 }: Props) {
   const center = align === 'center'
   const right = align === 'right'
@@ -74,7 +77,7 @@ export default function Heading({
       </SplitReveal>
 
       {intro && (
-        <Reveal delay={0.16}>
+        <Reveal delay={0.16} className={hideIntroOnMobile ? 'max-sm:hidden' : ''}>
           <p
             className={`type-sub mt-2 max-w-2xl text-pretty ${light ? 'text-white/75' : 'text-muted'} ${
               center ? 'mx-auto' : right ? 'ml-auto' : ''
@@ -96,7 +99,7 @@ export default function Heading({
   // grows downward past a control that stays put.
   if (action) {
     return (
-      <div className={`flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between ${className}`}>
+      <div className={`flex flex-col gap-4 sm:gap-6 sm:flex-row sm:items-start sm:justify-between ${className}`}>
         {block}
         <Reveal delay={0.24} className="shrink-0">
           {action}

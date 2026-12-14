@@ -17,10 +17,24 @@ const BASE_URL =
   "https://www.microservices.tech"; // production
   // 'http://localhost:5003' // TESTING — local user-order-service
 
+/**
+ * This storefront's live domain — the one value that tells the shared backend
+ * which brand it is acting for. It serves several.
+ *
+ * Used two ways, because the backend has two mechanisms:
+ *  - as the `X-Storefront` header below, on every request;
+ *  - as `storeDomain` in the body of POST /api/user-orders and
+ *    POST /api/auth/forgot-password, which is what actually brands the emails
+ *    the backend sends (see user-order-api-new.md §For storefront developers).
+ *
+ * Exported so there is one place to change it, not one per call site.
+ */
+export const STOREFRONT = 'jupyterlabs.net'
+
 export const http: AxiosInstance = axios.create({
   baseURL: BASE_URL,
   timeout: 20000,
-  headers: { Accept: 'application/json' },
+  headers: { Accept: 'application/json', 'X-Storefront': STOREFRONT },
 })
 
 // ── Request interceptor: attach bearer token ──

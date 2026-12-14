@@ -1,8 +1,8 @@
 /**
- * Runs the Vite dev server and the companion email server (server/index.js)
- * together, so `npm run dev` never leaves checkout posting to a dead
- * /api/send-order-confirmation endpoint (which surfaces as a 502 in the
- * browser — Vite proxies the request to :4001 and gets connection-refused).
+ * Runs the Vite dev server and the companion server (server/index.js)
+ * together, so `npm run dev` never leaves the contact form posting to a dead
+ * /api/contact endpoint (which surfaces as a 502 in the browser — Vite proxies
+ * the request to :4001 and gets connection-refused).
  *
  * Zero dependencies: just spawns two child processes and mirrors their output.
  * Ctrl-C tears both down. If the email server exits on its own (e.g. its port

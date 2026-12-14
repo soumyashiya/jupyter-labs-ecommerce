@@ -35,26 +35,27 @@ export default function Benefits() {
         <Heading
           eyebrow="The Jupyter Labs Standard"
           title={'What ships with every batch.'}
+          hideIntroOnMobile
           intro="Four things in every Jupyter Labs box: verified purity, independent testing, full documentation and stability-grade packing."
         />
 
         {/* Centred, not top-aligned: the photograph and the card stack are
             different heights by nature, and hanging both from the top leaves
             the taller one running on alone past the end of the other. */}
-        <div className="mt-10 grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
+        <div className="mt-6 grid items-center gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-2 lg:gap-12">
           <Reveal>
             <Img
               src="/images/alluvi/alluvi-retatrutide-research-standard.webp"
               alt="An ALLUVI Retatrutide 40 mg carton and pre-filled pen held by a researcher"
               aspectRatio="1/1"
               sizes="(min-width: 1024px) 46vw, 92vw"
-              className="w-full"
+              className="w-full max-sm:aspect-[16/9]! max-sm:[&>img]:object-[50%_12%]"
               reveal="panel"
             />
           </Reveal>
 
           <div>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-2 sm:gap-3">
               {BENEFITS.map((b, i) => (
                 <li key={b.k}>
                   <Reveal delay={i * 0.06}>
@@ -69,7 +70,7 @@ export default function Benefits() {
             </ul>
 
             <Reveal delay={0.3}>
-              <div className="mt-8">
+              <div className="mt-5 sm:mt-8">
                 <CtaLink to="/products" arrow>
                   Browse Catalogue
                 </CtaLink>
@@ -104,12 +105,12 @@ function Row({
             aria-expanded={open}
             aria-controls={`${id}-panel`}
             id={`${id}-trigger`}
-            className="flex w-full items-center gap-4 p-5 text-left"
+            className="flex w-full items-center gap-4 px-4 py-3.5 text-left sm:p-5"
           >
             <span className="shrink-0 font-display text-[14px] tabular-nums text-muted" aria-hidden="true">
               {benefit.k}
             </span>
-            <span className="font-display text-[22px] uppercase leading-[1.2] text-ink">{benefit.t}</span>
+            <span className="font-display text-[18px] uppercase leading-[1.2] text-ink sm:text-[22px]">{benefit.t}</span>
           </button>
         </h3>
 
@@ -127,7 +128,7 @@ function Row({
               className="overflow-hidden"
             >
               {/* Indented past the number so the body hangs off the title. */}
-              <p className="pb-5 pl-[3.25rem] pr-5 text-[16px] leading-[1.4] text-muted text-pretty">
+              <p className="pb-4 pl-[3.25rem] pr-4 text-[15px] leading-[1.4] text-muted text-pretty sm:pb-5 sm:pr-5 sm:text-[16px]">
                 {benefit.d}
               </p>
             </motion.div>
@@ -137,11 +138,15 @@ function Row({
 
       {/* The "+" sits in its own divided cell on the trailing edge and rotates
           into a cross when the row is open — the same affordance the footer
-          and mobile menu accordions use. Decorative: the button above is the
-          control, and it already reports its state. */}
+          and mobile menu accordions use. It is the most obvious thing to tap,
+          so it toggles too. Hidden from assistive tech and out of the tab
+          order: the button above is the accessible control and already
+          reports its state, so this is a second pointer target, not a second
+          control. */}
       <div
         aria-hidden="true"
-        className="grid w-12 shrink-0 place-items-center self-stretch border-l border-line text-ink"
+        onClick={onToggle}
+        className="grid w-12 shrink-0 cursor-pointer select-none place-items-center self-stretch border-l border-line text-ink"
       >
         <span
           className={`text-xl leading-none transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] ${

@@ -566,6 +566,15 @@
       opacity: 1;
     }
   }
+  /* Phone bottom sheet: rises from below the screen edge. */
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
 
   .animate-marquee {
     animation-name: marquee;
@@ -653,6 +662,45 @@
    loading treats an image clipped to nothing as off-screen and never fetches
    it, so a clipped placeholder would wait forever for a load that never
    starts. The clip exists only inside the keyframes, after the image loaded. */
+
+/* ── Mobile rail ──
+   Below 640px a card grid stacked one-per-row runs two or three screens tall.
+   `m-rail` turns it into a swipe row instead, so the section fits one phone
+   screen. The next card peeks in at the edge to show there is more. The row
+   bleeds to the viewport edges (cancelling container-x's padding) and snaps
+   each card to the gutter. Unlayered on purpose, so it beats the `grid`
+   utility; from 640px up it does nothing and the grid is untouched. */
+@media (max-width: 639.98px) {
+  .m-rail {
+    --m-rail-gutter: 1.25rem;
+    display: flex !important;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--m-rail-gutter));
+    padding-inline: var(--m-rail-gutter);
+    scroll-padding-inline: var(--m-rail-gutter);
+    scrollbar-width: none;
+  }
+  .m-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .m-rail > * {
+    flex: 0 0 76%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+@media (min-width: 480px) and (max-width: 639.98px) {
+  .m-rail {
+    --m-rail-gutter: 1.5rem;
+  }
+  .m-rail > * {
+    flex-basis: 60%;
+  }
+}
+
 @keyframes img-wipe {
   from {
     opacity: 0;

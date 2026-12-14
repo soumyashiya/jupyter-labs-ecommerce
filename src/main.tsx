@@ -7,6 +7,10 @@ import WelcomeModal from './components/WelcomeModal.tsx'
 import ImageReveal from './components/ImageReveal.tsx'
 import { CartProvider } from './lib/CartContext.tsx'
 import { AuthProvider } from './lib/AuthContext.tsx'
+// Not lazy, unlike every route below: this is the fallback, and a fallback that
+// has to fetch a chunk is useless in the case it most needs to cover — an
+// index.html whose asset hashes are no longer on the origin. See NotFound.tsx.
+import NotFound from './pages/NotFound.tsx'
 
 // Code-split secondary routes so the landing page ships the smallest possible
 // initial bundle. The homepage (App) stays eager to protect its LCP.
@@ -118,6 +122,12 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/shipping-policy" element={<ShippingPolicy />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
+              {/* Catch-all. Must stay last — React Router v6 ranks static
+                  segments above a wildcard regardless of order, but keeping it
+                  here makes that obvious to the next person editing the list.
+                  Without it an unmatched path renders null, which is a white
+                  screen indistinguishable from a crashed bundle. */}
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </CartProvider>

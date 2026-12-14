@@ -87,9 +87,23 @@ export interface CreateOrderRequest {
   subtotal?: number
   discountAmount?: number
   total?: number
+  /**
+   * Sent explicitly so the backend's confirmation email prints the real
+   * figures. Omitted, it derives shipping as `total − subtotal + discount` and
+   * sets tax to 0 — which agrees with this basket only while shipping is free.
+   */
+  shipping?: number
+  tax?: number
   createdAtIso?: string
   items: CreateOrderItem[]
   paymentMethod?: string
+  /**
+   * This storefront's live domain. The backend picks the brand (sender,
+   * template, links) from the browser's `Origin` header; an Origin it does not
+   * recognise falls back to Alluvi branding. Sending it explicitly is harmless
+   * where Origin already works.
+   */
+  storeDomain?: string
 }
 
 export interface CreateOrderResponse {

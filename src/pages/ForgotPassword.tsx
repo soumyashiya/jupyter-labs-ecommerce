@@ -1,11 +1,24 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import AuthLayout, { authInputCls, Field } from '../components/AuthLayout'
 import { authService } from '../services/auth.service'
 import { useSeo } from '../lib/useSeo'
 import type { ApiError } from '../types/api'
 
-const inputCls =
-  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:outline-none'
+/** Seconds before "Resend link" unlocks again — stops double-sends and 429s. */
+const RESEND_COOLDOWN = 30
+
+const primaryBtn =
+  'h-12 w-full bg-ink px-7 text-[16px] uppercase text-white transition-colors duration-300 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60'
+const secondaryBtn =
+  'h-12 w-full border border-line-strong px-7 text-[16px] uppercase text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line-strong disabled:hover:bg-transparent disabled:hover:text-ink'
+
+function errorMessage(err: unknown) {
+  const { status, serverMessage } = err as ApiError
+  if (status === 400) return 'Please enter a valid email address.'
+  if (status === 429) return 'Too many attempts. Please wait a few minutes and try again.'
+  return serverMessage || (err as Error).message || 'Could not send the reset link. Please try again.'
+}
 
 export default function ForgotPassword() {
   useSeo({ title: 'Forgot password — Jupyter Labs', path: '/forgot-password', noindex: true })
@@ -18,131 +31,174 @@ export default function ForgotPassword() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sentTo, setSentTo] = useState<string | null>(null)
-  const [message, setMessage] = useState<string | null>(null)
+  const [cooldown, setCooldown] = useState(0)
+  const [resent, setResent] = useState(false)
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    if (submitting) return
+  // Tick the resend cooldown down once a second.
+  useEffect(() => {
+    if (cooldown <= 0) return
+    const id = window.setTimeout(() => setCooldown((c) => c - 1), 1000)
+    return () => window.clearTimeout(id)
+  }, [cooldown])
+
+  async function send(address: string) {
     setError(null)
     setSubmitting(true)
-    const normalized = email.trim().toLowerCase()
     try {
-      const res = await authService.forgotPassword(normalized)
-      setSentTo(normalized)
-      setMessage(res.message)
+      await authService.forgotPassword(address)
+      setSentTo(address)
+      setCooldown(RESEND_COOLDOWN)
+      return true
     } catch (err) {
-      const httpStatus = (err as ApiError).status
-      const serverMsg = (err as ApiError).serverMessage
-      setError(
-        httpStatus === 400
-          ? 'Please enter a valid email address.'
-          : httpStatus === 429
-          ? 'Too many attempts. Try again later.'
-          : serverMsg || (err as Error).message || 'Could not send reset link. Please try again.',
-      )
+      setError(errorMessage(err))
+      return false
     } finally {
       setSubmitting(false)
     }
   }
 
-  return (
-    <main id="main-content" className="relative z-10 min-h-screen bg-bg">
-      <div className="container-x flex min-h-screen items-center justify-center py-12 sm:py-16">
-        <div className="w-full max-w-md">
-          <Link
-            to="/"
-            className="mb-10 inline-flex items-center gap-2.5 font-display text-ink"
-          >
-            <span className="text-2xl font-medium lowercase" style={{ fontFeatureSettings: '"ss01", "cv01"' }}>
-              <span className="italic text-ink">j</span>upyter
-            </span>
-            <span className="h-5 w-px bg-ink/40" />
-            <span className="text-[0.76rem] uppercase text-ink">Labs</span>
-          </Link>
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (submitting) return
+    setResent(false)
+    await send(email.trim().toLowerCase())
+  }
 
-          <div className="border-b border-line pb-6 text-center sm:pb-8">
-            <p className="text-[0.71rem] uppercase text-ink">Account recovery</p>
-            <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl lg:text-5xl">
-              Forgot password
-            </h1>
-            <p className="mt-3 text-sm text-muted">
-              Enter the email tied to your account and we'll send a reset link. The link expires in 1 hour.
-            </p>
+  async function onResend() {
+    if (!sentTo || submitting || cooldown > 0) return
+    setResent(false)
+    if (await send(sentTo)) setResent(true)
+  }
+
+  function useDifferentEmail() {
+    setSentTo(null)
+    setError(null)
+    setResent(false)
+    setCooldown(0)
+  }
+
+  if (sentTo) {
+    return (
+      <AuthLayout
+        mobileTrust
+        eyebrow="Account recovery"
+        title="Check your inbox"
+        subtitle="If an account exists for this email, a password reset link is on its way."
+      >
+        <div className="flex flex-col gap-6" role="status" aria-live="polite">
+          {/* Where it went — the one fact the visitor needs to confirm. */}
+          <div className="flex items-start gap-4 border border-line bg-section p-5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center bg-ink text-white">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" />
+                <path d="M3 6l9 7 9-7" />
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <p className="text-[13px] uppercase text-muted">Reset link sent to</p>
+              <p className="mt-1 break-all text-[16px] text-ink">{sentTo}</p>
+            </div>
           </div>
 
-          {sentTo ? (
-            <div className="mt-8 flex flex-col gap-6 sm:mt-10" role="status" aria-live="polite">
-              <div className="rounded-2xl border border-line bg-bg/60 p-5">
-                <p className="text-xs uppercase text-ink">Check your inbox</p>
-                <p className="mt-2 text-sm text-ink">
-                  {message ?? 'If an account exists with this email, a password reset link has been sent.'}
-                </p>
-                <p className="mt-3 text-sm text-muted">
-                  Sent to <span className="text-ink">{sentTo}</span>
-                </p>
-              </div>
+          {/* What happens next, in order. */}
+          <ol className="flex flex-col gap-3 text-[15px] leading-[1.45] text-muted">
+            {[
+              'Open the email from Jupyter Labs and select the reset link.',
+              'Choose a new password. The link works once and expires in 1 hour.',
+              'Nothing there after a few minutes? Check your spam or promotions folder.',
+            ].map((step, i) => (
+              <li key={step} className="flex gap-3">
+                <span className="grid h-6 w-6 shrink-0 place-items-center border border-line-strong text-[12px] text-ink">
+                  {i + 1}
+                </span>
+                <span className="pt-0.5">{step}</span>
+              </li>
+            ))}
+          </ol>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setSentTo(null)
-                  setMessage(null)
-                }}
-                className="rounded-full border border-line px-7 py-3 text-[16px] uppercase text-ink transition-colors hover:border-ink hover:text-ink"
-              >
-                Use a different email
-              </button>
-
-              <p className="text-center text-sm text-muted">
-                Back to{' '}
-                <Link to="/signin" className="text-ink hover:text-accent">
-                  Sign in
-                </Link>
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-4 sm:mt-10">
-              <label className="flex flex-col gap-2">
-                <span className="text-xs uppercase text-muted">Email</span>
-                <input
-                  className={inputCls}
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder="you@lab.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  disabled={submitting}
-                />
-              </label>
-
-              {error && (
-                <p role="alert" className="text-sm text-red-600">
-                  {error}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="mt-2 rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-colors hover:bg-accent disabled:opacity-70"
-              >
-                {submitting ? 'Sending link…' : 'Send reset link'}
-              </button>
-
-              <p className="mt-6 text-center text-sm text-muted">
-                Remembered it?{' '}
-                <Link to="/signin" className="text-ink hover:text-accent">
-                  Back to sign in
-                </Link>
-              </p>
-              <p className="text-center text-xs text-muted">
-                For laboratory R&D use only · Not for human or veterinary consumption.
-              </p>
-            </form>
+          {error && (
+            <p role="alert" className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {error}
+            </p>
           )}
+          {resent && !error && (
+            <p className="text-sm text-ink">A new link has been sent. Use the most recent email.</p>
+          )}
+
+          <div className="flex flex-col gap-3">
+            <button type="button" onClick={onResend} disabled={submitting || cooldown > 0} className={primaryBtn}>
+              {submitting ? 'Sending…' : cooldown > 0 ? `Resend link (${cooldown})` : 'Resend link'}
+            </button>
+            <button type="button" onClick={useDifferentEmail} disabled={submitting} className={secondaryBtn}>
+              Use a different email
+            </button>
+          </div>
+
+          {/* The way through for anyone holding a link they cannot click:
+              corporate mail filters rewrite links, and plenty of people read
+              mail on a different device from the one they browse on. The reset
+              page takes a pasted link in place of a clicked one. */}
+          <p className="text-center text-[15px] text-muted">
+            Link won't open?{' '}
+            <Link to="/reset-password" className="text-ink underline underline-offset-4 hover:text-accent">
+              Paste it here instead
+            </Link>
+          </p>
+
+          <p className="text-center text-[15px] text-muted">
+            Remembered it?{' '}
+            <Link to="/signin" className="text-ink underline underline-offset-4 hover:text-accent">
+              Back to sign in
+            </Link>
+          </p>
         </div>
-      </div>
-    </main>
+      </AuthLayout>
+    )
+  }
+
+  return (
+    <AuthLayout
+      mobileTrust
+      eyebrow="Account recovery"
+      title="Forgot password"
+      subtitle="Enter the email tied to your account and we'll send you a link to set a new password."
+    >
+      <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate={false}>
+        <Field label="Email">
+          <input
+            className={authInputCls}
+            type="email"
+            required
+            autoComplete="email"
+            autoFocus
+            placeholder="you@lab.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={submitting}
+          />
+        </Field>
+
+        {error && (
+          <p role="alert" className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </p>
+        )}
+
+        <button type="submit" disabled={submitting} className={`mt-1 ${primaryBtn}`}>
+          {submitting ? 'Sending link…' : 'Send reset link'}
+        </button>
+
+        <p className="text-[14px] leading-[1.45] text-muted">
+          The link expires in 1 hour and can be used once.
+        </p>
+
+        <p className="mt-2 text-center text-[15px] text-muted">
+          Remembered it?{' '}
+          <Link to="/signin" className="text-ink underline underline-offset-4 hover:text-accent">
+            Back to sign in
+          </Link>
+        </p>
+      </form>
+    </AuthLayout>
   )
 }

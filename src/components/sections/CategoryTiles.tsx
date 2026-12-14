@@ -39,7 +39,7 @@ export default function CategoryTiles() {
           }
         />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="m-rail mt-6 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map((a, i) => (
             <Reveal key={a.name} delay={i * 0.06} className="h-full">
               <Link to={a.href} className="group flex h-full flex-col focus-visible:outline-offset-4">
@@ -48,7 +48,7 @@ export default function CategoryTiles() {
                     src={a.img}
                     alt={a.alt}
                     aspectRatio="4/3"
-                    sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 90vw"
+                    sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 76vw"
                     className="w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   />
                 </div>
@@ -57,9 +57,9 @@ export default function CategoryTiles() {
                     tile reads as one object rather than a picture with a label
                     stuck beneath it. */}
                 <div className="flex grow border border-line">
-                  <div className="flex grow flex-col justify-center p-5">
-                    <h3 className="font-display text-[22px] uppercase leading-[1.2] text-ink">{a.name}</h3>
-                    <p className="mt-1.5 text-[15px] leading-[1.4] text-muted">{a.desc}</p>
+                  <div className="flex grow flex-col justify-center p-4 sm:p-5">
+                    <h3 className="font-display text-[19px] uppercase leading-[1.2] text-ink sm:text-[22px]">{a.name}</h3>
+                    <p className="mt-1.5 text-[14px] leading-[1.4] text-muted line-clamp-2 sm:line-clamp-none sm:text-[15px]">{a.desc}</p>
                   </div>
 
                   <div

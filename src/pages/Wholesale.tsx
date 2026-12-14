@@ -134,9 +134,9 @@ export default function Wholesale() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="relative z-10 bg-bg pt-32 lg:pt-36">
+      <main id="main-content" className="relative z-10 bg-bg pt-28 sm:pt-32 lg:pt-36">
         {/* ───── HERO + ENQUIRY FORM ───── */}
-        <section className="container-x pb-20 lg:pb-28">
+        <section className="container-x pb-12 sm:pb-20 lg:pb-28">
           <div className="flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-ink" />
             <p className="eyebrow">Wholesale</p>
@@ -144,12 +144,12 @@ export default function Wholesale() {
 
           {/* Heading, then the form stacked beneath — the form is not a sidebar.
               Matches the reference layout's single-column flow. */}
-          <div className="mt-8 max-w-3xl lg:mt-10 mx-auto">
+          <div className="mt-5 max-w-3xl sm:mt-8 lg:mt-10 mx-auto">
             <Heading as="h1" align="center" title={'Wholesale supply for\nresearch partners.'} />
           </div>
 
-          <Reveal delay={0.1} className="mt-10 max-w-3xl mx-auto">
-            <div className="rounded-[var(--radius-xl2)] border border-line bg-section p-7 sm:p-9">
+          <Reveal delay={0.1} className="mt-6 max-w-3xl sm:mt-10 mx-auto">
+            <div className="rounded-[var(--radius-xl2)] border border-line bg-section p-5 sm:p-9">
                 {status === 'sent' ? (
                   <div role="status" aria-live="polite">
                     <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full bg-ink text-bg">
@@ -171,8 +171,8 @@ export default function Wholesale() {
                     </button>
                   </div>
                 ) : (
-                  <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5">
-                    <div className="grid gap-5 sm:grid-cols-2">
+                  <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-4 sm:gap-5">
+                    <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
                       <TextField
                         id={fieldId('name')}
                         errorId={errorId('name')}
@@ -203,7 +203,7 @@ export default function Wholesale() {
                       />
                     </div>
 
-                    <div className="grid gap-5 sm:grid-cols-2">
+                    <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
                       <TextField
                         id={fieldId('phone')}
                         errorId={errorId('phone')}

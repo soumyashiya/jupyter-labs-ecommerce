@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import CtaLink from './ui/CtaLink'
 import { responsive } from '../lib/responsiveImage'
+import { isQuietRoute } from '../lib/quietRoute'
 
 /** Already on disk for the "Dosed" pillar — same file, no second download. */
 const IMG = '/images/alluvi/alluvi-cjc-1295-dosed.webp'
@@ -21,6 +22,13 @@ const SEEN_KEY = 'jl:welcome-seen'
 
 /** How long to let the page settle before interrupting it. */
 const DELAY_MS = 2600
+/**
+ * On a phone the sheet arrives almost straight away — just after the ~1s intro
+ * curtain lifts. A phone visitor scrolls past the hero within a couple of
+ * seconds, so the desktop delay meant it landed mid-scroll.
+ */
+const PHONE_DELAY_MS = 1300
+const isPhone = () => window.matchMedia('(max-width: 639.98px)').matches
 
 /**
  * Routes where a popup would be hostile: a visitor part-way through paying,
@@ -86,6 +94,11 @@ export default function WelcomeModal() {
     }
 
     const t = setTimeout(() => {
+      // Checked here rather than above: the 404 page marks itself quiet from
+      // its own mount effect, which runs after this one arms the timer. By the
+      // time the timer fires the flag is settled. Returning without setting
+      // SEEN_KEY matches what a QUIET_ROUTES landing already does.
+      if (isQuietRoute()) return
       returnTo.current = document.activeElement
       setOpen(true)
       try {
@@ -93,7 +106,7 @@ export default function WelcomeModal() {
       } catch {
         /* nothing to do */
       }
-    }, DELAY_MS)
+    }, isPhone() ? PHONE_DELAY_MS : DELAY_MS)
 
     return () => clearTimeout(t)
     // Deliberately mount-only: the timer belongs to the session, not the route.
@@ -127,7 +140,7 @@ export default function WelcomeModal() {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-[95] flex items-center justify-center p-4 sm:p-6">
+    <div className="fixed inset-0 z-[95] flex items-end justify-center sm:items-center sm:p-6">
       {/* The scrim is a button so it is reachable and announced, rather than a
           div that only a mouse can use. */}
       <button
@@ -147,26 +160,33 @@ export default function WelcomeModal() {
         /* The panel takes focus on open so the dialog is where the keyboard
            is, but it is not an interactive element — the global accent ring
            around the whole modal would read as a selection, not a focus. */
-        className="relative grid max-h-[92svh] w-full max-w-[56rem] overflow-y-auto bg-ink text-white focus:outline-none shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] sm:grid-cols-[0.85fr_1fr] motion-safe:animate-[modal-in_520ms_cubic-bezier(0.16,1,0.3,1)]"
+        className="no-scrollbar relative grid max-h-[90svh] w-full max-w-[56rem] overflow-y-auto overscroll-contain bg-ink text-white focus:outline-none shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] motion-safe:animate-[sheet-up_480ms_cubic-bezier(0.16,1,0.3,1)] sm:max-h-[92svh] sm:grid-cols-[0.85fr_1fr] sm:motion-safe:animate-[modal-in_520ms_cubic-bezier(0.16,1,0.3,1)]"
       >
-        {/* Photograph. Hidden below sm, where half a phone screen of image
-            would push the buttons off the bottom. */}
-        <div className="relative hidden sm:block">
+        {/* Phone: a bottom sheet, so it carries the sheet's grab handle. Purely
+            visual; the close button and the scrim do the closing. */}
+        <span
+          aria-hidden="true"
+          className="absolute left-1/2 top-2.5 z-10 h-1 w-10 -translate-x-1/2 bg-white/60 sm:hidden"
+        />
+
+        {/* Photograph. Beside the copy from sm up; on a phone it is a short
+            16:9 banner over the copy, so the dialog still fits one screen. */}
+        <div className="relative aspect-[2/1] sm:aspect-auto">
           <img
             src={IMG}
-            {...responsive(IMG, '(min-width: 640px) 24rem, 0px')}
+            {...responsive(IMG, '(min-width: 640px) 24rem, 92vw')}
             alt="A researcher with an ALLUVI CJC-1295 carton and pre-filled pen"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_22%] sm:object-center"
           />
           {/* The photograph dissolves into the panel rather than meeting it on
               a hard edge — the one soft join in an otherwise square design. */}
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-r from-transparent to-ink"
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-ink sm:inset-x-auto sm:inset-y-0 sm:right-0 sm:h-auto sm:w-1/3 sm:bg-gradient-to-r"
           />
         </div>
 
-        <div className="p-6 sm:p-8 lg:p-10">
+        <div className="px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-1 sm:p-8 lg:p-10">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-accent" />
             <p className="text-[13px] uppercase leading-none tracking-[0.08em] text-accent">
@@ -174,28 +194,28 @@ export default function WelcomeModal() {
             </p>
           </div>
 
-          <p className="mt-5 font-display text-[22px] uppercase leading-none text-white">
+          <p className="mt-4 font-display text-[20px] uppercase leading-none text-white sm:mt-5 sm:text-[22px]">
             Alluvi<span className="align-super text-[11px]">®</span> Healthcare
           </p>
 
           <h2
             id="welcome-title"
-            className="type-section mt-4 max-w-[20ch] font-display uppercase leading-[1.1] text-white"
+            className="type-section mt-3 max-w-[20ch] sm:mt-4 font-display uppercase leading-[1.1] text-white"
           >
             Authorised reseller of Alluvi Healthcare peptide pens.
           </h2>
 
-          <p className="mt-4 max-w-md text-[15px] leading-[1.55] text-white/75 text-pretty">
+          <p className="mt-4 max-w-md text-[15px] leading-[1.55] text-white/75 text-pretty max-sm:hidden">
             Every pen on this site is a genuine Alluvi Healthcare kit, supplied through our
             authorised partnership, batch-verified by Janoshik Analytical and shipped sealed and
             cold.
           </p>
 
-          <ul className="mt-6 flex flex-wrap gap-2">
+          <ul className="mt-4 flex flex-wrap gap-2 sm:mt-6">
             {MARKS.map((m) => (
               <li
                 key={m}
-                className="flex items-center gap-2 border border-white/25 px-3 py-2 text-[13px] uppercase leading-none text-white/85"
+                className="flex items-center gap-2 border border-white/25 px-2.5 py-1.5 text-[12px] uppercase leading-none text-white/85 sm:px-3 sm:py-2 sm:text-[13px]"
               >
                 <Tick />
                 {m}
@@ -204,27 +224,36 @@ export default function WelcomeModal() {
           </ul>
 
           {/* One row from sm up: the column is ~400px, so the labels' side
-              padding is tightened to fit both buttons side by side. Phones
-              still wrap rather than overflow. */}
-          <div className="mt-7 flex flex-wrap items-center gap-2 sm:flex-nowrap">
+              padding is tightened to fit both buttons side by side. On a
+              phone the two are stacked full width — side by side they would
+              not fit, and wrapping left them ragged. */}
+          <div className="mt-5 flex flex-col gap-2 sm:mt-7 sm:flex-row sm:flex-nowrap sm:items-center">
             <CtaLink
               to="/products"
               variant="accent"
               arrow
-              className="shrink-0 whitespace-nowrap [&>span:not(:last-child)]:px-4"
+              className="shrink-0 whitespace-nowrap max-sm:w-full [&>span:not(:last-child)]:px-4"
             >
               Shop the range
             </CtaLink>
             <CtaLink
               to="#verify"
               variant="outline-light"
-              className="shrink-0 whitespace-nowrap [&>span]:px-4"
+              className="shrink-0 whitespace-nowrap max-sm:w-full [&>span]:px-4"
             >
               Verify a batch
             </CtaLink>
+            {/* Phone: the sheet's plain way out, under the two actions. */}
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="h-10 text-[13px] uppercase text-white/60 underline-offset-4 hover:text-white hover:underline sm:hidden"
+            >
+              Continue browsing
+            </button>
           </div>
 
-          <p className="mt-7 text-[12px] uppercase leading-[1.5] tracking-[0.04em] text-white/45">
+          <p className="mt-3 text-center text-[11px] uppercase sm:mt-7 sm:text-left sm:text-[12px] leading-[1.5] tracking-[0.04em] text-white/45">
             For research use only — not for human or veterinary use.
           </p>
         </div>

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/sections/Footer'
 import { useSeo } from '../lib/useSeo'
-import { orderService } from '../services/order.service'
+import { normalizeOrderNumber, orderService } from '../services/order.service'
 import { formatApiMoney, toBool } from '../utils/apiFormat'
 import type { ApiError, OrderDetailResponse } from '../types/api'
 
@@ -33,7 +33,7 @@ export default function OrderTracking() {
   useSeo({ title: 'Track Your Order — Jupyter Labs', path: '/track', noindex: true })
 
   const lookup = useCallback(async (orderNumber: string) => {
-    const code = orderNumber.trim()
+    const code = normalizeOrderNumber(orderNumber)
     if (!code) {
       setError('Please enter your order number.')
       return
@@ -67,7 +67,9 @@ export default function OrderTracking() {
   function onSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (loading) return
-    const code = input.trim()
+    // Normalised here too, so the address bar reads /track/ORD-… rather than
+    // /track/%23ORD-… and a shared link works.
+    const code = normalizeOrderNumber(input)
     if (code && code !== paramOrder) navigate(`/track/${encodeURIComponent(code)}`)
     else void lookup(code)
   }
@@ -79,21 +81,35 @@ export default function OrderTracking() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
-        <div className="container-x pb-16">
+      <main id="main-content" className="relative z-10 bg-bg pt-[7.75rem] max-sm:min-h-[100svh] sm:pt-28 lg:pt-32">
+        <div className="container-x pb-12 sm:pb-16">
           {/* Header */}
-          <div className="border-b border-line pb-8">
+          <div className="border-b border-line pb-5 sm:pb-8">
             <p className="text-[0.71rem] uppercase text-ink">Order Tracking</p>
-            <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">Track your order</h1>
-            <p className="mt-3 max-w-xl text-sm text-muted">
+            <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">Track your order</h1>
+            <p className="mt-3 max-w-xl text-sm text-muted max-sm:hidden">
               Enter the order number from your confirmation email (e.g. <span className="text-ink">ORD-…</span>) to see its
               current status.
             </p>
           </div>
 
           {/* Search */}
-          <form onSubmit={onSubmit} className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
+          <form
+            onSubmit={onSubmit}
+            className="mt-6 flex max-w-xl flex-col gap-3 max-sm:border max-sm:border-line max-sm:bg-section max-sm:p-5 sm:mt-8 sm:flex-row"
+          >
+            {/* Phone only: the header sentence is hidden there, so the field
+                carries its own label and hint inside the card. */}
+            <div className="sm:hidden">
+              <label htmlFor="track-order-number" className="text-[13px] uppercase text-ink">
+                Order number
+              </label>
+              <p className="mt-1 text-[13px] text-muted">
+                From your confirmation email. It starts with <span className="text-ink">ORD-</span>
+              </p>
+            </div>
             <input
+              id="track-order-number"
               className={inputCls}
               placeholder="Order number"
               value={input}
@@ -124,11 +140,11 @@ export default function OrderTracking() {
 
           {/* Result */}
           {order && !loading && (
-            <div className="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+            <div className="mt-6 grid gap-6 sm:mt-12 sm:gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
               {/* Left: status + items */}
-              <div className="flex flex-col gap-10">
+              <div className="flex flex-col gap-6 sm:gap-10">
                 {/* Status timeline */}
-                <section className="rounded-[var(--radius-xl2)] border border-line bg-section p-7">
+                <section className="rounded-[var(--radius-xl2)] border border-line bg-section p-5 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="text-[0.65rem] uppercase text-muted">Order</p>
@@ -150,7 +166,7 @@ export default function OrderTracking() {
                   {cancelled ? (
                     <p className="mt-6 text-sm text-muted">This order was cancelled. Contact support if you believe this is an error.</p>
                   ) : (
-                    <ol className="mt-8 grid grid-cols-3 gap-3">
+                    <ol className="mt-6 grid grid-cols-3 gap-3 sm:mt-8">
                       {TIMELINE.map((step, i) => (
                         <li key={step}>
                           <div className="h-[3px] w-full overflow-hidden rounded-full bg-line">
@@ -164,7 +180,7 @@ export default function OrderTracking() {
                     </ol>
                   )}
 
-                  <dl className="mt-8 grid gap-x-6 gap-y-4 border-t border-line pt-6 sm:grid-cols-2">
+                  <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-line pt-5 sm:mt-8 sm:gap-x-6 sm:pt-6">
                     <Field label="Payment status" value={order.payment_status} />
                     <Field label="Payment method" value={order.payment_method} />
                     <Field label="Tracking number" value={order.tracking_number || 'Not yet assigned'} />
@@ -175,9 +191,9 @@ export default function OrderTracking() {
                 {/* Purchased products */}
                 <section>
                   <h2 className="font-display text-xl text-ink">Purchased products</h2>
-                  <ul className="mt-5 flex flex-col divide-y divide-line rounded-[var(--radius-xl2)] border border-line">
+                  <ul className="mt-3 flex flex-col divide-y sm:mt-5 divide-line rounded-[var(--radius-xl2)] border border-line">
                     {data!.items.map((it) => (
-                      <li key={it.id} className="flex items-center justify-between gap-4 p-5">
+                      <li key={it.id} className="flex items-center justify-between gap-4 p-4 sm:p-5">
                         <div>
                           <p className="font-display text-sm text-ink">{it.name}</p>
                           <p className="mt-0.5 text-xs text-muted">
@@ -193,10 +209,10 @@ export default function OrderTracking() {
               </div>
 
               {/* Right: summary + customer + address */}
-              <aside className="flex h-fit flex-col gap-6 lg:sticky lg:top-28">
-                <section className="rounded-[var(--radius-xl2)] border border-line bg-section p-7">
+              <aside className="flex h-fit flex-col gap-4 sm:gap-6 lg:sticky lg:top-28">
+                <section className="rounded-[var(--radius-xl2)] border border-line bg-section p-5 sm:p-7">
                   <h2 className="font-display text-xl text-ink">Summary</h2>
-                  <dl className="mt-6 space-y-3 text-sm">
+                  <dl className="mt-4 space-y-3 text-sm sm:mt-6">
                     <Row label="Subtotal" value={formatApiMoney(order.subtotal, order.currency)} />
                     {order.discount_amount && !moneyIsZero(order.discount_amount) && (
                       <Row label={`Discount${order.promo_code ? ` (${order.promo_code})` : ''}`} value={`−${formatApiMoney(order.discount_amount, order.currency)}`} accent />
@@ -211,7 +227,7 @@ export default function OrderTracking() {
                   )}
                 </section>
 
-                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-7">
+                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-5 sm:p-7">
                   <h2 className="font-display text-sm uppercase text-ink">Customer</h2>
                   <div className="mt-4 space-y-1 text-sm text-muted">
                     <p className="text-ink">{order.customer_name}</p>
@@ -220,7 +236,7 @@ export default function OrderTracking() {
                   </div>
                 </section>
 
-                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-7">
+                <section className="rounded-[var(--radius-xl2)] border border-line bg-bg p-5 sm:p-7">
                   <h2 className="font-display text-sm uppercase text-ink">Address</h2>
                   <address className="mt-4 space-y-1 text-sm not-italic text-muted">
                     {order.shipping_address && <p>{order.shipping_address}</p>}
@@ -230,6 +246,29 @@ export default function OrderTracking() {
                 </section>
               </aside>
             </div>
+          )}
+
+          {/* Phone only, before any search: the two places to go instead,
+              so the screen is not a lone field above the footer. */}
+          {!searched && !loading && (
+            <ul className="mt-4 divide-y divide-line border border-line sm:hidden">
+              {[
+                { to: '/orders', t: 'My orders', d: 'Signed in? Every order in one place.' },
+                { to: '/contact', t: 'Contact support', d: 'Lost your order number? We can find it.' },
+              ].map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="flex items-center justify-between gap-4 p-4">
+                    <span>
+                      <span className="block text-[15px] uppercase text-ink">{l.t}</span>
+                      <span className="mt-0.5 block text-[13px] text-muted">{l.d}</span>
+                    </span>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="shrink-0 text-ink">
+                      <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+                    </svg>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           )}
 
           {/* Not-found state after a search with no result and no error handled above */}

@@ -28,20 +28,30 @@ export default function CTA() {
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
+        /* The photograph is 3:1, so a phone-width band shows barely a quarter
+           of it and the default centre crop lands on the carton and a cropped
+           hand. Biasing to 62% keeps the pen and her face in the slice. */
+        className="absolute inset-0 -z-10 h-full w-full object-cover object-[62%_center] max-sm:object-[72%_center] lg:object-center"
       />
 
-      {/* Scrim weighted to the left, where the copy sits: a flat wash dark
-          enough for white type would have taken the photograph down with it. */}
+      {/* Scrim. On a desktop it is weighted to the left, where the copy sits:
+          a flat wash dark enough for white type would have taken the
+          photograph down with it.
+
+          Below lg the copy spans the full width of the band, so that same wash
+          leaves the right-hand half of every line sitting on the lit carton.
+          There is no dark quarter of this frame to hide in, so the mobile
+          treatment is an even top-to-bottom wash instead — the photograph
+          reads as texture behind the type rather than as a subject. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/25"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/75 to-ink/85 lg:bg-gradient-to-r lg:from-ink/85 lg:via-ink/60 lg:to-ink/25"
       />
 
       {/* Ranged left, not centred. The reference sets its closing band's copy
           against the left gutter on the same grid as every section heading
           above it, so the page ends on the line it has been reading down. */}
-      <div className="container-x flex min-h-[55vh] items-center py-20 lg:min-h-[62vh] lg:py-28">
+      <div className="container-x flex min-h-[55svh] items-center py-16 sm:py-20 lg:min-h-[62svh] lg:py-28">
         <div className="max-w-2xl">
           <Reveal>
             <p className="eyebrow !text-white/80">Order From Jupyter Labs</p>
@@ -59,7 +69,11 @@ export default function CTA() {
           </Reveal>
 
           <Reveal delay={0.26}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            {/* The two labels are far enough apart in length that wrapping
+                them at phone width gives a wide button above a short one,
+                which reads as a mistake. Below sm they stack at a shared full
+                width instead; from sm they sit on one line at their own. */}
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <CtaLink to="/products" variant="accent" arrow>
                 Shop the catalogue
               </CtaLink>

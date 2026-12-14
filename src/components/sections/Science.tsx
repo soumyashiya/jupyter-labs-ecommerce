@@ -83,7 +83,7 @@ export default function Science() {
           id="science-panel"
           role="tabpanel"
           aria-labelledby={`science-tab-${active}`}
-          className="mt-10 grid items-stretch gap-6 lg:grid-cols-2 lg:gap-12"
+          className="mt-5 grid items-stretch gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-2 lg:gap-12"
         >
           {/* `key` on both halves so switching tabs replays the reveal rather
               than silently swapping the text and photograph in place. */}
@@ -95,19 +95,19 @@ export default function Science() {
             </Reveal>
 
             <Reveal delay={0.06}>
-              <h3 className="mt-4 font-display text-[26px] uppercase leading-[1.15] text-ink lg:text-[33px]">
+              <h3 className="mt-2 font-display text-[22px] uppercase leading-[1.15] text-ink sm:mt-4 sm:text-[26px] lg:text-[33px]">
                 {step.t}
               </h3>
             </Reveal>
 
             <Reveal delay={0.12}>
-              <p className="mt-4 max-w-md text-[16px] leading-[1.4] text-muted text-pretty">{step.d}</p>
+              <p className="mt-3 max-w-md text-[15px] leading-[1.4] text-muted text-pretty sm:mt-4 sm:text-[16px]">{step.d}</p>
             </Reveal>
 
             <Reveal delay={0.18}>
               {/* Stage progress. Filled segments use the gradient, which is how
                   the reference renders every proportional bar on the page. */}
-              <div className="mt-10 grid grid-cols-3 gap-3">
+              <div className="mt-6 grid grid-cols-3 gap-3 sm:mt-10">
                 {STEPS.map((s, i) => (
                   <div key={s.k}>
                     <div className="h-[3px] w-full bg-line-strong">

@@ -100,7 +100,7 @@ export default function PaymentCapture() {
     return (
       <>
         <Navbar />
-        <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
+        <main id="main-content" className="relative z-10 bg-bg pt-[7.75rem] sm:pt-28 lg:pt-32">
           <div className="container-x flex min-h-[50vh] items-center justify-center py-16">
             <span className="h-8 w-8 is-round animate-spin border-2 border-line border-t-ink" />
           </div>
@@ -114,7 +114,7 @@ export default function PaymentCapture() {
     return (
       <>
         <Navbar />
-        <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
+        <main id="main-content" className="relative z-10 bg-bg pt-[7.75rem] sm:pt-28 lg:pt-32">
           <div className="container-x flex min-h-[50vh] flex-col items-center justify-center py-16 text-center">
             <div className="grid h-16 w-16 place-items-center rounded-full bg-red-50">
               <XIcon className="h-7 w-7 text-red-500" />
@@ -140,7 +140,7 @@ export default function PaymentCapture() {
     return (
       <>
         <Navbar />
-        <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
+        <main id="main-content" className="relative z-10 bg-bg pt-[7.75rem] sm:pt-28 lg:pt-32">
           <div className="container-x flex min-h-[55vh] flex-col items-center justify-center py-16 text-center">
             <Reveal>
               <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-ink text-bg">
@@ -149,7 +149,7 @@ export default function PaymentCapture() {
               <p className="mt-6 text-[0.71rem] uppercase text-ink">
                 Order {order.order_number}
               </p>
-              <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">Payment confirmed</h1>
+              <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">Payment confirmed</h1>
               <p className="mt-4 max-w-md text-sm text-muted">
                 Thank you — your transfer was verified and your order is being prepared.
               </p>
@@ -188,12 +188,12 @@ export default function PaymentCapture() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
-        <div className="container-x pb-16">
+      <main id="main-content" className="relative z-10 bg-bg pt-[7.75rem] sm:pt-28 lg:pt-32">
+        <div className="container-x pb-12 sm:pb-16">
           <Reveal>
             <div className="border-b border-line pb-8">
               <p className="text-[0.71rem] uppercase text-ink">Complete payment</p>
-              <h1 className="mt-2 font-display text-4xl text-ink lg:text-5xl">
+              <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">
                 Order {order.order_number}
               </h1>
               <p className="mt-3 max-w-xl text-sm text-muted">
@@ -203,7 +203,7 @@ export default function PaymentCapture() {
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+          <div className="mt-6 grid gap-6 sm:mt-10 sm:gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
             {/* Left — order summary + amount + bank details */}
             <div className="flex flex-col gap-6">
               {items.length > 0 && (
@@ -244,7 +244,7 @@ export default function PaymentCapture() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-[var(--radius-xl2)] bg-ink p-7 text-bg"
+                className="rounded-[var(--radius-xl2)] bg-ink p-5 text-bg sm:p-7"
               >
                 <p className="flex items-center gap-2 text-[12px] uppercase text-bg/70">
                   <WalletIcon className="h-3.5 w-3.5" /> Amount due
@@ -288,7 +288,7 @@ export default function PaymentCapture() {
             </div>
 
             {/* Right — upload proof */}
-            <Reveal className="h-fit rounded-[var(--radius-xl2)] border border-line bg-section p-7 lg:sticky lg:top-28">
+            <Reveal className="h-fit rounded-[var(--radius-xl2)] border border-line bg-section p-5 sm:p-7 lg:sticky lg:top-28">
               <h2 className="flex items-center gap-2 font-display text-xl text-ink">
                 <UploadIcon className="h-5 w-5 text-ink" /> Upload payment screenshot
               </h2>

@@ -119,7 +119,7 @@ export default function StoryBand({
   // square setting the height and the padding giving it room to breathe.
   return (
     <section id={id} style={{ backgroundColor: tint ?? 'var(--color-bg)' }}>
-      <div className="container-x grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.42fr)] lg:gap-14 lg:py-24">
+      <div className="container-x grid items-center gap-6 py-10 sm:gap-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.42fr)] lg:gap-14 lg:py-24">
         {/* The photograph leads on a phone whichever side it takes on desktop:
             a heading with nothing under it but more heading is a worse first
             screen than the picture the section is about. */}
@@ -133,7 +133,7 @@ export default function StoryBand({
               alt={alt}
               loading="lazy"
               decoding="async"
-              className="aspect-square w-full object-cover"
+              className="aspect-[4/3] w-full object-cover sm:aspect-square"
               style={{ objectPosition: focus ?? 'center' }}
             />
           </Reveal>

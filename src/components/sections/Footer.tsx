@@ -106,7 +106,7 @@ export default function Footer() {
 
   return (
     <footer id="contact" className="grad-footer relative text-white">
-      <div className="container-x pb-10 pt-14 lg:pb-12 lg:pt-20">
+      <div className="container-x pb-8 pt-10 sm:pb-10 sm:pt-14 lg:pb-12 lg:pt-20">
         {/* No row gap below lg. The link columns are accordions there, and each
             already carries its own bottom rule — a 48px gap between collapsed
             rows leaves the footer looking like four stranded headings. The
@@ -114,7 +114,7 @@ export default function Footer() {
             columns sit side by side and the gap is horizontal only. */}
         <div className="grid gap-x-10 gap-y-0 lg:grid-cols-[1.15fr_repeat(4,1fr)]">
           {/* Brand + newsletter */}
-          <div className="mb-10 lg:mb-0">
+          <div className="mb-6 sm:mb-10 lg:mb-0">
             {/* Was href="#top", which only exists on the homepage — on /contact,
                 /shop, a product page or any policy page it resolved to nothing.
                 Pointing it at "/" gives the brand mark the destination users
@@ -139,7 +139,7 @@ export default function Footer() {
               </p>
             )}
 
-            <h3 className="mt-10 text-[16px] uppercase leading-none text-white">Newsletter</h3>
+            <h3 className="mt-7 sm:mt-10 text-[16px] uppercase leading-none text-white">Newsletter</h3>
             <p className="mt-3 max-w-xs text-[16px] leading-[1.4] text-white/80">
               Research notes, worth opening.
             </p>
@@ -251,7 +251,7 @@ export default function Footer() {
           })}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/20 pt-6 text-[14px] text-white/75 sm:flex-row sm:items-center">
+        <div className="mt-8 sm:mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/20 pt-6 text-[14px] text-white/75 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Jupyter Labs. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

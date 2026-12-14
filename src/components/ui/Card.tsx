@@ -18,6 +18,8 @@ interface Props {
   className?: string
   /** Image proportion. The reference uses 1/1 for feature tiles, 4/5 for people. */
   aspectRatio?: string
+  /** Extra classes for the image, e.g. a phone-only object-position for a portrait shot. */
+  imageClassName?: string
 }
 
 /**
@@ -45,6 +47,7 @@ export default function Card({
   i = 0,
   className = '',
   aspectRatio = '1/1',
+  imageClassName = '',
 }: Props) {
   const inner = (
     <>
@@ -55,16 +58,16 @@ export default function Card({
             alt={alt}
             aspectRatio={aspectRatio}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 46vw, 86vw"
-            className="w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+            className={`w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] max-sm:aspect-[4/3]! ${imageClassName}`}
           />
         </div>
       )}
 
-      <div className="flex grow flex-col border border-line p-5">
-        <h3 className="font-display text-[22px] uppercase leading-[1.2] text-ink">{title}</h3>
-        {body && <div className="mt-2 text-[16px] leading-[1.4] text-muted">{body}</div>}
+      <div className="flex grow flex-col border border-line p-4 sm:p-5">
+        <h3 className="font-display text-[19px] uppercase leading-[1.2] text-ink sm:text-[22px]">{title}</h3>
+        {body && <div className="mt-2 text-[15px] leading-[1.4] text-muted max-sm:line-clamp-3 sm:text-[16px]">{body}</div>}
         {linkLabel && (
-          <span className="mt-auto pt-5">
+          <span className="mt-auto pt-4 sm:pt-5">
             <span className="link-sweep-on inline-block text-[14px] uppercase leading-[1.4] text-ink">
               {linkLabel}
             </span>

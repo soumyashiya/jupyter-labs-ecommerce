@@ -158,7 +158,20 @@ export default function ResetPassword() {
 
     setSubmitting(true)
     try {
-      await authService.resetPassword(token, password)
+      /* Widened from MessageResponse, which types `success` as the literal
+         `true`. The service does answer 200 `{ success: true, message }`, but
+         that is an assumption about every future response, and the failure it
+         hides is the worst one on this page: "Password updated" over a
+         password that did not change, followed by a sign-in that cannot work
+         and a link already spent. Cheaper to check than to be surprised by. */
+      const res: { success?: boolean; message?: string } = await authService.resetPassword(
+        token,
+        password,
+      )
+      if (res?.success === false) {
+        setError(res.message || 'Could not update your password. Please try again.')
+        return
+      }
       setPhase('done')
     } catch (err) {
       const { status, serverMessage } = err as ApiError

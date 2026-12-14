@@ -179,16 +179,17 @@ export default function ResearchAreas({ variant = 'page' }: Props = {}) {
           as={isPage ? 'h1' : 'h2'}
           eyebrow="Research Areas"
           title="Explore Research"
+          hideIntroOnMobile
           intro="Explore our research materials by scientific focus and research area."
         />
 
-        <div ref={ref} className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:gap-6">
+        <div ref={ref} className="m-rail mt-6 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:gap-6">
           {AREAS.map((a) => (
             <div key={a.name} className={`area-card ${a.span}`}>
               <Link
                 to={a.href}
                 aria-label={`${a.name} — explore research`}
-                className={`group relative block w-full overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-bg transition-[transform,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-ink/30 ${a.height}`}
+                className={`group relative block w-full overflow-hidden rounded-[var(--radius-xl2)] border border-line bg-bg transition-[transform,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-ink/30 max-sm:!h-[23rem] ${a.height}`}
               >
                 {/* Art layer. Scaled past the frame so the drift never exposes an
                     edge, and so the hover zoom has room to run. */}
@@ -235,11 +236,11 @@ export default function ResearchAreas({ variant = 'page' }: Props = {}) {
 
                 <span className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-700 ease-out group-hover:scale-x-100" />
 
-                <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7">
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-7">
                   <h3 className="font-display text-xl font-medium leading-[1.15] text-bg lg:text-2xl">
                     {a.name}
                   </h3>
-                  <p className="mt-2 max-w-md text-sm leading-[1.5] text-bg/80 text-pretty">{a.desc}</p>
+                  <p className="mt-2 max-w-md text-sm leading-[1.5] text-bg/80 text-pretty max-sm:line-clamp-3">{a.desc}</p>
 
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-bg">
                     Explore Research
