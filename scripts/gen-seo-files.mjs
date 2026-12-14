@@ -105,6 +105,7 @@ const DISALLOW = [
   '/signin',
   '/register',
   '/forgot-password',
+  '/reset-password',
   '/payment-capture/',
 ]
 

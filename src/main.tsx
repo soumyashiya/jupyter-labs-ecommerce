@@ -20,6 +20,7 @@ const MyOrders = lazy(() => import('./pages/MyOrders.tsx'))
 const SignIn = lazy(() => import('./pages/SignIn.tsx'))
 const Register = lazy(() => import('./pages/Register.tsx'))
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword.tsx'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword.tsx'))
 const Contact = lazy(() => import('./pages/Contact.tsx'))
 const AboutUs = lazy(() => import('./pages/AboutUs.tsx'))
 const Research = lazy(() => import('./pages/Research.tsx'))
@@ -99,6 +100,9 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/signin" element={<SignIn />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
+              {/* Path fixed by the backend: the reset email links to
+                  https://<storefront>/reset-password?token=… */}
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/about" element={<AboutUs />} />
               <Route path="/about-us" element={<Navigate to="/about" replace />} />

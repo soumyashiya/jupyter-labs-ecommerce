@@ -34,6 +34,7 @@ const QUIET_ROUTES = [
   '/signin',
   '/register',
   '/forgot-password',
+  '/reset-password',
   '/track',
   '/orders',
 ]
