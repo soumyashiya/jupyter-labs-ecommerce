@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import Heading from '../ui/Heading'
+import RailArrows from '../ui/RailArrows'
 import Card from '../ui/Card'
 
 const PILLARS = [
@@ -56,6 +58,7 @@ const PILLARS = [
  * elaborates on it.
  */
 export default function WhyChoose() {
+  const rail = useRef<HTMLDivElement>(null)
   return (
     <section id="why" className="section-pad relative bg-bg">
       <div className="container-x">
@@ -66,7 +69,7 @@ export default function WhyChoose() {
           intro="Sourced, dosed, tested, crafted — and documented at every step. Four reasons labs reorder from Jupyter Labs."
         />
 
-        <div className="m-rail mt-6 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div ref={rail} className="m-rail mt-6 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((p, i) => (
             <Card
               key={p.t}
@@ -81,6 +84,9 @@ export default function WhyChoose() {
             />
           ))}
         </div>
+
+        {/* Phone only: track + arrows under the swipe row, as on the featured products. */}
+        <RailArrows target={rail} className="mt-6" />
       </div>
     </section>
   )

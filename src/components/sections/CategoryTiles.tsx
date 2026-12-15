@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom'
 import Heading from '../ui/Heading'
 import Reveal from '../ui/Reveal'
 import Img from '../ui/Img'
-import HeadingLink from '../ui/HeadingLink'
+import { useRef } from 'react'
+import CtaLink from '../ui/CtaLink'
+import RailArrows from '../ui/RailArrows'
 import { RESEARCH_AREAS } from '../../lib/content'
 
 /** Three is what fits the row without the tiles getting too narrow to read. */
@@ -26,16 +28,22 @@ const TILES = RESEARCH_AREAS.slice(0, 3)
  * research area sees one set of areas wherever they meet them.
  */
 export default function CategoryTiles() {
+  const rail = useRef<HTMLDivElement>(null)
   return (
     <section id="areas" className="section-pad relative bg-bg">
       <div className="container-x">
         <Heading
           eyebrow="Browse Jupyter Labs"
           title="Shop by research area."
-          action={<HeadingLink to="/products">Shop All</HeadingLink>}
+          className="max-sm:gap-0"
+          action={
+            <CtaLink to="/products" arrow className="max-sm:hidden">
+              Shop All
+            </CtaLink>
+          }
         />
 
-        <div className="m-rail mt-6 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={rail} className="m-rail mt-6 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map((a, i) => (
             <Reveal key={a.name} delay={i * 0.06} className="h-full">
               <Link to={a.href} className="group flex h-full flex-col focus-visible:outline-offset-4">
@@ -77,6 +85,23 @@ export default function CategoryTiles() {
             </Reveal>
           ))}
         </div>
+
+        {/* Phone only: one row under the tiles — Shop All on the left, the
+            swipe arrows on the right — instead of a chip under the title and
+            a separate arrow row. */}
+        <RailArrows
+          target={rail}
+          className="mt-5"
+          leading={
+            <Link
+              to="/products"
+              className="inline-flex h-11 items-center gap-2 border border-line-strong px-5 text-[16px] leading-none text-ink transition-colors duration-200 hover:border-ink"
+            >
+              Shop All
+              <span aria-hidden="true">→</span>
+            </Link>
+          }
+        />
       </div>
     </section>
   )
