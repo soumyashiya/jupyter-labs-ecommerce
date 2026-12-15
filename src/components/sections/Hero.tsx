@@ -138,8 +138,8 @@ export default function Hero() {
 
             <Reveal delay={0.3}>
               <div className="mt-6 tall-phone:mt-8 sm:mt-8">
-                <CtaLink to="/products" variant="solid-light" arrow className="max-sm:w-full max-sm:!rounded-[8px] max-sm:!bg-[linear-gradient(90deg,#ff3d7f_0%,#a04bd6_55%,#6a4cf0_100%)] max-sm:!font-medium max-sm:[&>span:last-child]:before:absolute max-sm:[&>span:last-child]:before:left-0 max-sm:[&>span:last-child]:before:top-1/2 max-sm:[&>span:last-child]:before:h-5 max-sm:[&>span:last-child]:before:w-px max-sm:[&>span:last-child]:before:-translate-y-1/2 max-sm:[&>span:last-child]:before:bg-white/40 max-sm:[&>span:last-child]:before:content-[''] [&_path]:[stroke-width:1.8] [&_svg]:h-[22px] [&_svg]:w-[22px] wide:h-14 wide:pr-14 wide:[&>span:first-child]:pl-9 wide:[&>span:last-child]:w-14">
-                  Shop peptides now
+                <CtaLink to="/products" variant="solid-light" arrow className="max-sm:!h-[52px] max-sm:min-w-[15rem] max-sm:!pr-12 max-sm:!rounded-[12px] max-sm:!bg-[linear-gradient(90deg,#ff3d8a_0%,#c040c8_50%,#7a4cf0_100%)] max-sm:!text-[16px] max-sm:!font-semibold max-sm:!tracking-[0.005em] max-sm:!normal-case max-sm:[&>span:not(:last-child)]:!pl-7 max-sm:[&>span:not(:last-child)]:!pr-2 max-sm:[&>span:last-child]:!w-12 max-sm:[&_svg]:-rotate-45 max-sm:[&_svg]:!h-[18px] max-sm:[&_svg]:!w-[18px] [&_path]:[stroke-width:1.8] [&_svg]:h-[22px] [&_svg]:w-[22px] wide:h-14 wide:pr-14 wide:[&>span:first-child]:pl-9 wide:[&>span:last-child]:w-14">
+                  Shop Peptides Now
                 </CtaLink>
               </div>
             </Reveal>
