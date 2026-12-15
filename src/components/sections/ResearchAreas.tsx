@@ -172,7 +172,7 @@ export default function ResearchAreas({ variant = 'page' }: Props = {}) {
   return (
     <section
       id="research"
-      className={`relative bg-bg ${isPage ? 'pb-[clamp(3.5rem,1.9rem+5vw,7.5rem)]' : 'section-pad'}`}
+      className={`relative bg-bg ${isPage ? 'pb-[clamp(3.5rem,2.5rem+2vw,4.5rem)]' : 'section-pad'}`}
     >
       <div className="container-x">
         <Heading

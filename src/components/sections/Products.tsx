@@ -1,6 +1,6 @@
 import Heading from '../ui/Heading'
 import Reveal from '../ui/Reveal'
-import CtaLink from '../ui/CtaLink'
+import HeadingLink from '../ui/HeadingLink'
 import Rail from '../ui/Rail'
 import ProductCard from '../ui/ProductCard'
 import { PRODUCTS } from '../../lib/content'
@@ -25,11 +25,7 @@ export default function Products() {
         <Heading
           eyebrow="Featured Compounds"
           title={'Shop the Jupyter Labs catalogue.'}
-          action={
-            <CtaLink to="/products" arrow>
-              Shop All
-            </CtaLink>
-          }
+          action={<HeadingLink to="/products">Shop All</HeadingLink>}
         />
 
         <Reveal delay={0.3} className="max-sm:hidden">

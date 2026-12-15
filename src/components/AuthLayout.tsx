@@ -223,7 +223,7 @@ export function PasswordField({
         <button
           type="button"
           onClick={() => setShow((s) => !s)}
-          className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center text-muted transition-colors hover:text-ink focus-visible:text-ink"
+          className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 max-sm:right-0.5 max-sm:h-11 max-sm:w-11 place-items-center text-muted transition-colors hover:text-ink focus-visible:text-ink"
           aria-label={show ? 'Hide password' : 'Show password'}
           aria-pressed={show}
           tabIndex={-1}

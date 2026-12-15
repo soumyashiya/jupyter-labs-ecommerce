@@ -142,7 +142,7 @@ export default function Wholesale() {
       <Navbar />
       <main id="main-content" className="relative z-10 bg-bg pt-28 sm:pt-32 lg:pt-36">
         {/* ───── HERO + ENQUIRY FORM ───── */}
-        <section className="container-x pb-12 sm:pb-20 lg:pb-28">
+        <section className="container-x pb-12 sm:pb-20 lg:pb-16">
           <div className="flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-ink" />
             <p className="eyebrow">Wholesale</p>

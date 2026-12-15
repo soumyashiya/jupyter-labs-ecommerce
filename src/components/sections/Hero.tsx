@@ -70,7 +70,7 @@ export default function Hero() {
              tablets it is 16:10. Framed at ~73% so face, pen and carton are all in shot (and
              the man in the background mostly out of it), then
              fades into ink where the copy begins. */
-          className="relative mt-[108px] aspect-[4/3] max-h-[calc(100svh-108px-22rem)] min-h-[12rem] w-full flex-none object-cover object-[72%_center] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] sm:aspect-[16/10] sm:max-h-none sm:min-h-0 sm:flex-none sm:basis-auto sm:object-[72%_40%] wide:absolute wide:inset-0 wide:-z-10 wide:mt-0 wide:aspect-auto wide:h-full wide:object-center wide:[mask-image:none] [@media(min-width:640px)_and_(max-width:1023px)_and_(orientation:landscape)]:object-[20%_center]"
+          className="relative mt-[108px] aspect-[4/3] max-h-[calc(100svh-108px-22rem)] min-h-[9rem] w-full flex-none object-cover object-[72%_center] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] sm:aspect-[16/10] sm:max-h-none sm:min-h-0 sm:flex-none sm:basis-auto sm:object-[72%_40%] wide:absolute wide:inset-0 wide:-z-10 wide:mt-0 wide:aspect-auto wide:h-full wide:object-center wide:[mask-image:none] [@media(min-width:640px)_and_(max-width:1023px)_and_(orientation:landscape)]:object-[20%_center]"
         />
 
         {/* Legibility scrims — desktop only; below lg the copy sits on plain

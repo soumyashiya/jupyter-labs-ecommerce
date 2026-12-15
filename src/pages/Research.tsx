@@ -393,7 +393,7 @@ export default function Research() {
               {'How a batch earns\nits lot number.'}
             </SplitReveal>
 
-            <div className="m-rail mt-6 grid gap-px overflow-hidden rounded-[var(--radius-xl2)] border-line max-sm:bg-transparent sm:mt-12 sm:border sm:bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+            <div className="m-rail mt-6 grid gap-px overflow-hidden rounded-[var(--radius-xl2)] border-line max-sm:bg-transparent sm:mt-12 sm:border sm:bg-line sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
               {PROCESS.map((p, i) => (
                 <Reveal key={p.n} delay={i * 0.08} className="h-full">
                   <div className="group h-full bg-bg p-5 transition-colors duration-700 hover:bg-section max-sm:border max-sm:border-line sm:p-7 lg:p-8">
@@ -454,7 +454,7 @@ export default function Research() {
         <section className="section-pad bg-bg">
           <div className="container-x">
             <Reveal>
-              <div className="grain relative overflow-hidden rounded-[var(--radius-xl2)] bg-ink px-6 py-10 text-center sm:px-8 sm:py-14 lg:px-16 lg:py-20 uppercase">
+              <div className="grain relative overflow-hidden rounded-[var(--radius-xl2)] bg-ink px-6 py-10 text-center sm:px-8 sm:py-14 lg:px-16 lg:py-16 uppercase">
                 {/* Teal bloom, offset rather than centred so the panel does not
                     read as a flat rectangle. */}
                 <span

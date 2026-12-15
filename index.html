@@ -4,7 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
+    <!-- No theme-color on purpose. A fixed one paints mobile browser chrome a
+         single colour for the whole page, and iOS Safari's chrome sits at the
+         BOTTOM of the screen — so `#ffffff` here rendered as a white band
+         directly under the pink footer once you scrolled to the end of any
+         page. With the meta absent, Safari samples the page itself at each
+         edge instead, so the bar picks up the footer's pink at the bottom of
+         the page and the white navbar everywhere above it. There is no web
+         app manifest in this project, so nothing else depended on it. -->
 
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <title>HPLC-Verified Research Peptides | Jupyter Labs</title>

@@ -52,8 +52,15 @@ export default function ProductDetail() {
 
   useEffect(() => {
     if (!coaOpen && !introOpen) return
+    // Lock the page behind the dialog. body alone is not enough here: Lenis
+    // drives the scroll on <html>, so it is paused too, the same way the
+    // navbar menu and the welcome modal lock it.
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis
+    lenis?.stop()
     const previous = document.body.style.overflow
+    const previousHtml = document.documentElement.style.overflow
     document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       if (coaOpen) setCoaOpen(false)
@@ -61,6 +68,8 @@ export default function ProductDetail() {
     }
     window.addEventListener('keydown', onKey)
     return () => {
+      lenis?.start()
+      document.documentElement.style.overflow = previousHtml
       document.body.style.overflow = previous
       window.removeEventListener('keydown', onKey)
     }
@@ -136,20 +145,20 @@ export default function ProductDetail() {
       <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
         <div className="container-x">
           <nav className="mb-3 flex min-w-0 items-center gap-2 text-xs uppercase text-muted sm:mb-8">
-            <Link to="/" className="hover:text-ink">Home</Link>
+            <Link to="/" className="hover:text-ink max-sm:-my-3 max-sm:inline-block max-sm:py-3">Home</Link>
             <span>/</span>
-            <Link to="/#products" className="hover:text-ink">Shop</Link>
+            <Link to="/#products" className="hover:text-ink max-sm:-my-3 max-sm:inline-block max-sm:py-3">Shop</Link>
             <span>/</span>
             <span className="truncate text-ink">{product.name}</span>
           </nav>
 
-          <div className="grid items-start gap-5 sm:gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div className="grid items-start gap-4 sm:gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             {/* Sticky Gallery */}
             <div className="flex flex-col gap-0 lg:sticky lg:top-28 lg:self-start">
               {/* A tinted panel rather than raw page white: some gallery shots
                   are cut out on transparency, and on white they have no edge
                   at all. */}
-              <div className="relative -mx-5 aspect-[5/4] overflow-hidden bg-section min-[480px]:-mx-6 sm:mx-0 sm:aspect-square sm:w-full rounded-[var(--radius-xl2)] sm:border sm:border-line">
+              <div className="relative -mx-5 aspect-[4/3] overflow-hidden bg-section min-[480px]:-mx-6 sm:mx-0 sm:aspect-square sm:w-full rounded-[var(--radius-xl2)] sm:border sm:border-line">
                 <img
                   src={product.gallery[active]}
                   alt={product.name}
@@ -161,11 +170,11 @@ export default function ProductDetail() {
                      does the right thing for every shot in the gallery. */
                   className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 [filter:drop-shadow(0_18px_26px_rgba(24,24,24,0.22))]"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-bg/95 px-3 py-1 text-[0.65rem] uppercase text-ink">
+                <span className="absolute left-4 top-4 rounded-full bg-bg/95 px-3 py-1 text-[0.65rem] uppercase max-sm:text-[11.5px] text-ink">
                   {product.category}
                 </span>
               </div>
-              <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto sm:-mt-20 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible">
+              <div className="no-scrollbar mt-2.5 flex gap-2 overflow-x-auto sm:-mt-20 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible">
                 {product.gallery.map((src, i) => (
                   <button
                     key={src}
@@ -175,7 +184,7 @@ export default function ProductDetail() {
                        they need their own ground to read against it: an opaque
                        tile, a hairline, and a shadow that lifts them off the
                        photograph behind. */
-                    className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border bg-bg transition-all sm:h-24 sm:shadow-[0_10px_22px_-8px_rgba(24,24,24,0.35)] sm:w-24 lg:h-28 lg:w-28 ${
+                    className={`relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border bg-bg transition-all sm:h-24 sm:shadow-[0_10px_22px_-8px_rgba(24,24,24,0.35)] sm:w-24 lg:h-28 lg:w-28 ${
                       active === i
                         ? 'border-ink sm:ring-2 sm:ring-ink sm:ring-offset-2 sm:ring-offset-bg'
                         : 'border-line opacity-80 hover:-translate-y-0.5 hover:opacity-100 hover:shadow-[0_14px_28px_-8px_rgba(24,24,24,0.4)]'
@@ -195,7 +204,7 @@ export default function ProductDetail() {
                   are unchanged, so the existing size/weight/tracking and
                   responsive behaviour are untouched and longer strings simply
                   wrap. Falls back to the product name when no sheet H1 exists. */}
-              <h1 className="font-display text-4xl text-ink max-sm:text-[26px] max-sm:leading-[1.15] sm:mt-3 lg:text-5xl">{product.seo?.h1 ?? product.name}</h1>
+              <h1 className="font-display text-4xl text-ink max-sm:text-[23px] max-sm:leading-[1.15] max-sm:text-balance sm:mt-3 lg:text-5xl">{product.seo?.h1 ?? product.name}</h1>
               <p className="mt-2 font-display text-2xl text-ink sm:mt-4 sm:text-3xl">{formatPrice(product.price, product.currency)}</p>
 
               <p className={`mt-4 text-sm leading-relaxed text-muted sm:mt-6 ${descOpen ? '' : 'max-sm:line-clamp-4'}`}>
@@ -205,7 +214,7 @@ export default function ProductDetail() {
                 type="button"
                 onClick={() => setDescOpen((o) => !o)}
                 aria-expanded={descOpen}
-                className="mt-1 block text-xs uppercase text-ink underline underline-offset-4 sm:hidden"
+                className="mt-1 block py-2.5 text-xs uppercase text-ink underline underline-offset-4 sm:hidden"
               >
                 {descOpen ? 'Show less' : 'Read more'}
               </button>
@@ -231,7 +240,7 @@ export default function ProductDetail() {
                 <button
                   type="button"
                   onClick={() => setCoaOpen(true)}
-                  className="mt-4 inline-flex items-center gap-2 text-left text-sm font-medium text-ink hover:text-accent"
+                  className="mt-4 inline-flex items-center gap-2 text-left text-sm font-medium text-ink hover:text-accent max-sm:mt-2 max-sm:min-h-11"
                 >
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" />
@@ -263,7 +272,7 @@ export default function ProductDetail() {
                       ['Sequence', product.coa.sequence],
                     ].map(([label, value]) => (
                       <div key={label} className="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt className="shrink-0 text-[0.65rem] uppercase text-muted">{label}</dt>
+                        <dt className="shrink-0 text-[0.65rem] uppercase text-muted max-sm:text-[11.5px]">{label}</dt>
                         <dd className="min-w-0 break-words text-right text-[13px] text-ink">{value}</dd>
                       </div>
                     ))}
@@ -314,7 +323,7 @@ export default function ProductDetail() {
                       key={t}
                       type="button"
                       onClick={() => setTab(t)}
-                      className={`flex-1 whitespace-nowrap rounded-full px-4 py-2 max-[359px]:whitespace-normal max-[359px]:px-2 max-[359px]:leading-tight text-[0.76rem] uppercase transition-all ${
+                      className={`flex-1 whitespace-nowrap rounded-full px-4 py-2 max-sm:min-h-11 max-[359px]:whitespace-normal max-[359px]:px-2 max-[359px]:leading-tight text-[0.76rem] uppercase transition-all ${
                         tab === t ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
                       }`}
                     >
@@ -398,7 +407,7 @@ export default function ProductDetail() {
                 <h2 className="font-display text-2xl text-ink lg:text-3xl">Continue Your Research</h2>
                 <p className="mt-2 text-sm text-muted max-sm:hidden">Handpicked research kits that pair well with {product.name}.</p>
               </div>
-              <Link to="/#products" className="text-sm text-ink hover:text-accent">View all →</Link>
+              <Link to="/#products" className="text-sm text-ink hover:text-accent max-sm:py-3">View all →</Link>
             </div>
             {/* m-rail: a swipe row on a phone; the grid is untouched from sm up. */}
             <div className="m-rail mt-5 grid gap-6 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -412,7 +421,7 @@ export default function ProductDetail() {
                     <img src={p.image} alt={p.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   </div>
                   <div className="p-5">
-                    <p className="text-[0.65rem] uppercase text-muted">Compound</p>
+                    <p className="text-[0.65rem] uppercase text-muted max-sm:text-[11.5px]">Compound</p>
                     <h3 className="mt-2 font-display text-lg text-ink">{p.name}</h3>
                     <p className="mt-2 text-sm text-ink">{formatPrice(p.price, p.currency)}</p>
                   </div>
@@ -423,7 +432,7 @@ export default function ProductDetail() {
 
           {/* Product-footer compliance band */}
           <section className="mt-10 rounded-[var(--radius-xl2)] border border-line bg-section p-5 text-center sm:mt-14 sm:p-6 lg:p-8">
-            <p className="text-[0.65rem] uppercase text-ink">Compliance Notice</p>
+            <p className="text-[0.65rem] uppercase max-sm:text-[11.5px] text-ink">Compliance Notice</p>
             <p className="mx-auto mt-3 max-w-3xl text-xs leading-relaxed text-muted">
               <span className="font-medium text-ink">FOR RESEARCH PURPOSES ONLY.</span> Not intended for human or veterinary
               use. Not intended to diagnose, treat, cure, or prevent any disease. Products are supplied strictly for laboratory
@@ -486,18 +495,18 @@ export default function ProductDetail() {
             {/* Rail — the verdict, oversized */}
             <div className="relative flex flex-col justify-between gap-4 bg-[linear-gradient(170deg,#1f1f1f_0%,#141414_100%)] px-6 py-5 text-bg sm:gap-10 sm:px-7 sm:py-9">
               <div>
-                <p className="text-[0.6rem] uppercase tracking-[0.2em] text-bg/50">Janoshik</p>
-                <p className="mt-1.5 text-[0.6rem] uppercase tracking-[0.2em] text-bg/50">Third-Party Verified</p>
+                <p className="text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/50">Janoshik</p>
+                <p className="mt-1.5 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/50">Third-Party Verified</p>
               </div>
               <div>
                 <p className="font-display text-3xl leading-none tracking-[-0.015em] tabular-nums text-bg sm:text-4xl">
                   {product.coa.purity}
                 </p>
                 <div aria-hidden className="mt-4 h-px w-10 bg-accent sm:mt-5" />
-                <p className="mt-4 text-[0.6rem] uppercase tracking-[0.2em] text-bg/50">Assayed Purity</p>
+                <p className="mt-4 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/50">Assayed Purity</p>
               </div>
               <div className="hidden sm:block">
-                <p className="text-[0.6rem] uppercase tracking-[0.2em] text-bg/50">Batch</p>
+                <p className="text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/50">Batch</p>
                 <p className="mt-2 text-sm tabular-nums text-bg/90">{product.coa.batch}</p>
               </div>
             </div>
@@ -506,13 +515,13 @@ export default function ProductDetail() {
             <div className="flex min-h-0 flex-col">
               <div className="flex items-start justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] uppercase tracking-[0.2em] text-muted">Specimen</p>
+                  <p className="text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-muted">Specimen</p>
                   <h2 className="mt-2 font-display text-xl text-ink">{product.name}</h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIntroOpen(false)}
-                  className="-mr-2 -mt-2 grid h-10 w-10 shrink-0 place-items-center text-muted transition-colors duration-300 hover:text-ink"
+                  className="-mr-2 -mt-2 grid h-10 w-10 shrink-0 place-items-center text-muted transition-colors duration-300 hover:text-ink max-sm:h-11 max-sm:w-11"
                   aria-label="Close"
                 >
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -532,9 +541,9 @@ export default function ProductDetail() {
                     { label: 'Verified Content', value: product.coa.totalContent },
                   ].map((row) => (
                     <div key={row.label} className="flex items-baseline gap-4">
-                      <dt className="shrink-0 text-[0.6rem] uppercase tracking-[0.2em] text-muted">{row.label}</dt>
+                      <dt className="shrink-0 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-muted">{row.label}</dt>
                       <span aria-hidden className="mb-[0.3rem] flex-1 border-b border-line-strong" />
-                      <dd className="shrink-0 text-sm tabular-nums text-ink">{row.value}</dd>
+                      <dd className="shrink-0 text-sm tabular-nums text-ink max-sm:min-w-0 max-sm:shrink max-sm:text-right">{row.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -552,7 +561,7 @@ export default function ProductDetail() {
                     setIntroOpen(false)
                     setCoaOpen(true)
                   }}
-                  className="group/cta flex shrink-0 items-center justify-between gap-4 bg-ink px-6 py-4 sm:px-8 sm:py-5 text-[0.6rem] uppercase tracking-[0.2em] text-bg transition-colors duration-500 hover:bg-accent"
+                  className="group/cta flex shrink-0 items-center justify-between gap-4 bg-ink px-6 py-4 sm:px-8 sm:py-5 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg transition-colors duration-500 hover:bg-accent"
                 >
                   Open Full Janoshik Report
                   <span
@@ -563,7 +572,7 @@ export default function ProductDetail() {
                   </span>
                 </button>
               ) : (
-                <p className="shrink-0 border-t border-line px-8 py-5 text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+                <p className="shrink-0 border-t border-line px-8 py-5 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-muted">
                   A batch-specific COA ships with every order
                 </p>
               )}
@@ -598,11 +607,11 @@ export default function ProductDetail() {
             {/* Toolbar */}
             <div className="flex shrink-0 items-stretch justify-between gap-4 bg-[linear-gradient(180deg,#1f1f1f,#191919)] pl-6 text-bg sm:pl-8">
             <div className="flex min-w-0 items-center gap-5">
-              <p className="shrink-0 text-[0.6rem] uppercase tracking-[0.2em] text-bg/50">
+              <p className="shrink-0 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/50">
                 Janoshik Analytical
               </p>
               <span aria-hidden className="hidden h-3 w-px bg-bg/20 sm:block" />
-              <p className="hidden truncate text-[0.6rem] uppercase tracking-[0.2em] text-bg/90 sm:block">
+              <p className="hidden truncate text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/90 sm:block">
                 COA · Batch {product.coa.batch}
               </p>
             </div>
@@ -611,7 +620,7 @@ export default function ProductDetail() {
                 href={product.coa.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/verify hidden items-center gap-3 border-l border-bg/15 px-7 text-[0.6rem] uppercase tracking-[0.2em] text-bg/90 transition-colors duration-500 hover:bg-accent hover:text-bg sm:inline-flex"
+                className="group/verify hidden items-center gap-3 border-l border-bg/15 px-7 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/90 transition-colors duration-500 hover:bg-accent hover:text-bg sm:inline-flex"
               >
                 Verify on Janoshik
                 <span
@@ -638,7 +647,7 @@ export default function ProductDetail() {
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:grid lg:grid-cols-[21rem_1fr] lg:overflow-hidden">
             {/* Data rail — the record lives beside the document, not above it */}
             <aside className="shrink-0 bg-[linear-gradient(170deg,#1f1f1f_0%,#141414_100%)] px-7 py-10 text-bg sm:px-9 lg:h-full lg:overflow-y-auto">
-              <p className="text-[0.6rem] uppercase tracking-[0.2em] text-bg/50">Specimen</p>
+              <p className="text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/50">Specimen</p>
               <h2 className="mt-2 font-display text-2xl text-bg">{product.name}</h2>
 
               {/* The headline figure */}
@@ -647,7 +656,7 @@ export default function ProductDetail() {
                   {product.coa.purity}
                 </p>
                 <div aria-hidden className="mt-4 h-px w-10 bg-accent sm:mt-5" />
-                <p className="mt-4 text-[0.6rem] uppercase tracking-[0.2em] text-bg/50">Assayed Purity</p>
+                <p className="mt-4 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/50">Assayed Purity</p>
               </div>
 
               <dl className="mt-9 flex flex-col gap-3.5 border-t border-bg/12 pt-7">
@@ -661,9 +670,9 @@ export default function ProductDetail() {
                   { label: 'Verified Content', value: product.coa.totalContent },
                 ].map((row) => (
                   <div key={row.label} className="flex items-baseline gap-4">
-                    <dt className="shrink-0 text-[0.6rem] uppercase tracking-[0.2em] text-bg/50">{row.label}</dt>
+                    <dt className="shrink-0 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg/50">{row.label}</dt>
                     <span aria-hidden className="mb-[0.3rem] flex-1 border-b border-bg/12" />
-                    <dd className="shrink-0 text-sm tabular-nums text-bg/90">{row.value}</dd>
+                    <dd className="shrink-0 text-sm tabular-nums text-bg/90 max-sm:min-w-0 max-sm:shrink max-sm:text-right">{row.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -677,7 +686,7 @@ export default function ProductDetail() {
                 href={product.coa.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 flex items-center justify-between gap-4 border border-bg/25 px-5 py-3.5 text-[0.6rem] uppercase tracking-[0.2em] text-bg transition-colors duration-500 hover:bg-bg hover:text-ink sm:hidden"
+                className="mt-8 flex items-center justify-between gap-4 border border-bg/25 px-5 py-3.5 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg transition-colors duration-500 hover:bg-bg hover:text-ink sm:hidden"
               >
                 Verify on Janoshik
                 <span aria-hidden>→</span>
@@ -686,7 +695,7 @@ export default function ProductDetail() {
 
             {/* Document canvas — the report sits on a surface, like paper on a desk */}
             <div className="min-h-0 flex-1 bg-bg-deep px-5 py-9 sm:px-12 lg:h-full lg:overflow-y-auto lg:py-14">
-              <p className="mx-auto mb-5 w-full max-w-3xl text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+              <p className="mx-auto mb-5 w-full max-w-3xl text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-muted">
                 Exhibit A · Full Janoshik Report
               </p>
               {/* Intrinsic size is declared so the sheet reserves its box and
@@ -706,7 +715,7 @@ export default function ProductDetail() {
                 Array.isArray(product.coa.sampleImages) &&
                 product.coa.sampleImages.length > 0 && (
                   <div className="mx-auto mt-14 w-full max-w-3xl border-t border-line-strong pt-8">
-                    <p className="text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+                    <p className="text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-muted">
                       Exhibit B · Sample as received · Batch {product.coa.batch}
                     </p>
                     <div className="mt-5 flex flex-col gap-7">
@@ -735,7 +744,7 @@ export default function ProductDetail() {
             </div>
           </div>
             <div className="flex shrink-0 items-center justify-between gap-4 border-t border-line px-8 py-4">
-              <span className="text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+              <span className="text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-muted">
                 Issued by Janoshik Analytical<span className="hidden sm:inline"> · Document is batch-specific</span>
               </span>
             </div>

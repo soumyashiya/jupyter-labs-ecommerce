@@ -106,7 +106,7 @@ export default function AboutUs() {
                posters and the dog behind the copy and leaves the subject out
                to the right of it. Below lg the band stacks, and 70% simply
                keeps her in the plate. */
-            className="aspect-[4/3] w-full object-cover object-[70%_center] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full lg:object-left"
+            className="aspect-[4/3] w-full object-cover object-[70%_center] max-sm:aspect-[16/11] max-sm:[mask-image:linear-gradient(to_bottom,black_75%,transparent)] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full lg:object-left"
           />
           <div
             aria-hidden="true"
@@ -116,7 +116,7 @@ export default function AboutUs() {
           {/* `w-full`: container-x centres itself with auto margins, and as a
               flex item it would otherwise shrink to its content and float to
               the middle of the band instead of starting on the page gutter. */}
-          <div className="container-x w-full py-12 lg:py-20">
+          <div className="container-x w-full py-12 max-sm:-mt-4 max-sm:pb-8 max-sm:pt-0 lg:py-20">
             <div className="max-w-xl">
               <Reveal>
                 <p className="eyebrow !text-white/75">About Jupyter Labs</p>
@@ -127,7 +127,7 @@ export default function AboutUs() {
                   is the number this site can actually stand behind. Same row,
                   same position, same job. */}
               <Reveal delay={0.04}>
-                <div className="mt-5 flex items-center gap-2.5">
+                <div className="mt-5 flex items-center gap-2.5 max-sm:mt-3">
                   <div className="flex">
                     {[1, 2, 3].map((n) => (
                       <img
@@ -156,15 +156,15 @@ export default function AboutUs() {
               </SplitReveal>
 
               <Reveal delay={0.18}>
-                <p className="mt-4 max-w-md text-[16px] leading-[1.45] text-white/85 text-pretty">
+                <p className="mt-4 max-w-md text-[16px] leading-[1.45] text-white/85 text-pretty max-sm:mt-3 max-sm:text-[15px]">
                   Built by scientists. Driven by transparency. Every compound we supply is documented
                   to the lot and specified in milligrams.
                 </p>
               </Reveal>
 
               <Reveal delay={0.26}>
-                <div className="mt-8">
-                  <CtaLink to="/products" variant="solid-light" arrow>
+                <div className="mt-8 max-sm:mt-6">
+                  <CtaLink to="/products" variant="solid-light" arrow className="max-sm:w-full">
                     Explore the catalogue
                   </CtaLink>
                 </div>
@@ -264,7 +264,7 @@ export default function AboutUs() {
             inside it rather than in its own strip below, which was adding a
             full band of empty space for one line of small print. */}
         <section className="bg-ink text-white">
-          <div className="container-x py-16 lg:py-24">
+          <div className="container-x py-16 lg:py-16">
             <div className="max-w-2xl">
               <SplitReveal as="h2" className="type-section-xl font-display uppercase text-white">
                 {'Science first.\nDocumentation always.'}

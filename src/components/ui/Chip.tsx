@@ -44,7 +44,7 @@ export default function Chip({
       aria-controls={tab ? controls : undefined}
       aria-pressed={!tab && onClick ? active : undefined}
       className={[
-        'inline-flex h-[38px] shrink-0 items-center justify-center whitespace-nowrap px-5',
+        'inline-flex h-[38px] max-sm:h-11 shrink-0 items-center justify-center whitespace-nowrap px-5',
         'text-[16px] leading-none',
         'transition-colors duration-200 ease-[cubic-bezier(0.165,0.84,0.44,1)]',
         active

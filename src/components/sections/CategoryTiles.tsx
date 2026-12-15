@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Heading from '../ui/Heading'
 import Reveal from '../ui/Reveal'
 import Img from '../ui/Img'
-import CtaLink from '../ui/CtaLink'
+import HeadingLink from '../ui/HeadingLink'
 import { RESEARCH_AREAS } from '../../lib/content'
 
 /** Three is what fits the row without the tiles getting too narrow to read. */
@@ -32,11 +32,7 @@ export default function CategoryTiles() {
         <Heading
           eyebrow="Browse Jupyter Labs"
           title="Shop by research area."
-          action={
-            <CtaLink to="/products" arrow>
-              Shop All
-            </CtaLink>
-          }
+          action={<HeadingLink to="/products">Shop All</HeadingLink>}
         />
 
         <div className="m-rail mt-6 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">

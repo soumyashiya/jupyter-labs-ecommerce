@@ -104,9 +104,17 @@ export default function Footer() {
     }
   }
 
+  // The safe-area padding below is on the <footer> rather than on the container
+  // inside it, so the gradient itself grows to fill the strip. The viewport meta
+  // opts into `viewport-fit=cover`, which runs the page under the iPhone home
+  // indicator — without it the last line of small print sat beneath the
+  // indicator and the footer's own box stopped short of the screen edge.
   return (
-    <footer id="contact" className="grad-footer relative text-white">
-      <div className="container-x pb-8 pt-10 sm:pb-10 sm:pt-14 lg:pb-12 lg:pt-20">
+    <footer
+      id="contact"
+      className="grad-footer relative text-white pb-[env(safe-area-inset-bottom)]"
+    >
+      <div className="container-x pb-8 pt-10 sm:pb-10 sm:pt-14 lg:pb-12 lg:pt-14">
         {/* No row gap below lg. The link columns are accordions there, and each
             already carries its own bottom rule — a 48px gap between collapsed
             rows leaves the footer looking like four stranded headings. The
@@ -221,7 +229,7 @@ export default function Footer() {
                 <ul
                   className={`overflow-hidden lg:block lg:max-h-none lg:opacity-100 ${
                     expanded ? 'max-h-[32rem] pb-4 opacity-100' : 'max-h-0 opacity-0 lg:pb-0'
-                  } space-y-2.5 transition-[max-height,opacity] duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)]`}
+                  } space-y-2.5 max-sm:-mt-2 max-sm:space-y-0 transition-[max-height,opacity] duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)]`}
                 >
                   {c.links.map((l) => (
                     <li key={l.label}>
@@ -234,12 +242,12 @@ export default function Footer() {
                               scrollToHash(l.to)
                             }
                           }}
-                          className="text-[16px] text-white/80"
+                          className="text-[16px] text-white/80 max-sm:inline-block max-sm:py-2.5"
                         >
                           <span className="link-sweep">{l.label}</span>
                         </a>
                       ) : (
-                        <Link to={l.to} className="text-[16px] text-white/80">
+                        <Link to={l.to} className="text-[16px] text-white/80 max-sm:inline-block max-sm:py-2.5">
                           <span className="link-sweep">{l.label}</span>
                         </Link>
                       )}
@@ -270,15 +278,15 @@ export default function Footer() {
               </>
             ) : (
               <>
-                <Link to="/signin">
+                <Link to="/signin" className="max-sm:py-2.5">
                   <span className="link-sweep">Sign in</span>
                 </Link>
-                <Link to="/register">
+                <Link to="/register" className="max-sm:py-2.5">
                   <span className="link-sweep">Create account</span>
                 </Link>
               </>
             )}
-            <Link to="/track">
+            <Link to="/track" className="max-sm:py-2.5">
               <span className="link-sweep">Track order</span>
             </Link>
           </div>

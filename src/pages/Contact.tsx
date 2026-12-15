@@ -43,9 +43,9 @@ function validate(values: typeof EMPTY): Errors {
 }
 
 const inputCls =
-  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink disabled:opacity-60'
+  'w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink disabled:opacity-60 max-sm:min-h-12 max-sm:border-line-strong max-sm:text-[16px]'
 const invalidCls = 'border-red-500/70 focus:border-red-500'
-const labelCls = 'block text-xs uppercase text-muted'
+const labelCls = 'block text-xs uppercase text-muted max-sm:text-[12.5px]'
 const linkCls = 'text-ink underline underline-offset-4 transition-colors hover:text-accent'
 
 export default function Contact() {
@@ -126,7 +126,7 @@ export default function Contact() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
+      <main id="main-content" className="relative z-10 bg-bg pt-[7.5rem] sm:pt-28 lg:pt-32">
         <div className="container-x pb-12 sm:pb-16">
           <Heading
             as="h1"
@@ -169,7 +169,7 @@ export default function Contact() {
                   </button>
                 </div>
               ) : (
-                <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-4 sm:gap-5">
+                <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-3.5 sm:gap-5">
                   <TextField
                     id={fieldId('name')}
                     errorId={errorId('name')}
@@ -184,7 +184,7 @@ export default function Contact() {
                     onBlur={() => onBlur('name')}
                   />
 
-                  <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+                  <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-5">
                     <TextField
                       id={fieldId('email')}
                       errorId={errorId('email')}
@@ -270,11 +270,11 @@ export default function Contact() {
                     </p>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-4 max-sm:mt-1 max-sm:gap-3">
                     <button
                       type="submit"
                       disabled={busy}
-                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-colors duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
+                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3 text-[16px] uppercase max-sm:h-12 max-sm:w-full text-bg transition-colors duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {busy && (
                         <span
@@ -284,7 +284,7 @@ export default function Contact() {
                       )}
                       {busy ? 'Sending…' : 'Send Message'}
                     </button>
-                    <p className="text-xs text-muted">
+                    <p className="text-xs text-muted max-sm:w-full max-sm:text-center">
                       <span className="text-ink">*</span> Required. We only use your details to reply.
                     </p>
                   </div>

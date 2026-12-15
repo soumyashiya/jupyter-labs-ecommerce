@@ -85,7 +85,7 @@ export default function SignIn() {
         <div className="-mt-1 text-right">
           <Link
             to="/forgot-password"
-            className="text-xs uppercase text-ink hover:text-accent"
+            className="text-xs uppercase text-ink hover:text-accent max-sm:-my-2 max-sm:inline-block max-sm:py-3"
           >
             Forgot password?
           </Link>

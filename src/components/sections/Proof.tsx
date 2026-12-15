@@ -54,7 +54,7 @@ export default function Proof() {
           photograph sets the height and the copy centres against it. Running
           it off the viewport edge instead — the first build here — makes the
           band a banner rather than a page. */}
-      <div className="container-x grid items-center gap-7 py-12 sm:gap-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.43fr)] lg:gap-14 lg:py-24">
+      <div className="container-x grid items-center gap-7 py-12 sm:gap-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.43fr)] lg:gap-14 lg:py-16">
           <div ref={ref}>
             <Reveal>
               <p className="eyebrow">Backed by analysis</p>

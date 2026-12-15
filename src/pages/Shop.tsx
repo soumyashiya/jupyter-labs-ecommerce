@@ -65,7 +65,7 @@ export default function Shop() {
                 <Link
                   to="/products"
                   aria-current={active ? undefined : 'page'}
-                  className={`inline-flex whitespace-nowrap px-4 py-2 text-[0.6rem] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                  className={`inline-flex whitespace-nowrap px-4 py-2 text-[0.6rem] uppercase tracking-[0.2em] transition-colors duration-300 max-sm:h-10 max-sm:items-center max-sm:text-[11.5px] max-sm:tracking-[0.12em] ${
                     active ? 'text-muted hover:text-ink' : 'bg-ink text-bg'
                   }`}
                 >
@@ -77,7 +77,7 @@ export default function Shop() {
                   <Link
                     to={`/products?area=${f.slug}`}
                     aria-current={active?.slug === f.slug ? 'page' : undefined}
-                    className={`inline-flex whitespace-nowrap px-4 py-2 text-[0.6rem] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                    className={`inline-flex whitespace-nowrap px-4 py-2 text-[0.6rem] uppercase tracking-[0.2em] transition-colors duration-300 max-sm:h-10 max-sm:items-center max-sm:text-[11.5px] max-sm:tracking-[0.12em] ${
                       active?.slug === f.slug ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -88,7 +88,7 @@ export default function Shop() {
             </ul>
           </nav>
 
-          <p aria-live="polite" className="mt-4 sm:mt-5 text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+          <p aria-live="polite" className="mt-4 sm:mt-5 text-[0.6rem] uppercase tracking-[0.2em] text-muted max-sm:text-[11.5px] max-sm:tracking-[0.12em]">
             {active
               ? `${products.length} ${products.length === 1 ? 'standard' : 'standards'} · ${active.name}`
               : `${products.length} standards · Full catalogue`}
@@ -107,14 +107,21 @@ export default function Shop() {
         {/* Compliance / trust strip */}
         <div className="border-t border-line bg-section">
           <h2 className="sr-only">Our quality standards</h2>
-          <div className="container-x py-10 sm:py-14">
-            {/* A swipe row on a phone (m-rail), the original grid from sm up. */}
-            <div className="m-rail grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="container-x py-10 sm:py-14 max-sm:py-8">
+            {/* Phone: a stacked list — number in its own column, hairline
+                between rows — so all four read at once instead of a swipe row
+                that cut the second one off mid-word. The original grid from sm up. */}
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 max-sm:gap-0 max-sm:divide-y max-sm:divide-line">
               {BENEFITS.map((b) => (
-                <div key={b.k}>
-                  <p className="text-[0.71rem] uppercase text-ink">{b.k}</p>
-                  <h3 className="mt-2 font-display text-lg text-ink">{b.t}</h3>
-                  <p className="mt-1.5 text-sm leading-[1.5] text-muted">{b.d}</p>
+                <div
+                  key={b.k}
+                  className="max-sm:grid max-sm:grid-cols-[2rem_1fr] max-sm:py-4 max-sm:first:pt-0 max-sm:last:pb-0"
+                >
+                  <p className="text-[0.71rem] uppercase text-ink max-sm:pt-[3px] max-sm:text-[12px] max-sm:text-muted">{b.k}</p>
+                  <div>
+                    <h3 className="mt-2 font-display text-lg text-ink max-sm:mt-0 max-sm:text-[17px] max-sm:leading-tight">{b.t}</h3>
+                    <p className="mt-1.5 text-sm leading-[1.5] text-muted max-sm:mt-1 max-sm:text-[13.5px] max-sm:leading-[1.45]">{b.d}</p>
+                  </div>
                 </div>
               ))}
             </div>
