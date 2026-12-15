@@ -3,6 +3,8 @@ import Footer from '../components/sections/Footer'
 import CredentialBand from '../components/sections/CredentialBand'
 import StoryBand from '../components/sections/StoryBand'
 import Testimonials from '../components/sections/Testimonials'
+import WhyChoose from '../components/sections/WhyChoose'
+import Science from '../components/sections/Science'
 import Products from '../components/sections/Products'
 import Faq from '../components/sections/Faq'
 import SplitReveal from '../components/ui/SplitReveal'
@@ -210,6 +212,11 @@ export default function AboutUs() {
             </div>
           </Reveal>
         </StoryBand>
+
+        {/* Moved here from the homepage: the four pillars and the
+            three-stage process. */}
+        <WhyChoose />
+        <Science />
 
         <Testimonials />
         <Products />

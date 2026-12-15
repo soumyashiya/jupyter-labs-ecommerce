@@ -124,7 +124,7 @@ export default function OrderTracking() {
             <button
               type="submit"
               disabled={loading}
-              className={`shrink-0 rounded-full bg-ink py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent disabled:opacity-70 ${
+              className={`btn-grad shrink-0 rounded-full bg-ink py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent disabled:opacity-70 ${
                 order && !loading ? 'px-5 sm:px-7' : 'px-7'
               }`}
             >

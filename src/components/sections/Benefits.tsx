@@ -30,7 +30,7 @@ export default function Benefits() {
   const [open, setOpen] = useState<string | null>(BENEFITS[0].k)
 
   return (
-    <section id="benefits" className="section-pad relative bg-bg">
+    <section id="benefits" className="sec-lav section-pad relative bg-bg">
       <div className="container-x">
         <Heading
           eyebrow="The Jupyter Labs Standard"

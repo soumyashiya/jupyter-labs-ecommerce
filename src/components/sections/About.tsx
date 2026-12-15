@@ -76,7 +76,7 @@ export default function About() {
                   className="group inline-flex items-center gap-3 rounded-full border border-ink/15 px-5 py-2.5 text-sm text-ink transition-all hover:border-ink hover:text-ink"
                 >
                   Read the methodology
-                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                  <span className="arrow-grad transition-transform group-hover:translate-x-1">→</span>
                 </a>
               </Magnetic>
             </Reveal>

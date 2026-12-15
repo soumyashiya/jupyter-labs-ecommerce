@@ -47,7 +47,7 @@ export default function Proof() {
   const { ref, inView } = useInView<HTMLDivElement>()
 
   return (
-    <section id="proof" className="bg-bg">
+    <section id="proof" className="sec-deep bg-bg">
       {/* Measured off the reference at 1440: a contained row, copy 547px on
           the page gutter, a 781×926 portrait photograph beside it stopping a
           gutter short of the right edge, and ~100px of air top and bottom. The
@@ -106,9 +106,10 @@ export default function Proof() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.56}>
+            {/* Desktop: beside the figures. Phones/tablets: under the photo. */}
+            <Reveal delay={0.56} className="max-lg:hidden">
               <div className="mt-6 sm:mt-8">
-                <CtaLink to="/products" arrow>
+                <CtaLink to="/products" variant="glass" arrow>
                   Shop the catalogue
                 </CtaLink>
               </div>
@@ -132,6 +133,12 @@ export default function Proof() {
               className="absolute inset-0 h-full w-full object-cover object-[50%_14%] sm:object-center"
             />
         </div>
+
+        <Reveal className="lg:hidden">
+          <CtaLink to="/products" variant="glass" arrow className="w-full sm:w-auto">
+            Shop the catalogue
+          </CtaLink>
+        </Reveal>
       </div>
     </section>
   )

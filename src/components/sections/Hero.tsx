@@ -48,7 +48,7 @@ const HERO_SIZES = '160vw'
  */
 export default function Hero() {
   return (
-    <section id="top" className="flex min-h-[94svh] flex-col bg-ink sm:h-auto sm:min-h-[100svh] wide:h-[100svh] wide:min-h-[560px]">
+    <section id="top" className="sec-hero flex min-h-[94svh] flex-col bg-ink sm:h-auto sm:min-h-[100svh] wide:h-[100svh] wide:min-h-[560px]">
       <div className="relative isolate flex flex-1 flex-col justify-between overflow-hidden sm:justify-normal wide:flex-row">
         <img
           src={HERO_IMG}
@@ -77,11 +77,11 @@ export default function Hero() {
             ink under the photograph. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/70 via-ink/30 to-transparent wide:block"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#1a1226]/75 via-[#1a1226]/30 to-transparent wide:block"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 hidden h-48 bg-gradient-to-b from-ink/40 to-transparent wide:block"
+          className="absolute inset-x-0 top-0 -z-10 hidden h-48 bg-gradient-to-b from-[#1a1226]/40 to-transparent wide:block"
         />
 
         {/* wide: top padding clears the fixed announcement bar + header. Below
@@ -104,7 +104,7 @@ export default function Hero() {
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="-ml-px h-5 w-5 object-cover first:ml-0"
+                      className="-ml-px h-5 w-5 object-cover first:ml-0 max-sm:-ml-1.5 max-sm:h-6 max-sm:w-6 max-sm:!rounded-full max-sm:ring-2 max-sm:ring-ink max-sm:first:ml-0"
                     />
                   ))}
                 </div>
@@ -120,7 +120,10 @@ export default function Hero() {
               immediate
               className="type-hero mt-3 tall-phone:mt-4 max-sm:text-[clamp(1.75rem,1.2rem+2.6vw,1.95rem)] font-display font-medium uppercase !leading-[1.05] text-white"
             >
-              Jupyter Labs. Peptides with the paperwork.
+              Jupyter Labs. Peptides with the{' '}
+              <span className="bg-[linear-gradient(90deg,#ff4f9a_0%,#a27bff_100%)] bg-clip-text text-transparent">
+                paperwork.
+              </span>
             </SplitReveal>
 
             {/* The one line that answers "what do I actually get?" before the
@@ -135,7 +138,7 @@ export default function Hero() {
 
             <Reveal delay={0.3}>
               <div className="mt-6 tall-phone:mt-8 sm:mt-8">
-                <CtaLink to="/products" variant="solid-light" arrow className="max-sm:w-full">
+                <CtaLink to="/products" variant="solid-light" arrow className="max-sm:w-full max-sm:!rounded-[8px] max-sm:!bg-[linear-gradient(90deg,#ff3d7f_0%,#a04bd6_55%,#6a4cf0_100%)] max-sm:!font-medium max-sm:[&>span:last-child]:before:absolute max-sm:[&>span:last-child]:before:left-0 max-sm:[&>span:last-child]:before:top-1/2 max-sm:[&>span:last-child]:before:h-5 max-sm:[&>span:last-child]:before:w-px max-sm:[&>span:last-child]:before:-translate-y-1/2 max-sm:[&>span:last-child]:before:bg-white/40 max-sm:[&>span:last-child]:before:content-[''] [&_path]:[stroke-width:1.8] [&_svg]:h-[22px] [&_svg]:w-[22px] wide:h-14 wide:pr-14 wide:[&>span:first-child]:pl-9 wide:[&>span:last-child]:w-14">
                   Shop peptides now
                 </CtaLink>
               </div>

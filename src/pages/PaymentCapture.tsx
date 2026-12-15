@@ -167,7 +167,7 @@ export default function PaymentCapture() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   to={`/track/${order.order_number}`}
-                  className="rounded-full bg-ink px-8 py-3.5 text-[16px] uppercase text-bg transition-all hover:bg-accent"
+                  className="btn-grad rounded-full bg-ink px-8 py-3.5 text-[16px] uppercase text-bg transition-all hover:bg-accent"
                 >
                   Track order
                 </Link>
@@ -414,7 +414,7 @@ export default function PaymentCapture() {
                 type="button"
                 onClick={submitScreenshot}
                 disabled={!file || uploadStatus === 'uploading'}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-sm font-medium text-bg max-sm:mt-4 max-sm:text-[15px] max-sm:uppercase transition-all hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
+                className="btn-grad mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-sm font-medium text-bg max-sm:mt-4 max-sm:text-[15px] max-sm:uppercase transition-all hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
               >
                 {uploadStatus === 'uploading' ? (
                   <>

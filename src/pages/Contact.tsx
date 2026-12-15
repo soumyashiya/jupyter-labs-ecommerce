@@ -274,7 +274,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={busy}
-                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3 text-[16px] uppercase max-sm:h-12 max-sm:w-full text-bg transition-colors duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
+                      className="btn-grad inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3 text-[16px] uppercase max-sm:h-12 max-sm:w-full text-bg transition-colors duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {busy && (
                         <span

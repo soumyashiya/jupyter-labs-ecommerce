@@ -116,7 +116,7 @@ export default function Rail({
               onClick={() => step(-1)}
               disabled={atStart}
               aria-label="Previous"
-              className="grid h-11 w-11 place-items-center bg-ink text-white transition-opacity duration-200 disabled:opacity-25"
+              className="grid h-11 w-11 place-items-center !rounded-[10px] bg-[linear-gradient(90deg,rgba(255,34,119,0.8)_0%,rgba(114,76,233,0.8)_100%)] text-white transition-opacity duration-200 disabled:opacity-25"
             >
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
@@ -127,7 +127,7 @@ export default function Rail({
               onClick={() => step(1)}
               disabled={atEnd}
               aria-label="Next"
-              className="ml-px grid h-11 w-11 place-items-center bg-ink text-white transition-opacity duration-200 disabled:opacity-25"
+              className="ml-1.5 grid h-11 w-11 place-items-center !rounded-[10px] bg-[linear-gradient(90deg,rgba(255,34,119,0.8)_0%,rgba(114,76,233,0.8)_100%)] text-white transition-opacity duration-200 disabled:opacity-25"
             >
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />

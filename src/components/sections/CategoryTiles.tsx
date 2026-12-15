@@ -30,7 +30,7 @@ const TILES = RESEARCH_AREAS.slice(0, 3)
 export default function CategoryTiles() {
   const rail = useRef<HTMLDivElement>(null)
   return (
-    <section id="areas" className="section-pad relative bg-bg">
+    <section id="areas" className="section-pad relative bg-bg lg:py-14">
       <div className="container-x">
         <Heading
           eyebrow="Browse Jupyter Labs"
@@ -60,15 +60,15 @@ export default function CategoryTiles() {
                 {/* The box's top border is the rule under the photograph, so the
                     tile reads as one object rather than a picture with a label
                     stuck beneath it. */}
-                <div className="flex grow border border-line">
-                  <div className="flex grow flex-col justify-center p-4 sm:p-5">
+                <div className="flex grow border border-line bg-white transition-[border-color,box-shadow] duration-300 group-hover:border-[#cdb8f6] group-hover:shadow-[0_16px_32px_-20px_rgba(114,76,233,0.45)]">
+                  <div className="flex grow flex-col justify-start p-4 sm:px-6 sm:py-5">
                     <h3 className="font-display text-[19px] uppercase leading-[1.2] text-ink sm:text-[22px]">{a.name}</h3>
                     <p className="mt-1.5 text-[14px] leading-[1.4] text-muted line-clamp-2 sm:line-clamp-none sm:text-[15px]">{a.desc}</p>
                   </div>
 
                   <div
                     aria-hidden="true"
-                    className="grid w-12 shrink-0 place-items-center border-l border-line text-ink"
+                    className="grid w-12 shrink-0 place-items-center border-l border-line text-ink transition-colors duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff2277_0%,#724ce9_100%)] group-hover:text-white"
                   >
                     <svg
                       width="18"
@@ -93,13 +93,9 @@ export default function CategoryTiles() {
           target={rail}
           className="mt-5"
           leading={
-            <Link
-              to="/products"
-              className="inline-flex h-11 items-center gap-2 border border-line-strong px-5 text-[16px] leading-none text-ink transition-colors duration-200 hover:border-ink"
-            >
+            <CtaLink to="/products" arrow>
               Shop All
-              <span aria-hidden="true">→</span>
-            </Link>
+            </CtaLink>
           }
         />
       </div>

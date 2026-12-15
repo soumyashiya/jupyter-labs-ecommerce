@@ -824,3 +824,107 @@ img[data-reveal='in'] {
     font-size: 16px;
   }
 }
+
+/* Primary button — bright pink → purple gradient, white label, soft glow,
+   softened 5px corners. Shared by the CTA component and the plain <button>s
+   (checkout, sign-in, forms…). Unlayered + !important so it wins over the
+   bg-ink/hover:bg-accent utilities those buttons already carry and over the
+   global zero-radius reset. */
+.btn-grad {
+  background-color: transparent !important;
+  background-image: linear-gradient(90deg, #ff1f6e 0%, #b131b8 55%, #7a3fe0 100%) !important;
+  color: #fff !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 9999px !important;
+  box-shadow: 0 6px 18px -8px rgba(255, 31, 110, 0.45);
+  transition: filter 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-grad:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.btn-round {
+  border-radius: 9999px !important;
+}
+/* Glass pill (CtaLink variant="white"): pale lavender body, purple rim,
+   soft inner highlight and a violet glow. */
+.btn-glass {
+  background-color: #fff !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #f7f2ff 100%) !important;
+  border: 1px solid rgb(255 255 255 / 0.95);
+  /* Soft white halo ring + deep, diffuse plum shadow + faint inner rim. */
+  box-shadow:
+    0 0 0 5px rgb(255 255 255 / 0.16),
+    0 18px 36px -16px rgb(36 8 72 / 0.6),
+    inset 0 -2px 0 rgb(130 70 217 / 0.1);
+  transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.35s;
+}
+.btn-glass:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 6px rgb(255 255 255 / 0.22),
+    0 24px 44px -16px rgb(36 8 72 / 0.7),
+    inset 0 -2px 0 rgb(130 70 217 / 0.1);
+}
+
+/* Text arrows (→) in links and chips: the brand pink → purple, so every arrow
+   on the site matches the gradient buttons instead of reading black or grey. */
+.arrow-grad {
+  display: inline-block;
+  background-image: linear-gradient(90deg, #ff1f6e 0%, #7a3fe0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* ── Section rhythm ──
+   The homepage alternates deep purple / white / soft lavender so no two plain
+   white sections sit together. Brand palette only: the deep purple is the
+   gradient's purple taken down to near-black, lit by faint pink and violet
+   glows; lavender is the same hue at a whisper.
+
+   .sec-deep also re-points the colour tokens, so every existing text-ink,
+   text-muted, border-line and eyebrow inside it turns light without touching
+   the components themselves. */
+/* Verify section beneath it: soft lavender that the plum wave melts into. */
+.sec-verify {
+  background-image:
+    radial-gradient(40% 50% at 85% 100%, rgb(130 70 217 / 0.10), transparent 70%),
+    linear-gradient(180deg, #f1eaff 0%, #f8f5ff 100%);
+}
+.sec-deep {
+  --color-ink: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.84);
+  --color-faint: rgb(255 255 255 / 0.62);
+  --color-line: rgb(255 255 255 / 0.18);
+  --color-line-strong: rgb(255 255 255 / 0.3);
+  color: #fff;
+  background-image:
+    linear-gradient(98.49deg, #e42787 -0.2%, #8246d9 86.04%);
+  /* Pink accents would vanish on this pink → purple field: figures, active
+     chips and bars go white, and the gradient button turns white. */
+  --color-accent: #ffffff;
+}
+.sec-deep .grad-rule {
+  background-image: linear-gradient(90deg, #fff, rgb(255 255 255 / 0.85));
+}
+.sec-deep .btn-grad {
+  background-image: none !important;
+  background-color: #fff !important;
+  color: #181818 !important;
+  box-shadow: none;
+}
+.sec-lav {
+  background-image:
+    radial-gradient(50% 60% at 100% 0%, rgb(255 34 119 / 0.06), transparent 70%),
+    linear-gradient(180deg, #f7f3ff 0%, #efe9ff 100%);
+}
+/* Hero: the same deep purple behind the photograph (shows below it on
+   phones and tablets, and through the scrims on desktop). */
+.sec-hero {
+  background-color: #8246d9 !important;
+  /* The feature band's gradient, deepened so the white copy and the
+     gradient CTA still stand off it. */
+  background-image: linear-gradient(rgb(20 12 30 / 0.78), rgb(20 12 30 / 0.78)),
+    linear-gradient(98.49deg, #e42787 -0.2%, #8246d9 86.04%);
+}

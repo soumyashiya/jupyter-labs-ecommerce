@@ -28,8 +28,6 @@ import BatchVerificationResult from './batch/BatchVerificationResult'
  */
 const STAGES = ['Batch', 'Analysis', 'Documentation', 'Verified'] as const
 
-const TRUST = ['Independent testing', 'Batch documentation', 'Research use only'] as const
-
 type Phase = 'idle' | 'verifying' | 'done'
 
 export default function BatchVerification() {
@@ -92,17 +90,18 @@ export default function BatchVerification() {
   }
 
   return (
-    <section id="verify" className="section-pad relative overflow-hidden bg-bg">
+    <section id="verify" className="sec-verify section-pad relative overflow-hidden !pt-6 sm:!pt-8">
       <div className="container-x relative">
         {/* A single hairline box. The blurred accent wash and the technical grid
             pattern that used to sit behind this panel are both gone — this
             design marks a region with one rule and a tonal fill, and layering
             texture under a form only competes with the field the visitor is
             meant to be looking at. */}
-        <div ref={panelRef} className="relative border border-line bg-section">
-          <div className="relative grid gap-6 p-5 sm:gap-10 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:p-14">
+        <div ref={panelRef} className="relative mx-auto max-w-5xl overflow-hidden border border-[#e2d6fa] !rounded-[22px] bg-white shadow-[0_30px_70px_-36px_rgba(74,29,150,0.5),0_2px_8px_-4px_rgba(74,29,150,0.12)]">
+          <div className="relative grid gap-6 p-5 sm:gap-8 sm:p-9 lg:grid-cols-[1fr_1.1fr] lg:gap-0 lg:p-10">
             {/* ── Left: what this is ── */}
-            <div className="flex flex-col">
+            <div className="flex flex-col lg:pr-10">
+              <span aria-hidden="true" className="mb-4 block h-[3px] w-16 bg-[linear-gradient(90deg,#ff2277,#8246d9)]" />
               <Heading
                 eyebrow="Verify Your Batch"
                 title={'Check the batch in front of you.'}
@@ -110,27 +109,12 @@ export default function BatchVerification() {
                 intro="Check the documentation and verification details associated with your Jupyter Labs batch. The number is printed on the carton and on the pen label."
               />
 
-              <ul className="mt-8 flex-col gap-2.5 max-sm:hidden sm:flex">
-                {TRUST.map((t) => (
-                  <li key={t} className="flex items-center gap-3 text-[16px] text-muted">
-                    <span
-                      aria-hidden="true"
-                      className="grid h-5 w-5 shrink-0 place-items-center border border-line-strong text-ink"
-                    >
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-                      </svg>
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
 
               {/* ── Pipeline rail ──
                   Doubles as the loading indicator: it advances to Analysis while
                   the lookup runs and completes only on a verified result, so the
                   motion always describes something true. */}
-              <div className="mt-5 sm:mt-10 lg:mt-auto lg:pt-12">
+              <div className="mt-5 sm:mt-8 lg:mt-auto lg:pt-8">
                 <ol className="flex items-start gap-2">
                   {STAGES.map((stage, i) => {
                     const lit = i < litThrough
@@ -149,7 +133,7 @@ export default function BatchVerification() {
                             The bars still carry the progress there; the stage
                             name moves to the single caption underneath. */}
                         <span
-                          className={`hidden text-[13px] uppercase leading-[1.3] transition-colors duration-500 sm:block ${
+                          className={`hidden text-[13px] uppercase leading-[1.3] transition-colors duration-500 sm:block lg:text-[11.5px] lg:tracking-[0.02em] ${
                             lit ? 'text-ink' : 'text-faint'
                           }`}
                         >
@@ -167,7 +151,7 @@ export default function BatchVerification() {
 
             {/* ── Right: the lookup ── */}
             <Reveal delay={0.1}>
-              <div className="border border-line bg-bg p-5 sm:p-8">
+              <div className="h-full border-t border-[#ece4fb] pt-6 sm:pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-1">
                 <BatchVerificationForm
                   value={code}
                   onChange={(v) => {
@@ -179,7 +163,11 @@ export default function BatchVerification() {
                   busy={phase === 'verifying'}
                 />
 
-                <p className="mt-5 text-[14px] leading-[1.4] text-muted">
+                <p className="mt-5 flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-muted">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mt-px shrink-0 text-[#8246d9]">
+                    <path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6l7-3z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                    <path d="M8.8 12.2l2.2 2.2 4.4-4.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                   Independent testing · Batch documentation · Research use only
                 </p>
 

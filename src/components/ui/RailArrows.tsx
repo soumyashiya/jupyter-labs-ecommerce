@@ -54,7 +54,7 @@ export default function RailArrows({ target, className = '', leading }: Props) {
   }
 
   const btn =
-    'grid h-11 w-11 place-items-center bg-ink text-white transition-opacity duration-200 disabled:opacity-25'
+    'grid h-11 w-11 place-items-center !rounded-[10px] bg-[linear-gradient(90deg,rgba(255,34,119,0.8)_0%,rgba(114,76,233,0.8)_100%)] text-white transition-opacity duration-200 disabled:opacity-25'
 
   return (
     <div className={`flex items-center gap-6 sm:hidden ${className}`}>
@@ -74,7 +74,7 @@ export default function RailArrows({ target, className = '', leading }: Props) {
             <path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
           </svg>
         </button>
-        <button type="button" onClick={() => step(1)} disabled={atEnd} aria-label="Next" className={`ml-px ${btn}`}>
+        <button type="button" onClick={() => step(1)} disabled={atEnd} aria-label="Next" className={`ml-1.5 ${btn}`}>
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
           </svg>

@@ -78,7 +78,7 @@ export default function Cart() {
               </div>
               <p className="mt-5 font-display text-xl text-ink">No research products yet</p>
               <p className="mt-2 text-sm text-muted">Explore our catalogue and add a compound to get started.</p>
-              <Link to="/#products" className="mt-8 rounded-full bg-ink px-6 py-3 text-[16px] uppercase text-bg transition-colors hover:bg-accent">
+              <Link to="/#products" className="btn-grad mt-8 rounded-full bg-ink px-6 py-3 text-[16px] uppercase text-bg transition-colors hover:bg-accent">
                 Continue shopping
               </Link>
             </div>
@@ -188,7 +188,7 @@ export default function Cart() {
                   ref={checkoutRef}
                   type="button"
                   onClick={checkout}
-                  className="mt-5 w-full rounded-full bg-ink py-3.5 sm:mt-7 text-sm font-medium text-bg transition-all hover:bg-accent"
+                  className="btn-grad mt-5 w-full rounded-full bg-ink py-3.5 sm:mt-7 text-sm font-medium text-bg transition-all hover:bg-accent"
                 >
                   Checkout
                 </button>

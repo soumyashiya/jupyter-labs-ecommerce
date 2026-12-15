@@ -131,7 +131,7 @@ export default function Navbar() {
   // would mount at the top and ignore the hash). Also handles deep links like
   // /#products. Delay lets the home page DOM mount + Lenis attach first.
   useEffect(() => {
-    if (location.pathname !== '/' || !location.hash) return
+    if (!location.hash) return
     const id = setTimeout(() => scrollToHash(location.hash), 120)
     return () => clearTimeout(id)
   }, [location.pathname, location.hash])
@@ -147,7 +147,8 @@ export default function Navbar() {
       navigate(href)
       return
     }
-    if (location.pathname !== '/') {
+    // Not on this page (e.g. #verify from /about): go to the homepage copy.
+    if (!document.querySelector(href)) {
       navigate('/' + href)
       return
     }

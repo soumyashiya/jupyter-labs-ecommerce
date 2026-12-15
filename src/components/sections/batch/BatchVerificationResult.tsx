@@ -103,7 +103,7 @@ export default function BatchVerificationResult({ outcome, onReset }: Props) {
               View documentation
               <span
                 aria-hidden="true"
-                className="transition-transform duration-500 group-hover:translate-x-1"
+                className="arrow-grad transition-transform duration-500 group-hover:translate-x-1"
               >
                 →
               </span>

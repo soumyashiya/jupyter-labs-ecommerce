@@ -24,7 +24,7 @@ type Product = (typeof PRODUCTS)[number]
  *
  * The only motion is a slow push-in on the photograph — no lift, no shadow.
  */
-export default function ProductCard({ p, i }: { p: Product; i: number }) {
+export default function ProductCard({ p, i, boxed = false }: { p: Product; i: number; boxed?: boolean }) {
   return (
     <Reveal delay={i * 0.06} className="h-full">
       <Link
@@ -66,14 +66,22 @@ export default function ProductCard({ p, i }: { p: Product; i: number }) {
         {/* Name + price on one line, tagline under. The price is `shrink-0` and
             the name wraps, so a long compound name pushes down rather than
             squeezing the figure onto two lines. */}
-        <div className="mt-4 flex items-start justify-between gap-4">
+        <div
+          className={
+            boxed
+              ? 'flex grow flex-col border border-t-0 border-line bg-white px-4 pb-4 pt-4 transition-[border-color,box-shadow] duration-300 group-hover:border-[#cdb8f6] group-hover:shadow-[0_16px_32px_-20px_rgba(114,76,233,0.45)] sm:px-5 sm:pb-5'
+              : 'contents'
+          }
+        >
+        <div className={`${boxed ? '' : 'mt-4 '}flex items-start justify-between gap-4`}>
           <h3 className="font-display text-[22px] uppercase leading-[1.2] text-ink">{p.name}</h3>
           <span className="shrink-0 text-[16px] leading-[1.3] text-ink">
             {formatPrice(p.price, p.currency)}
           </span>
         </div>
         <p className="mt-1.5 text-[15px] leading-[1.4] text-muted">{p.tagline}</p>
-        <p className="mt-2 text-[14px] leading-[1.4] text-faint">{p.stat}</p>
+        <p className={`mt-2 text-[14px] leading-[1.4] ${boxed ? 'font-medium text-[#8246d9]' : 'text-faint'}`}>{p.stat}</p>
+        </div>
       </Link>
     </Reveal>
   )

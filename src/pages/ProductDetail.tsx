@@ -124,7 +124,7 @@ export default function ProductDetail() {
         <main id="main-content" className="container-x flex min-h-[70vh] flex-col items-center justify-center text-center">
           <p className="text-[0.71rem] uppercase text-muted">404</p>
           <h1 className="mt-3 font-display text-3xl text-ink">Product not found</h1>
-          <Link to="/#products" className="mt-8 rounded-full bg-ink px-6 py-3 text-[16px] uppercase text-bg">
+          <Link to="/#products" className="btn-grad mt-8 rounded-full bg-ink px-6 py-3 text-[16px] uppercase text-bg">
             Back to Shop
           </Link>
         </main>
@@ -384,7 +384,7 @@ export default function ProductDetail() {
                 <button
                   type="button"
                   onClick={addToCart}
-                  className="min-h-12 flex-1 whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent"
+                  className="btn-grad min-h-12 flex-1 whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent"
                 >
                   Add to Cart
                 </button>
@@ -460,7 +460,7 @@ export default function ProductDetail() {
             type="button"
             onClick={addToCart}
             tabIndex={buyRowVisible || footerVisible ? -1 : 0}
-            className="h-11 shrink-0 bg-ink px-5 text-[14px] uppercase text-bg transition-colors hover:bg-accent"
+            className="btn-grad h-11 shrink-0 bg-ink px-5 text-[14px] uppercase text-bg transition-colors hover:bg-accent"
           >
             Add to Cart
           </button>
@@ -566,7 +566,7 @@ export default function ProductDetail() {
                   Open Full Janoshik Report
                   <span
                     aria-hidden
-                    className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1.5"
+                    className="arrow-grad transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1.5"
                   >
                     →
                   </span>
@@ -625,7 +625,7 @@ export default function ProductDetail() {
                 Verify on Janoshik
                 <span
                   aria-hidden
-                  className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/verify:translate-x-1"
+                  className="arrow-grad transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/verify:translate-x-1"
                 >
                   →
                 </span>
@@ -689,7 +689,7 @@ export default function ProductDetail() {
                 className="mt-8 flex items-center justify-between gap-4 border border-bg/25 px-5 py-3.5 text-[0.6rem] uppercase tracking-[0.2em] max-sm:text-[11px] max-sm:tracking-[0.14em] text-bg transition-colors duration-500 hover:bg-bg hover:text-ink sm:hidden"
               >
                 Verify on Janoshik
-                <span aria-hidden>→</span>
+                <span aria-hidden className="arrow-grad">→</span>
               </a>
             </aside>
 

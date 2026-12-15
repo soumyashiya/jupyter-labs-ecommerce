@@ -699,7 +699,7 @@ export const NAV: NavItem[] = [
       {
         title: 'The Science',
         links: [
-          { label: 'Our Process', href: '#science' },
+          { label: 'Our Process', href: '/about#science' },
           // TEMPORARILY HIDDEN — the #difference section is commented out in
           // BelowFold.tsx, so this link would scroll to nothing. Restore both together.
           // { label: 'The Jupyter Labs Standard', href: '#difference' },
@@ -715,7 +715,7 @@ export const NAV: NavItem[] = [
         title: 'Company',
         links: [
           { label: 'About Us', href: '/about' },
-          { label: 'Why Us', href: '#why' },
+          { label: 'Why Us', href: '/about#why' },
           { label: 'Press Release', href: '/press-release' },
           { label: 'Wholesale', href: '/wholesale' },
           { label: 'Testimonials', href: '#testimonials' },

@@ -325,7 +325,7 @@ export default function Wholesale() {
                     <button
                       type="submit"
                       disabled={busy}
-                      className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[16px] uppercase text-bg transition-colors hover:bg-accent disabled:opacity-60"
+                      className="btn-grad mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[16px] uppercase text-bg transition-colors hover:bg-accent disabled:opacity-60"
                     >
                       {busy ? 'Sending…' : 'Submit Inquiry'}
                     </button>

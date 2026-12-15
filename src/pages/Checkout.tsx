@@ -423,7 +423,7 @@ export default function Checkout() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-5 h-[52px] w-full rounded-full bg-ink text-[15px] font-medium uppercase text-bg transition-all hover:bg-accent disabled:opacity-70 sm:mt-7 sm:h-auto sm:py-3.5 sm:text-sm sm:normal-case"
+                className="btn-grad mt-5 h-[52px] w-full rounded-full bg-ink text-[15px] font-medium uppercase text-bg transition-all hover:bg-accent disabled:opacity-70 sm:mt-7 sm:h-auto sm:py-3.5 sm:text-sm sm:normal-case"
               >
                 {submitting ? 'Placing order…' : 'Place Order'}
               </button>
@@ -522,7 +522,7 @@ export default function Checkout() {
               <button
                 type="button"
                 onClick={closeAndGoHome}
-                className="mt-7 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-bg transition-colors hover:bg-accent"
+                className="btn-grad mt-7 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-bg transition-colors hover:bg-accent"
               >
                 Continue shopping
               </button>

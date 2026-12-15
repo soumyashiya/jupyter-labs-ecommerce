@@ -1,8 +1,6 @@
 import CategoryTiles from './sections/CategoryTiles'
 import FeatureBand from './sections/FeatureBand'
-import WhyChoose from './sections/WhyChoose'
 import Benefits from './sections/Benefits'
-import Science from './sections/Science'
 import Testimonials from './sections/Testimonials'
 import Proof from './sections/Proof'
 import Products from './sections/Products'
@@ -70,14 +68,17 @@ export default function BelowFold() {
 
   return (
     <>
+      {/* Colour → white rhythm: Hero (colour) · CategoryTiles (white) ·
+          FeatureBand (colour) · Products (white) · Proof (colour) · Benefits
+          (lavender) · Testimonials (white) · AboutBand (colour) · Verify
+          (lavender) · CTA (photo) · FAQ (lavender). WhyChoose and Science now
+          live on /about. */}
       <CategoryTiles />
       <FeatureBand />
-      <WhyChoose />
-      <Benefits />
-      <Science />
-      <Testimonials />
-      <Proof />
       <Products />
+      <Proof />
+      <Benefits />
+      <Testimonials />
       {/* TEMPORARILY HIDDEN — "How We Make It". Restoring it means uncommenting
           the import above, this line, and the Learn → "How We Make It" nav link
           in content.ts, and pointing the WhyChoose "Sourced" card back at

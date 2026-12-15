@@ -243,26 +243,28 @@ export default function WelcomeModal() {
           >
             <CtaLink
               to="/products"
-              variant="accent"
+              variant="glass"
+              compact
               arrow
-              className="shrink-0 whitespace-nowrap max-md:hidden [&>span:not(:last-child)]:px-4"
+              className="shrink-0 whitespace-nowrap max-md:hidden !text-[13px] !tracking-[0.04em] [&>span:not(:last-child)]:!pl-4 [&>span:not(:last-child)]:!pr-2"
             >
               Shop the range
             </CtaLink>
             <CtaLink
               to="#verify"
               variant="outline-light"
-              className="shrink-0 whitespace-nowrap max-md:hidden [&>span]:px-4"
+              arrow
+              className="!h-12 shrink-0 whitespace-nowrap !pr-10 !text-[13px] font-semibold tracking-[0.01em] max-md:hidden [&>span:not(:last-child)]:!px-4 [&>span:last-child]:!w-10 [&>span:last-child]:!border-transparent [&>span:last-child]:transition-colors hover:[&>span:last-child]:text-ink"
             >
               Verify a batch
             </CtaLink>
-            {/* Phone: the two actions side by side at equal size — pink for
-                the main one — and a quiet way out beneath them. */}
+            {/* Phone: the two actions side by side at equal size — the white
+                glass pill for the main one — and a quiet way out beneath. */}
             <div className="grid grid-cols-2 gap-2 md:hidden">
-              <CtaLink to="/products" variant="accent" className="w-full whitespace-nowrap [&>span]:w-full [&>span]:justify-center [&>span]:px-2">
+              <CtaLink to="/products" variant="glass" compact className="w-full whitespace-nowrap !text-[13px] [&>span]:w-full [&>span]:justify-center [&>span]:px-2">
                 Shop range
               </CtaLink>
-              <CtaLink to="#verify" variant="outline-light" className="w-full whitespace-nowrap [&>span]:w-full [&>span]:justify-center [&>span]:px-2">
+              <CtaLink to="#verify" variant="outline-light" className="!h-12 w-full whitespace-nowrap !text-[13px] font-semibold tracking-[0.02em] [&>span]:w-full [&>span]:justify-center [&>span]:px-2">
                 Verify batch
               </CtaLink>
             </div>

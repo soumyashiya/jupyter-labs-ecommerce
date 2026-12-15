@@ -31,7 +31,7 @@ export default function BatchVerificationForm({ value, onChange, onSubmit, error
         onSubmit()
       }}
     >
-      <label htmlFor={fieldId} className="block text-[14px] uppercase text-muted">
+      <label htmlFor={fieldId} className="block text-[14px] font-medium uppercase tracking-[0.04em] text-[#2e1260]">
         Batch or lot number
       </label>
 
@@ -39,8 +39,8 @@ export default function BatchVerificationForm({ value, onChange, onSubmit, error
           grid has already taken half the width, and a side-by-side button
           squeezed the field to ~140px — too narrow to read a batch number back.
           Side-by-side returns at xl, where there is room for both. */}
-      <div className="mt-3 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-        <div className="relative flex-1">
+      <div className="relative mt-3">
+        <div className="relative">
           <input
             id={fieldId}
             name="batch"
@@ -55,8 +55,8 @@ export default function BatchVerificationForm({ value, onChange, onSubmit, error
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
             placeholder="Enter batch number"
-            className={`w-full border bg-bg px-4 text-[16px] text-ink transition-colors placeholder:text-faint focus:border-ink disabled:opacity-60 h-12 ${
-              error ? 'border-red-600' : 'border-line-strong'
+            className={`h-14 w-full !rounded-full border bg-[#f6f2ff] pl-5 pr-[7.75rem] sm:pr-[8.75rem] text-[16px] text-ink transition-colors placeholder:text-faint focus:border-[#8246d9] focus:bg-white disabled:opacity-60 ${
+              error ? 'border-red-600' : 'border-[#e2d6fa]'
             }`}
           />
         </div>
@@ -64,7 +64,7 @@ export default function BatchVerificationForm({ value, onChange, onSubmit, error
         <button
           type="submit"
           disabled={busy}
-          className="group inline-flex h-12 shrink-0 items-center justify-center gap-2.5 bg-ink px-7 text-[16px] uppercase leading-none text-white transition-colors duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-grad group absolute inset-y-1.5 right-1.5 inline-flex shrink-0 items-center justify-center gap-2 bg-ink px-4 text-[14px] sm:px-6 sm:text-[15px] uppercase leading-none text-white transition-colors duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
         >
           {busy ? (
             <>

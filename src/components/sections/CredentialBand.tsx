@@ -23,15 +23,15 @@ export default function CredentialBand() {
   const item = (text: string, key: string) => (
     <li
       key={key}
-      className="flex shrink-0 items-center gap-10 px-5 font-display text-[16px] font-medium uppercase leading-none lg:gap-14 lg:px-7 lg:text-[24px]"
+      className="flex shrink-0 items-center gap-10 px-5 font-display text-[16px] font-medium uppercase leading-none max-sm:gap-6 max-sm:px-3 max-sm:text-[12.5px] max-sm:font-normal max-sm:tracking-[0.08em] max-sm:text-white/85 lg:gap-14 lg:px-7 lg:text-[24px]"
     >
       {text}
-      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-white/60" />
+      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-white/60 max-sm:h-3.5 max-sm:w-px max-sm:bg-white/30" />
     </li>
   )
 
   return (
-    <section aria-label="Quality credentials" className="grad-bar relative flex overflow-hidden text-white">
+    <section aria-label="Quality credentials" className="grad-bar relative flex overflow-hidden text-white max-sm:border-t max-sm:border-white/10 max-sm:bg-[linear-gradient(90deg,#3d1030_0%,#1f1636_50%,#2c1858_100%)]">
       {/* Static copy for assistive tech and for reduced-motion visitors. */}
       <ul className="sr-only">
         {CREDENTIALS.map((c) => (

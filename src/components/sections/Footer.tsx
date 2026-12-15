@@ -27,7 +27,7 @@ const COLS: { h: string; links: FooterLink[] }[] = [
     links: [
       { label: 'About Us', to: '/about' },
       { label: 'Wholesale', to: '/wholesale' },
-      { label: 'Why Us', to: '#why', hash: true },
+      { label: 'Why Us', to: '/about#why' },
       { label: 'Testimonials', to: '#testimonials', hash: true },
       // Was '#contact', which only scrolled to this footer. It now points at the
       // real /contact page and its form.

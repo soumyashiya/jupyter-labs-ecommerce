@@ -65,13 +65,18 @@ export default function FeatureBand() {
           </Reveal>
 
           <Reveal delay={0.26}>
-            {/* Phones: two full-width buttons stacked, so they line up instead
-                of wrapping to a ragged second row. Side by side from sm. */}
-            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
-              <CtaLink to="/products" variant="solid-light" arrow className="w-full sm:w-auto">
+            {/* Phones: both buttons on one row, same styles and arrows as
+                desktop, sized down to fit (wraps only on the narrowest phones). */}
+            <div className="mt-7 flex flex-wrap gap-2 min-[360px]:max-sm:flex-nowrap sm:mt-8 sm:items-center sm:gap-3">
+              <CtaLink to="/products" variant="glass" arrow className="sm:w-auto max-sm:min-w-0 max-sm:flex-auto max-sm:!h-12 max-sm:!text-[clamp(10px,2.75vw,12px)] max-sm:!tracking-[0.01em] max-sm:whitespace-nowrap max-sm:[&>span:not(:last-child)]:!pl-3.5 max-sm:[&>span:not(:last-child)]:!pr-1.5 max-sm:!pr-11 max-sm:[&>span:last-child]:!right-1 max-sm:[&>span:last-child]:!w-10 max-sm:[&>span:last-child>span]:!h-9 max-sm:[&>span:last-child>span]:!w-9">
                 Browse Catalogue
               </CtaLink>
-              <CtaLink to="#verify" variant="outline-light" className="w-full sm:w-auto">
+              <CtaLink
+                to="#verify"
+                variant="outline-light"
+                arrow
+                className="font-semibold tracking-[0.01em] sm:w-auto max-sm:min-w-0 max-sm:flex-auto max-sm:!h-12 max-sm:!text-[clamp(10px,2.75vw,12px)] max-sm:!tracking-[0.01em] max-sm:whitespace-nowrap max-sm:[&>span:not(:last-child)]:!pl-3.5 max-sm:[&>span:not(:last-child)]:!pr-1.5 max-sm:!pr-10 max-sm:[&>span:last-child]:!w-10 [&>span:last-child]:!border-transparent [&>span:last-child]:transition-colors hover:[&>span:last-child]:text-ink"
+              >
                 Verify A Batch
               </CtaLink>
             </div>

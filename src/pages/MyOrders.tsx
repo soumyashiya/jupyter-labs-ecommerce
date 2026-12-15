@@ -66,7 +66,7 @@ export default function MyOrders() {
               <p className="text-sm text-muted">Sign in to see your order history.</p>
               <Link
                 to="/signin"
-                className="mt-5 inline-block rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent"
+                className="btn-grad mt-5 inline-block rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent"
               >
                 Sign in
               </Link>
@@ -93,7 +93,7 @@ export default function MyOrders() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   to="/products"
-                  className="inline-block rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent"
+                  className="btn-grad inline-block rounded-full bg-ink px-7 py-3 text-[16px] uppercase text-bg transition-all hover:bg-accent"
                 >
                   Browse products
                 </Link>

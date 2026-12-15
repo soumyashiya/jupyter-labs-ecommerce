@@ -100,7 +100,7 @@ export default function SignIn() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 rounded-full bg-ink px-7 py-3.5 text-[16px] uppercase text-bg transition-all hover:bg-accent disabled:opacity-70"
+          className="btn-grad mt-2 rounded-full bg-ink px-7 py-3.5 text-[16px] uppercase text-bg transition-all hover:bg-accent disabled:opacity-70"
         >
           {submitting ? 'Signing in…' : 'Sign in'}
         </button>

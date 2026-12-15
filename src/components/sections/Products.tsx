@@ -20,7 +20,7 @@ import { PRODUCTS } from '../../lib/content'
  */
 export default function Products() {
   return (
-    <section id="products" className="section-pad relative bg-bg">
+    <section id="products" className="section-pad relative bg-bg lg:py-14">
       <div className="container-x">
         <Heading
           eyebrow="Featured Compounds"
@@ -38,7 +38,7 @@ export default function Products() {
 
       <Rail className="mt-6 sm:mt-12" label="Featured compounds">
         {PRODUCTS.map((p, i) => (
-          <ProductCard key={p.id} p={p} i={i} />
+          <ProductCard key={p.id} p={p} i={i} boxed />
         ))}
       </Rail>
     </section>

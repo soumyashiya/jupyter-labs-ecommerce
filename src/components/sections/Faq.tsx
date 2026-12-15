@@ -42,7 +42,7 @@ export default function Faq() {
   const openKey = open ?? shown[0]?.q
 
   return (
-    <section id="faq" className="section-pad relative bg-bg">
+    <section id="faq" className="sec-lav section-pad relative bg-bg">
       <div className="container-x">
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-16">
           {/* ── Ask ── */}
@@ -79,14 +79,18 @@ export default function Faq() {
                 to list in full, but the chips are what let the section grow
                 without turning into a scroll of its own. */}
             <Reveal>
-              <div role="tablist" aria-label="Question categories" className="mb-4 flex flex-wrap gap-2 max-sm:grid max-sm:grid-cols-3 max-sm:gap-1.5 sm:mb-6">
+              <div role="tablist" aria-label="Question categories" className="mb-4 flex flex-wrap gap-2 max-sm:mb-5 max-sm:grid max-sm:grid-cols-3 max-sm:gap-1 max-sm:!rounded-[14px] max-sm:bg-white/75 max-sm:p-1 max-sm:shadow-[0_6px_18px_-12px_rgba(114,76,233,0.45)] max-sm:ring-1 max-sm:ring-[#e6dcfb] sm:mb-6">
                 {CATEGORIES.map((c) => (
                   <Chip
                     key={c}
                     tab
                     id={`faq-tab-${c}`}
                     controls="faq-panel"
-                    className="max-sm:m-0 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal max-sm:px-1.5 max-sm:py-1.5 max-sm:text-center max-sm:text-[13px] max-sm:leading-tight"
+                    className={`max-sm:m-0 max-sm:h-auto max-sm:min-h-11 max-sm:!rounded-[10px] max-sm:!border-0 max-sm:whitespace-normal max-sm:px-1.5 max-sm:py-1.5 max-sm:text-center max-sm:text-[13px] max-sm:leading-tight ${
+                      category === c
+                        ? 'max-sm:bg-[linear-gradient(135deg,#ff2277_0%,#724ce9_100%)] max-sm:font-medium max-sm:!text-white max-sm:shadow-[0_4px_12px_-6px_rgba(114,76,233,0.7)]'
+                        : 'max-sm:!text-[#4a3a66]'
+                    }`}
                     active={category === c}
                     onClick={() => {
                       setCategory(c)
@@ -157,13 +161,13 @@ function Item({
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           id={`${id}-trigger`}
-          className="flex w-full items-center gap-4 py-4 text-left sm:gap-5 sm:py-5"
+          className="flex min-h-11 w-full items-center gap-3.5 py-4 text-left sm:gap-5 sm:py-5"
         >
-          <span className="shrink-0 font-display text-[14px] tabular-nums text-muted" aria-hidden="true">
+          <span className={`shrink-0 font-display text-[14px] tabular-nums ${open ? 'text-[#8246d9]' : 'text-muted'}`} aria-hidden="true">
             0{index + 1}
           </span>
 
-          <span className="flex-1 font-display text-[16px] sm:text-[17px] uppercase leading-[1.2] text-ink">{faq.q}</span>
+          <span className="flex-1 font-display text-[15.5px] sm:text-[17px] uppercase leading-[1.25] text-ink">{faq.q}</span>
 
           {/* A chevron that rotates to point up when open — one shape rotating
               reads as a state change, where swapping two glyphs reads as a
@@ -198,12 +202,12 @@ function Item({
           >
             {/* Indented to the question text, not the number, so the answer
                 hangs off the same line the eye is already following. */}
-            <div className="pb-5 pl-[2.6rem] pr-2 sm:pb-6 sm:pr-8">
-              <p className="max-w-xl text-[15px] leading-[1.5] sm:text-[16px] text-muted text-pretty">{faq.a}</p>
+            <div className="pb-5 pl-[2.1rem] pr-1 sm:pb-6 sm:pl-[2.6rem] sm:pr-8">
+              <p className="max-w-xl text-[14.5px] leading-[1.6] sm:text-[16px] sm:leading-[1.5] text-muted text-pretty">{faq.a}</p>
 
               {'link' in faq && faq.link && (
                 <div className="mt-5">
-                  <CtaLink to={faq.link.to} variant="outline" arrow>
+                  <CtaLink to={faq.link.to} variant="glass" compact arrow>
                     {faq.link.label}
                   </CtaLink>
                 </div>

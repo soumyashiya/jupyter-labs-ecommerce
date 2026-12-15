@@ -1,8 +1,8 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom'
-import type { ReactNode } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useId, type ReactNode } from 'react'
 import { scrollToHash } from '../SmoothScroll'
 
-type Variant = 'solid' | 'outline' | 'solid-light' | 'outline-light' | 'accent'
+type Variant = 'solid' | 'outline' | 'solid-light' | 'outline-light' | 'accent' | 'white' | 'glass'
 
 interface Props {
   /**
@@ -26,6 +26,8 @@ interface Props {
    * flag no longer changes anything.
    */
   plain?: boolean
+  /** Glass variant only: a 48px-tall pill for tighter spots (inside an answer, a card). */
+  compact?: boolean
 }
 
 /**
@@ -54,29 +56,44 @@ interface Props {
 const VARIANTS: Record<Variant, { rest: string; roll: string; rule: string; ruleHover: string }> = {
   // Primary — the dark block. Inverts to white on hover.
   solid: {
-    rest: 'bg-ink text-white',
-    roll: 'bg-white text-ink',
-    rule: 'border-white/20',
-    ruleHover: 'group-hover:border-ink/15',
+    rest: 'btn-grad',
+    roll: 'bg-[#181818] text-white',
+    rule: 'border-transparent',
+    ruleHover: '',
   },
   // Primary on photography — white block that inverts to dark.
   'solid-light': {
-    rest: 'bg-white text-ink',
-    roll: 'bg-ink text-white',
-    rule: 'border-ink/15',
-    ruleHover: 'group-hover:border-white/20',
+    rest: 'btn-grad',
+    roll: 'bg-[#181818] text-white',
+    rule: 'border-transparent',
+    ruleHover: '',
+  },
+  // White block — for sitting ON the gradient, where the gradient button
+  // would disappear into its own background.
+  white: {
+    rest: 'bg-white text-ink font-semibold tracking-[0.01em]',
+    roll: 'bg-[#181818] text-white',
+    rule: 'border-transparent',
+    ruleHover: '',
+  },
+  // Glass pill — lavender body, purple rim, arrow in a filled purple disc.
+  glass: {
+    rest: 'btn-glass text-[#2e1260] font-semibold tracking-[0.06em]',
+    roll: 'bg-[linear-gradient(180deg,#ffffff_0%,#f4edff_100%)] text-[#6a2fd0]',
+    rule: 'border-transparent',
+    ruleHover: '',
   },
   // The accent CTA. Used sparingly — one per section at most.
   accent: {
-    rest: 'bg-accent text-white',
-    roll: 'bg-ink text-white',
-    rule: 'border-white/25',
-    ruleHover: 'group-hover:border-white/20',
+    rest: 'btn-grad',
+    roll: 'bg-[#181818] text-white',
+    rule: 'border-transparent',
+    ruleHover: '',
   },
   // Secondary on light backgrounds — hairline box that fills with ink.
   outline: {
     rest: 'bg-transparent text-ink border border-line-strong',
-    roll: 'bg-ink text-white',
+    roll: 'bg-[#181818] text-white',
     rule: 'border-ink/15',
     ruleHover: 'group-hover:border-white/20',
   },
@@ -89,13 +106,26 @@ const VARIANTS: Record<Variant, { rest: string; roll: string; rule: string; rule
   },
 }
 
-function Arrow() {
+/** Light buttons (white, outline) draw their arrow in the brand gradient so it
+ *  matches the gradient buttons instead of reading as a stray black glyph. */
+const GRADIENT_ARROW: Variant[] = ['white', 'outline']
+
+function Arrow({ gradient = false }: { gradient?: boolean }) {
+  const id = useId()
   return (
     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      {gradient && (
+        <defs>
+          <linearGradient id={id} x1="4" y1="5" x2="16" y2="15" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#ff1f6e" />
+            <stop offset="1" stopColor="#7a3fe0" />
+          </linearGradient>
+        </defs>
+      )}
       <path
         d="M4 10h12M11 5l5 5-5 5"
-        stroke="currentColor"
-        strokeWidth="1.4"
+        stroke={gradient ? `url(#${id})` : 'currentColor'}
+        strokeWidth={gradient ? 1.8 : 1.4}
         strokeLinecap="square"
       />
     </svg>
@@ -108,18 +138,19 @@ export default function CtaLink({
   variant = 'solid',
   className = '',
   arrow = false,
+  compact = false,
 }: Props) {
-  const location = useLocation()
   const navigate = useNavigate()
   const v = VARIANTS[variant]
 
   // h-11 (44px) and the 44px arrow cell are the reference's own measurements.
   const classes = [
-    'group relative inline-flex h-11 items-stretch overflow-hidden',
+    'btn-round group relative inline-flex h-11 items-stretch overflow-hidden',
     'text-[16px] leading-none uppercase select-none',
     'transition-colors duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)]',
     v.rest,
-    arrow ? 'pr-11' : '',
+    variant === 'glass' ? (compact ? '!h-12 !text-[14px]' : '!h-14 !text-[15px]') : '',
+    arrow ? (variant === 'glass' ? 'pr-14 [&>span:not(:last-child)]:pl-7' : 'pr-11') : '',
     className,
   ]
     .filter(Boolean)
@@ -142,12 +173,20 @@ export default function CtaLink({
 
       {/* Arrow cell — sits above both panels so it never gets covered, and
           re-colours to whichever panel is currently behind it. */}
-      {arrow && (
+      {arrow && variant === 'glass' && (
+        // Glass button: the arrow sits in its own filled purple disc.
+        <span aria-hidden="true" className="absolute inset-y-0 right-1.5 z-10 grid w-11 place-items-center">
+          <span className={`grid ${compact ? 'h-9 w-9' : 'h-11 w-11'} place-items-center !rounded-full bg-[linear-gradient(135deg,#ff2277_0%,#a335c9_50%,#724ce9_100%)] text-white shadow-[0_6px_14px_-6px_rgba(114,76,233,0.8),inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] group-hover:scale-105 [&_svg]:transition-transform [&_svg]:duration-300 group-hover:[&_svg]:translate-x-0.5`}>
+            <Arrow />
+          </span>
+        </span>
+      )}
+      {arrow && variant !== 'glass' && (
         <span
           aria-hidden="true"
           className={`absolute inset-y-0 right-0 z-10 grid w-11 place-items-center border-l transition-colors duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] ${v.rule} ${v.ruleHover}`}
         >
-          <Arrow />
+          <Arrow gradient={GRADIENT_ARROW.includes(variant)} />
         </span>
       )}
     </>
@@ -173,7 +212,7 @@ export default function CtaLink({
       <a
         href={`/${to}`}
         onClick={(e) => {
-          if (location.pathname !== '/') {
+          if (!document.querySelector(to)) {
             e.preventDefault()
             navigate(`/${to}`)
             return

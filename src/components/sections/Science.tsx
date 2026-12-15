@@ -47,7 +47,7 @@ export default function Science() {
   const step = STEPS[active]
 
   return (
-    <section id="science" className="section-pad relative bg-section">
+    <section id="science" className="sec-deep section-pad relative bg-bg">
       <div className="container-x">
         <Heading
           eyebrow="The Jupyter Labs Process"

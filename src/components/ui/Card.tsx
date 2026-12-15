@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Reveal from './Reveal'
 import Img from './Img'
 import { scrollToHash } from '../SmoothScroll'
@@ -111,7 +111,6 @@ function CardLink({
   className: string
   children: ReactNode
 }) {
-  const location = useLocation()
   const navigate = useNavigate()
 
   if (!to.startsWith('#')) {
@@ -127,7 +126,9 @@ function CardLink({
       href={`/${to}`}
       onClick={(e) => {
         e.preventDefault()
-        if (location.pathname !== '/') {
+        // Scroll if the target is on this page (homepage or /about);
+        // otherwise go to the homepage copy.
+        if (!document.querySelector(to)) {
           navigate(`/${to}`)
           return
         }
