@@ -166,7 +166,7 @@ export default function AboutUs() {
 
               <Reveal delay={0.26}>
                 <div className="mt-8 max-sm:mt-6">
-                  <CtaLink to="/products" variant="solid-light" arrow className="max-sm:w-full">
+                  <CtaLink to="/products" variant="solid-light" arrow className="max-sm:w-full lg:!h-14 lg:!text-[15px]">
                     Explore the catalogue
                   </CtaLink>
                 </div>
@@ -206,7 +206,7 @@ export default function AboutUs() {
 
           <Reveal delay={0.3}>
             <div className="mt-6 sm:mt-8">
-              <CtaLink to="/research" arrow>
+              <CtaLink to="/research" arrow className="lg:!h-14 lg:!text-[15px]">
                 Explore research areas
               </CtaLink>
             </div>
@@ -271,14 +271,14 @@ export default function AboutUs() {
             inside it rather than in its own strip below, which was adding a
             full band of empty space for one line of small print. */}
         <section className="bg-ink text-white">
-          <div className="container-x py-16 lg:py-16">
+          <div className="container-x py-12 sm:py-16">
             <div className="max-w-2xl">
               <SplitReveal as="h2" className="type-section-xl font-display uppercase text-white">
                 {'Science first.\nDocumentation always.'}
               </SplitReveal>
 
               <Reveal delay={0.16}>
-                <p className="mt-4 max-w-xl text-[16px] leading-[1.45] text-white/80 text-pretty">
+                <p className="mt-4 max-w-xl text-[15px] leading-[1.55] text-white/80 text-pretty sm:text-[16px] sm:leading-[1.45]">
                   Jupyter Labs exists to make peptide sourcing more transparent for modern research
                   environments, with products built around clear information, documented quality, and
                   accountability.
@@ -286,18 +286,23 @@ export default function AboutUs() {
               </Reveal>
 
               <Reveal delay={0.24}>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <CtaLink to="/products" variant="accent" arrow>
+                <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+                  <CtaLink to="/products" variant="accent" arrow className="w-full sm:w-auto lg:!h-14 lg:!text-[15px]">
                     Explore the catalogue
                   </CtaLink>
-                  <CtaLink to="/contact" variant="outline-light">
+                  <CtaLink
+                    to="/contact"
+                    variant="outline-light"
+                    arrow
+                    className="w-full font-semibold tracking-[0.01em] sm:w-auto lg:!h-14 lg:!text-[15px] [&>span:last-child]:!border-transparent [&>span:last-child]:transition-colors hover:[&>span:last-child]:text-ink"
+                  >
                     Contact Us
                   </CtaLink>
                 </div>
               </Reveal>
             </div>
 
-            <p className="mt-14 max-w-3xl border-t border-white/20 pt-6 text-[14px] leading-[1.6] text-white/60">
+            <p className="mt-10 max-w-3xl border-t border-white/20 pt-6 text-[13px] leading-[1.6] text-white/60 sm:mt-14 sm:text-[14px]">
               <span className="text-white">Research Use Only:</span> Jupyter Labs products are intended
               for laboratory research and R&amp;D purposes only and are not intended for human or
               veterinary consumption.

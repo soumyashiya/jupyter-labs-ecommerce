@@ -46,7 +46,7 @@ export default function AboutBand() {
         aria-hidden="true"
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-12 w-full sm:h-20 lg:h-24"
+        className="pointer-events-none absolute inset-x-0 -bottom-px h-12 w-full sm:h-20 lg:h-24"
       >
         <path className="max-sm:hidden" d="M0 70C220 20 420 110 720 80C1000 52 1220 10 1440 48V120H0Z" fill="rgb(255 255 255 / 0.08)" />
         <path d="M0 92C260 52 480 120 760 98C1020 78 1240 44 1440 70V120H0Z" fill="#f1eaff" />

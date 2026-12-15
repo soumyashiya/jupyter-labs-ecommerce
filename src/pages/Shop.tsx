@@ -65,7 +65,7 @@ export default function Shop() {
                 <Link
                   to="/products"
                   aria-current={active ? undefined : 'page'}
-                  className={`inline-flex whitespace-nowrap px-4 py-2 text-[0.6rem] uppercase tracking-[0.2em] transition-colors duration-300 max-sm:h-10 max-sm:items-center max-sm:text-[11.5px] max-sm:tracking-[0.12em] ${
+                  className={`inline-flex whitespace-nowrap px-4 py-2 text-[0.6rem] uppercase tracking-[0.2em] transition-colors duration-300 max-sm:h-11 max-sm:items-center max-sm:text-[11.5px] max-sm:tracking-[0.12em] ${
                     active ? 'text-muted hover:text-ink' : 'bg-ink text-bg'
                   }`}
                 >
@@ -77,7 +77,7 @@ export default function Shop() {
                   <Link
                     to={`/products?area=${f.slug}`}
                     aria-current={active?.slug === f.slug ? 'page' : undefined}
-                    className={`inline-flex whitespace-nowrap px-4 py-2 text-[0.6rem] uppercase tracking-[0.2em] transition-colors duration-300 max-sm:h-10 max-sm:items-center max-sm:text-[11.5px] max-sm:tracking-[0.12em] ${
+                    className={`inline-flex whitespace-nowrap px-4 py-2 text-[0.6rem] uppercase tracking-[0.2em] transition-colors duration-300 max-sm:h-11 max-sm:items-center max-sm:text-[11.5px] max-sm:tracking-[0.12em] ${
                       active?.slug === f.slug ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
                     }`}
                   >

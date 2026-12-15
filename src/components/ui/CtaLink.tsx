@@ -145,7 +145,7 @@ export default function CtaLink({
 
   // h-11 (44px) and the 44px arrow cell are the reference's own measurements.
   const classes = [
-    'btn-round group relative inline-flex h-11 items-stretch overflow-hidden',
+    'btn-round group relative inline-flex h-11 max-sm:h-12 items-stretch overflow-hidden',
     'text-[16px] leading-none uppercase select-none',
     'transition-colors duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)]',
     v.rest,

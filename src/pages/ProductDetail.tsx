@@ -460,7 +460,7 @@ export default function ProductDetail() {
             type="button"
             onClick={addToCart}
             tabIndex={buyRowVisible || footerVisible ? -1 : 0}
-            className="btn-grad h-11 shrink-0 bg-ink px-5 text-[14px] uppercase text-bg transition-colors hover:bg-accent"
+            className="btn-grad h-11 max-sm:h-12 shrink-0 bg-ink px-5 text-[14px] uppercase text-bg transition-colors hover:bg-accent"
           >
             Add to Cart
           </button>

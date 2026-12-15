@@ -90,7 +90,7 @@ export default function BatchVerification() {
   }
 
   return (
-    <section id="verify" className="sec-verify section-pad relative overflow-hidden !pt-6 sm:!pt-8">
+    <section id="verify" className="sec-verify section-pad relative -mt-px overflow-hidden !pt-6 sm:!pt-8">
       <div className="container-x relative">
         {/* A single hairline box. The blurred accent wash and the technical grid
             pattern that used to sit behind this panel are both gone — this

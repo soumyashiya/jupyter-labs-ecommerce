@@ -9,9 +9,9 @@ import type { ApiError } from '../types/api'
 const RESEND_COOLDOWN = 30
 
 const primaryBtn =
-  'h-12 w-full bg-ink px-7 text-[16px] uppercase text-white transition-colors duration-300 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60'
+  'btn-grad h-12 w-full rounded-full px-7 text-[16px] uppercase text-white transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60'
 const secondaryBtn =
-  'h-12 w-full border border-line-strong px-7 text-[16px] uppercase text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line-strong disabled:hover:bg-transparent disabled:hover:text-ink'
+  'h-12 w-full !rounded-full border border-line-strong px-7 text-[16px] uppercase text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line-strong disabled:hover:bg-transparent disabled:hover:text-ink'
 
 function errorMessage(err: unknown) {
   const { status, serverMessage } = err as ApiError

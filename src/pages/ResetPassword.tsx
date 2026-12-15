@@ -34,10 +34,10 @@ const REDIRECT_MS = 2600
 
 /* Same block buttons as the sent-link screen on /forgot-password. The `*Link`
    variants add the centring a <button> gets for free but an <a> does not. */
-const btnBase = 'h-12 w-full px-7 text-[16px] uppercase transition-colors duration-300'
-const primaryBtn = `${btnBase} bg-ink text-white hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60`
-const primaryLink = `${btnBase} grid place-items-center bg-ink text-white hover:bg-accent`
-const secondaryLink = `${btnBase} grid place-items-center border border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-white`
+const btnBase = 'h-12 w-full px-7 text-[16px] uppercase transition-all duration-300'
+const primaryBtn = `${btnBase} btn-grad text-white disabled:cursor-not-allowed disabled:opacity-60`
+const primaryLink = `${btnBase} btn-grad grid place-items-center text-white`
+const secondaryLink = `${btnBase} !rounded-full grid place-items-center border border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-white`
 
 /**
  * `code` is the manual way in, reached from the "Check your inbox" screen: no
