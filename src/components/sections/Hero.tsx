@@ -49,7 +49,7 @@ const HERO_SIZES = '160vw'
 export default function Hero() {
   return (
     <section id="top" className="flex flex-col bg-ink sm:h-auto sm:min-h-[100svh] wide:h-[100svh] wide:min-h-[560px]">
-      <div className="relative isolate flex flex-1 flex-col overflow-hidden wide:flex-row">
+      <div className="relative isolate flex flex-1 flex-col justify-between overflow-hidden sm:justify-normal wide:flex-row">
         <img
           src={HERO_IMG}
           srcSet={HERO_SRCSET}
@@ -70,7 +70,7 @@ export default function Hero() {
              tablets it is 16:10. Framed at ~73% so face, pen and carton are all in shot (and
              the man in the background mostly out of it), then
              fades into ink where the copy begins. */
-          className="relative mt-[108px] aspect-[4/3] max-h-[calc(100svh-108px-22rem)] min-h-[9rem] w-full flex-none object-cover object-[72%_center] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] sm:aspect-[16/10] sm:max-h-none sm:min-h-0 sm:flex-none sm:basis-auto sm:object-[72%_40%] wide:absolute wide:inset-0 wide:-z-10 wide:mt-0 wide:aspect-auto wide:h-full wide:object-center wide:[mask-image:none] [@media(min-width:640px)_and_(max-width:1023px)_and_(orientation:landscape)]:object-[20%_center]"
+          className="relative mt-[108px] aspect-square w-full flex-none object-cover object-[78%_center] [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.55)_84%,transparent)] sm:[mask-image:linear-gradient(to_bottom,black_72%,transparent)] sm:aspect-[16/10] sm:max-h-none sm:min-h-0 sm:flex-none sm:basis-auto sm:object-[72%_40%] wide:absolute wide:inset-0 wide:-z-10 wide:mt-0 wide:aspect-auto wide:h-full wide:object-center wide:[mask-image:none] [@media(min-width:640px)_and_(max-width:1023px)_and_(orientation:landscape)]:object-[20%_center]"
         />
 
         {/* Legibility scrims — desktop only; below lg the copy sits on plain
@@ -86,7 +86,7 @@ export default function Hero() {
 
         {/* wide: top padding clears the fixed announcement bar + header. Below
             lg the copy follows the photograph, pulled up into its fade. */}
-        <div className="container-x relative -mt-6 flex w-full flex-1 flex-col justify-center pb-7 sm:-mt-10 sm:flex-1 sm:pb-14 wide:mt-0 wide:pb-10 wide:pt-[132px]">
+        <div className="container-x relative -mt-16 flex w-full flex-none flex-col justify-center pb-7 tall-phone:pb-11 sm:-mt-10 sm:flex-1 sm:pb-14 wide:mt-0 wide:pb-10 wide:pt-[132px]">
           <div className="max-w-[30rem] wide:max-w-[34rem]">
             <Reveal className="max-sm:hidden">
               <p className="text-[14px] font-medium uppercase leading-none text-white">
@@ -108,7 +108,7 @@ export default function Hero() {
                     />
                   ))}
                 </div>
-                <span className="text-[14px] font-medium leading-none text-white">
+                <span className="whitespace-nowrap text-[13px] font-medium leading-none text-white max-[359px]:text-[12px] sm:text-[14px]">
                   Trusted by 40,000+ researchers
                 </span>
               </div>
@@ -118,7 +118,7 @@ export default function Hero() {
               as="h1"
               delay={0.12}
               immediate
-              className="type-hero mt-3 font-display font-medium uppercase !leading-[1.05] text-white"
+              className="type-hero mt-3 tall-phone:mt-4 max-sm:text-[clamp(1.75rem,1.2rem+2.6vw,1.95rem)] font-display font-medium uppercase !leading-[1.05] text-white"
             >
               Jupyter Labs. Peptides with the paperwork.
             </SplitReveal>
@@ -127,14 +127,14 @@ export default function Hero() {
                 visitor has scrolled anywhere. Every claim in it is made and
                 substantiated further down the page. */}
             <Reveal delay={0.22}>
-              <p className="mt-4 max-w-md text-[15px] leading-[1.45] text-white/85 text-pretty sm:text-[16px]">
+              <p className="mt-3.5 tall-phone:mt-4 max-w-md text-[14.5px] leading-[1.5] sm:mt-4 text-white/85 text-pretty sm:text-[16px]">
                 HPLC-verified at 99%+. Independently tested. Shipped sealed and cold, with the
                 certificate in the box.
               </p>
             </Reveal>
 
             <Reveal delay={0.3}>
-              <div className="mt-6 sm:mt-8">
+              <div className="mt-6 tall-phone:mt-8 sm:mt-8">
                 <CtaLink to="/products" variant="solid-light" arrow className="max-sm:w-full">
                   Shop peptides now
                 </CtaLink>

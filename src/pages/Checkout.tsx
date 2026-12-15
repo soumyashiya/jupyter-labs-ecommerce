@@ -234,7 +234,7 @@ export default function Checkout() {
         <div className="container-x pb-12 sm:pb-16">
           <div className="border-b border-line pb-5 sm:pb-8">
             <p className="text-[0.71rem] uppercase text-ink">Checkout</p>
-            <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">Complete your order</h1>
+            <h1 className="mt-1.5 font-display text-[26px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">Complete your order</h1>
             <Link to="/cart" className="mt-3 inline-block text-sm text-ink hover:text-accent">
               ← Back to cart
             </Link>

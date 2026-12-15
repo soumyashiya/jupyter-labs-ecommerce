@@ -58,7 +58,7 @@ export default function Cart() {
           <div className="flex items-end justify-between border-b border-line pb-5 sm:pb-8">
             <div>
               <p className="text-[0.71rem] uppercase text-ink">Your Cart</p>
-              <h1 className="mt-1.5 font-display text-[30px] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">
+              <h1 className="mt-1.5 font-display text-[26px] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">
                 {lineItems.length ? `${lineItems.length} ${lineItems.length === 1 ? 'item' : 'items'}` : 'Cart is empty'}
               </h1>
             </div>

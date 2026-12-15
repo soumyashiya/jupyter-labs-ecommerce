@@ -150,7 +150,7 @@ export default function PaymentCapture() {
               <p className="mt-6 text-[0.71rem] uppercase text-ink">
                 Order {order.order_number}
               </p>
-              <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">Payment confirmed</h1>
+              <h1 className="mt-1.5 font-display text-[26px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">Payment confirmed</h1>
               <p className="mt-4 max-w-md text-sm text-muted">
                 Thank you — your transfer was verified and your order is being prepared.
               </p>
@@ -194,7 +194,7 @@ export default function PaymentCapture() {
           <Reveal>
             <div className="border-b border-line pb-5 sm:pb-8">
               <p className="text-[0.71rem] uppercase text-ink">Complete payment</p>
-              <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">
+              <h1 className="mt-1.5 font-display text-[26px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">
                 Order {order.order_number}
               </h1>
               <p className="mt-3 max-w-xl text-sm text-muted max-sm:hidden">

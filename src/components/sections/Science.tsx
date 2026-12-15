@@ -87,7 +87,7 @@ export default function Science() {
         >
           {/* `key` on both halves so switching tabs replays the reveal rather
               than silently swapping the text and photograph in place. */}
-          <div key={`copy-${active}`} className="flex flex-col justify-center py-2 lg:pr-4">
+          <div key={`copy-${active}`} className="flex flex-col justify-center py-2 max-sm:pr-5 min-[480px]:max-sm:pr-6 lg:pr-4">
             <Reveal>
               <span className="font-display text-[16px] text-muted">
                 0{active + 1} <span className="text-faint">/ 0{STEPS.length}</span>

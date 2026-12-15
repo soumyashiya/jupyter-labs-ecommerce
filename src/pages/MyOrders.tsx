@@ -45,7 +45,7 @@ export default function MyOrders() {
         <div className="container-x pb-12 sm:pb-16">
           <div className="border-b border-line pb-5 sm:pb-8">
             <p className="text-[0.71rem] uppercase text-ink">Account</p>
-            <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">My orders</h1>
+            <h1 className="mt-1.5 font-display text-[26px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">My orders</h1>
             <p className="mt-3 max-w-xl text-sm text-muted max-sm:hidden">Every order placed with this account, newest first.</p>
             {orders && orders.length > 0 && (
               <p className="mt-2 text-sm text-muted sm:hidden">

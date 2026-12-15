@@ -47,6 +47,13 @@
    sm up (a half-snapped or zoomed desktop browser, a landscape tablet). Those
    are too short for the stacked phone/tablet hero, which pushed the copy and
    CTA below the fold. */
+/* Tall phones (iPhone 15/16/17 class and up): a little more room in the hero. */
+@custom-variant tall-phone {
+  @media (max-width: 639.98px) and (min-height: 800px) {
+    @slot;
+  }
+}
+
 @custom-variant wide {
   @media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
     @slot;
@@ -429,6 +436,18 @@
     color: var(--color-muted);
   }
 
+  /* Phone type scale, keyed to the home hero (≈28–30px headline, 14.5px
+     copy). Same proportions as desktop (section ≈ 0.78× hero), so headings
+     stay clearly below the hero instead of competing with it. Inside the
+     components layer so per-element utilities still win. Phone only. */
+  @media (max-width: 639.98px) {
+    .type-hero { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 1.95rem); }
+    .type-section { font-size: clamp(1.375rem, 1.05rem + 1.5vw, 1.6rem); }
+    .type-section-xl { font-size: clamp(1.5rem, 1.1rem + 2vw, 1.8rem); }
+    .type-sub { font-size: 0.906rem; }
+    .eyebrow { font-size: 0.844rem; }
+  }
+
   /* ── The gradient ──
      Pink → purple, the one piece of colour in the design. Three orientations,
      taken verbatim from the reference: the bar runs right-to-left, the footer
@@ -712,6 +731,32 @@
     scroll-snap-align: start;
   }
 }
+/* ── Phone reading rhythm ──
+   Body copy here is set at 1.4 and headings at 1.1, which reads fine across a
+   wide desktop measure but feels packed in a 340px phone column. Below 640px
+   only: running text opens to 1.55, section headings to 1.16, and the default
+   overline sits a little further off its heading. Unlayered so it beats the
+   per-component `leading-*` utilities; single-line labels (uppercase, display
+   type, leading-none, truncated) and copy already set looser are left alone.
+   Desktop and tablet are untouched. */
+@media (max-width: 639.98px) {
+  :is(main, footer, [role='dialog'])
+    p:not(.eyebrow):not([class*='uppercase']):not([class*='leading-none']):not([class*='font-display']):not(
+      [class*='truncate']
+    ):not([class*='leading-relaxed']):not([class*='leading-loose']):not([class*='leading-[1.6']):not(
+      [class*='leading-[1.7']
+    ) {
+    line-height: 1.55;
+  }
+  .type-section,
+  .type-section-xl {
+    line-height: 1.16;
+  }
+  .eyebrow.mb-1\.5 {
+    margin-bottom: 0.5rem;
+  }
+}
+
 @media (min-width: 480px) and (max-width: 639.98px) {
   .m-rail {
     --m-rail-gutter: 1.5rem;

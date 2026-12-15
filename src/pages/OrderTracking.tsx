@@ -86,7 +86,7 @@ export default function OrderTracking() {
           {/* Header */}
           <div className="border-b border-line pb-5 sm:pb-8">
             <p className="text-[0.71rem] uppercase text-ink">Order Tracking</p>
-            <h1 className="mt-1.5 font-display text-[30px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">Track your order</h1>
+            <h1 className="mt-1.5 font-display text-[26px] leading-[1.1] text-ink sm:mt-2 sm:text-4xl lg:text-5xl">Track your order</h1>
             <p className="mt-3 max-w-xl text-sm text-muted max-sm:hidden">
               Enter the order number from your confirmation email (e.g. <span className="text-ink">ORD-…</span>) to see its
               current status.

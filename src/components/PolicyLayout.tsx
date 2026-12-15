@@ -18,7 +18,7 @@ export default function PolicyLayout({ eyebrow, title, intro, children }: Props)
         <div className="container-x pb-12 sm:pb-16">
           <div className="max-w-3xl border-b border-line pb-6 sm:pb-8">
             <p className="text-[0.71rem] uppercase text-ink">{eyebrow}</p>
-            <h1 className="mt-2 font-display text-[30px] leading-[1.1] text-ink sm:text-4xl sm:leading-normal lg:text-5xl">{title}</h1>
+            <h1 className="mt-2 font-display text-[26px] leading-[1.1] text-ink sm:text-4xl sm:leading-normal lg:text-5xl">{title}</h1>
             {intro && <p className="mt-3 max-w-xl text-sm text-muted">{intro}</p>}
           </div>
 
