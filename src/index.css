@@ -752,6 +752,15 @@
   .type-section-xl {
     line-height: 1.16;
   }
+  /* Text scale keyed to the hero: running copy at the hero paragraph size
+     (14.5px), card titles at 18px so they sit between copy and the 22–23px
+     section headings. Labels, prices, display and small print keep theirs. */
+  :is(main, footer) :is(p, li, dd):not(.eyebrow):not([class*='uppercase']):not([class*='font-display']):not([class*='text-xs']):not([class*='text-[10']):not([class*='text-[11']):not([class*='text-[12']):not([class*='text-[13']):not([class*='text-[0.']):not([class*='text-lg']):not([class*='text-xl']):not([class*='text-2xl']):not([class*='text-3xl']):not([class*='text-[17']):not([class*='text-[18']):not([class*='text-[2']):not([class*='text-[3']):not([class*='tabular-nums']) {
+    font-size: 14.5px;
+  }
+  main h3:is([class*='text-lg'], [class*='text-xl'], [class*='text-2xl'], [class*='text-[19px]'], [class*='text-[22px]']) {
+    font-size: 18px;
+  }
   .eyebrow.mb-1\.5 {
     margin-bottom: 0.5rem;
   }
