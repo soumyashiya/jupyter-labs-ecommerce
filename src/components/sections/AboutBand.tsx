@@ -82,7 +82,8 @@ export default function AboutBand() {
             </blockquote>
           </Reveal>
 
-          <Reveal delay={0.3}>
+          {/* Desktop: under the copy. Phones/tablets: under the photo. */}
+          <Reveal delay={0.3} className="max-lg:hidden">
             <div className="mt-6 sm:mt-10">
               <CtaLink to="/about" variant="glass" arrow>
                 Our Story
@@ -99,6 +100,12 @@ export default function AboutBand() {
             sizes="(min-width: 1024px) 46vw, 92vw"
             className="w-full max-sm:aspect-[4/3]! lg:aspect-[5/4]! max-sm:[&>img]:object-[50%_30%] lg:[&>img]:object-[50%_35%]"
           />
+        </Reveal>
+
+        <Reveal className="lg:hidden">
+          <CtaLink to="/about" variant="glass" arrow className="w-full sm:w-auto">
+            Our Story
+          </CtaLink>
         </Reveal>
       </div>
     </section>
