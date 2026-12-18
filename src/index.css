@@ -928,3 +928,49 @@ img[data-reveal='in'] {
   background-image: linear-gradient(rgb(20 12 30 / 0.78), rgb(20 12 30 / 0.78)),
     linear-gradient(98.49deg, #e42787 -0.2%, #8246d9 86.04%);
 }
+
+/* ─────────────  WELCOME MODAL — PHONE BOTTOM SHEET  ─────────────
+   Below md the welcome dialog is a bottom sheet: it rises from the screen
+   edge, its copy follows in a short stagger, it can be swiped down, and it
+   slides back out instead of vanishing. Desktop keeps its own modal-in. */
+@keyframes ws-sheet-down {
+  from { transform: translateY(var(--ws-drag, 0px)); }
+  to { transform: translateY(105%); }
+}
+@keyframes ws-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes ws-rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  .ws-sheet {
+    animation: sheet-up 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  /* Once it has risen, the entry animation is switched off so a drag (and
+     the spring back after a short drag) moves the sheet by transform alone. */
+  .ws-sheet.is-settled {
+    animation: none !important;
+    transform: translateY(var(--ws-drag, 0px));
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ws-sheet.is-dragging {
+    transition: none;
+  }
+  .ws-sheet.is-closing {
+    animation: ws-sheet-down 340ms cubic-bezier(0.4, 0, 0.9, 0.6) forwards !important;
+  }
+  .ws-scrim.is-closing {
+    animation: ws-fade-out 340ms ease forwards !important;
+  }
+  .ws-copy > * {
+    animation: ws-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ws-copy > :nth-child(1) { animation-delay: 160ms; }
+  .ws-copy > :nth-child(3) { animation-delay: 220ms; }
+  .ws-copy > :nth-child(5) { animation-delay: 280ms; }
+  .ws-copy > :nth-child(6) { animation-delay: 340ms; }
+  .ws-copy > :nth-child(7) { animation-delay: 400ms; }
+}

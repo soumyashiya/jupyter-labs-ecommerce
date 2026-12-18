@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import { useLocation } from 'react-router-dom'
 import CtaLink from './ui/CtaLink'
 import { responsive } from '../lib/responsiveImage'
@@ -80,8 +80,62 @@ function Tick() {
 export default function WelcomeModal() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
+  // Phone sheet state: `settled` once it has risen, `closing` while it slides out.
+  const [settled, setSettled] = useState(false)
+  const [closing, setClosing] = useState(false)
+  const [dragging, setDragging] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const returnTo = useRef<Element | null>(null)
+  const drag = useRef<{ y0: number; dy: number } | null>(null)
+  const closingRef = useRef(false)
+
+  /** Close — on a phone the sheet slides out first; elsewhere it goes at once. */
+  const close = () => {
+    const animate =
+      isPhone() && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!animate) {
+      setOpen(false)
+      return
+    }
+    if (closingRef.current) return
+    closingRef.current = true
+    setClosing(true)
+    window.setTimeout(() => {
+      closingRef.current = false
+      setOpen(false)
+      setClosing(false)
+      setSettled(false)
+      panelRef.current?.style.removeProperty('--ws-drag')
+    }, 340)
+  }
+
+  // Swipe down to dismiss (phone only, and only from the top of the sheet's scroll).
+  const setDrag = (px: number) => panelRef.current?.style.setProperty('--ws-drag', `${px}px`)
+  const onTouchStart = (e: TouchEvent) => {
+    if (!settled || closing || !isPhone()) return
+    if ((panelRef.current?.scrollTop ?? 0) > 0) return
+    if ((e.target as HTMLElement).closest('a,button')) return
+    drag.current = { y0: e.touches[0].clientY, dy: 0 }
+  }
+  const onTouchMove = (e: TouchEvent) => {
+    if (!drag.current) return
+    const dy = e.touches[0].clientY - drag.current.y0
+    drag.current.dy = dy
+    if (dy <= 0) {
+      setDrag(0)
+      return
+    }
+    if (!dragging) setDragging(true)
+    setDrag(dy)
+  }
+  const onTouchEnd = () => {
+    const d = drag.current
+    drag.current = null
+    setDragging(false)
+    if (!d) return
+    if (d.dy > 110) close()
+    else setDrag(0)
+  }
 
   // Arm the timer once, on the first page the visitor lands on.
   useEffect(() => {
@@ -127,7 +181,7 @@ export default function WelcomeModal() {
     panelRef.current?.focus()
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') close()
     }
     window.addEventListener('keydown', onKey)
 
@@ -142,15 +196,15 @@ export default function WelcomeModal() {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-[95] flex items-center justify-center p-3 min-[400px]:p-4 sm:p-6">
+    <div className="fixed inset-0 z-[95] flex items-center justify-center p-3 min-[400px]:p-4 max-md:items-end max-md:!p-0 sm:p-6">
       {/* The scrim is a button so it is reachable and announced, rather than a
           div that only a mouse can use. */}
       <button
         type="button"
         aria-label="Close"
         tabIndex={-1}
-        onClick={() => setOpen(false)}
-        className="absolute inset-0 h-full w-full cursor-default bg-ink/75 motion-safe:animate-[fade-in_300ms_ease-out]"
+        onClick={close}
+        className={`ws-scrim absolute inset-0 h-full w-full cursor-default bg-ink/75 motion-safe:animate-[fade-in_300ms_ease-out] max-md:bg-[#120a1f]/70 max-md:backdrop-blur-[3px] ${closing ? 'is-closing' : ''}`}
       />
 
       <div
@@ -162,7 +216,14 @@ export default function WelcomeModal() {
         /* The panel takes focus on open so the dialog is where the keyboard
            is, but it is not an interactive element — the global accent ring
            around the whole modal would read as a selection, not a focus. */
-        className="no-scrollbar relative grid max-h-[calc(100svh-1.5rem)] w-full max-w-[56rem] overflow-y-auto overscroll-contain border border-white/10 bg-ink text-white focus:outline-none shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] motion-safe:animate-[modal-in_520ms_cubic-bezier(0.16,1,0.3,1)] max-md:max-w-[26rem] md:max-h-[92svh] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:border-0"
+        onAnimationEnd={(e) => {
+          if (e.target === e.currentTarget && isPhone()) setSettled(true)
+        }}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+        onTouchCancel={onTouchEnd}
+        className={`ws-sheet ${settled ? 'is-settled' : ''} ${dragging ? 'is-dragging' : ''} ${closing ? 'is-closing' : ''} no-scrollbar relative grid max-h-[calc(100svh-1.5rem)] w-full max-w-[56rem] overflow-y-auto overscroll-contain border border-white/10 bg-ink text-white focus:outline-none shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] motion-safe:animate-[modal-in_520ms_cubic-bezier(0.16,1,0.3,1)] max-md:max-w-[26rem] md:max-h-[92svh] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:border-0 max-md:max-h-[92svh] max-md:max-w-none max-md:!rounded-t-[26px] max-md:border-x-0 max-md:border-b-0 max-md:border-white/15 max-md:pb-[env(safe-area-inset-bottom)] max-md:shadow-[0_-24px_60px_-20px_rgba(0,0,0,0.7)]`}
       >
 
         {/* Photograph. Beside the copy from sm up; on a phone it is a short
@@ -172,6 +233,8 @@ export default function WelcomeModal() {
             photograph cannot fit a phone-width banner without losing either
             her face or the product. */}
         <div className="relative max-md:aspect-video md:aspect-auto">
+          {/* Grab handle — tells a phone visitor the sheet can be swiped away. */}
+          <span aria-hidden="true" className="absolute left-1/2 top-2.5 z-10 h-1 w-10 -translate-x-1/2 !rounded-full bg-white/70 shadow-[0_1px_4px_rgba(0,0,0,0.35)] md:hidden" />
           <img
             src={IMG_PHONE}
             {...responsive(IMG_PHONE, '26rem')}
@@ -192,7 +255,7 @@ export default function WelcomeModal() {
           />
         </div>
 
-        <div className="px-5 pb-4 pt-4 md:p-8 lg:p-10">
+        <div className="ws-copy px-5 pb-4 pt-4 md:p-8 lg:p-10">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-accent" />
             <p className="text-[13px] uppercase leading-none tracking-[0.08em] text-accent">
@@ -270,7 +333,7 @@ export default function WelcomeModal() {
             </div>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={close}
               className="mx-auto h-10 px-4 text-[13px] uppercase text-white/60 transition-colors hover:text-white md:hidden"
             >
               Not now
@@ -284,7 +347,7 @@ export default function WelcomeModal() {
 
         <button
           type="button"
-          onClick={() => setOpen(false)}
+          onClick={close}
           aria-label="Close"
           className="is-round absolute right-3 top-3 grid h-10 w-10 place-items-center border border-white/30 bg-ink/70 text-white transition-colors hover:border-white"
         >
