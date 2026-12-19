@@ -29,7 +29,7 @@ export default function AboutBand() {
       <img
         src="/images/about-peptide-bg.webp"
         srcSet="/images/about-peptide-bg-sm.webp 900w, /images/about-peptide-bg.webp 1920w"
-        sizes="100vw"
+        sizes="(min-width: 1024px) 100vw, 320vw"
         alt=""
         aria-hidden="true"
         loading="lazy"

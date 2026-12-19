@@ -30,7 +30,7 @@ const TILES = RESEARCH_AREAS.slice(0, 3)
 export default function CategoryTiles() {
   const rail = useRef<HTMLDivElement>(null)
   return (
-    <section id="areas" className="section-pad relative bg-bg lg:py-14">
+    <section id="areas" className="section-pad relative bg-bg max-sm:pt-5! lg:py-14">
       <div className="container-x">
         <Heading
           eyebrow="Browse Jupyter Labs"
@@ -43,7 +43,7 @@ export default function CategoryTiles() {
           }
         />
 
-        <div ref={rail} className="m-rail mt-6 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={rail} className="m-rail mt-4 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map((a, i) => (
             <Reveal key={a.name} delay={i * 0.06} className="h-full">
               <Link to={a.href} className="group flex h-full flex-col focus-visible:outline-offset-4">

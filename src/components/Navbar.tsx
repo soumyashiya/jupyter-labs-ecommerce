@@ -259,7 +259,7 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-0 min-[360px]:gap-2 sm:gap-3">
+          <div className="flex items-center gap-0 min-[360px]:gap-1 sm:gap-3">
             <div ref={accountRef} className="relative">
               {isAuthenticated ? (
                 <button
@@ -269,7 +269,7 @@ export default function Navbar() {
                   aria-haspopup="menu"
                   aria-expanded={accountOpen}
                   onClick={() => setAccountOpen((v) => !v)}
-                  className="relative grid h-10 w-10 place-items-center transition-opacity duration-300 hover:opacity-60"
+                  className="relative grid h-10 w-10 min-[360px]:max-lg:h-11 min-[360px]:max-lg:w-11 place-items-center transition-opacity duration-300 hover:opacity-60"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
                     <circle cx="12" cy="8" r="4" />
@@ -284,7 +284,7 @@ export default function Navbar() {
                   to="/signin"
                   aria-label="Sign in"
                   title="Sign in"
-                  className="relative grid h-10 w-10 place-items-center transition-opacity duration-300 hover:opacity-60"
+                  className="relative grid h-10 w-10 min-[360px]:max-lg:h-11 min-[360px]:max-lg:w-11 place-items-center transition-opacity duration-300 hover:opacity-60"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
                     <circle cx="12" cy="8" r="4" />
@@ -342,7 +342,7 @@ export default function Navbar() {
             <Link
               to="/cart"
               aria-label={`Cart (${count} items)`}
-              className="relative grid h-10 w-10 place-items-center transition-opacity duration-300 hover:opacity-60"
+              className="relative grid h-10 w-10 min-[360px]:max-lg:h-11 min-[360px]:max-lg:w-11 place-items-center transition-opacity duration-300 hover:opacity-60"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
                 <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6" />

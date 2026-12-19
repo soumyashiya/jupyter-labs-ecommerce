@@ -9,7 +9,7 @@
  *
  *   npm run images:manifest
  */
-import { readdirSync, statSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -28,6 +28,15 @@ function walk(dir) {
   })
 }
 
+/** Pixel width of a .webp, read straight from its header (VP8X, VP8L or VP8). */
+function webpWidth(file) {
+  const b = readFileSync(file)
+  const kind = b.toString('latin1', 12, 16)
+  if (kind === 'VP8X') return b.readUIntLE(24, 3) + 1
+  if (kind === 'VP8L') return (b.readUInt32LE(21) & 0x3fff) + 1
+  return b.readUInt16LE(26) & 0x3fff
+}
+
 const files = new Set(walk(IMAGES_DIR))
 const entries = []
 
@@ -37,7 +46,7 @@ for (const file of [...files].sort()) {
   const available = WIDTHS.filter((w) => files.has(`${base}-${w}.webp`))
   if (!available.length) continue
   const src = '/' + relative(join(ROOT, 'public'), file).split(/[\\/]/).join('/')
-  entries.push(`  '${src}': [${available.join(', ')}],`)
+  entries.push(`  '${src}': [${[...available, webpWidth(file)].join(', ')}],`)
 }
 
 writeFileSync(
@@ -46,6 +55,7 @@ writeFileSync(
  * Generated from the files on disk in public/images — do not hand-edit.
  * Maps an image's base src to the responsive widths that actually exist next
  * to it, so <Img> can emit a srcset without ever pointing at a missing file.
+ * The last number in each list is the real width of the base file itself.
  * Regenerate with: npm run images:manifest
  */
 export const IMAGE_WIDTHS: Record<string, number[]> = {

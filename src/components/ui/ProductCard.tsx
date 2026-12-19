@@ -50,7 +50,7 @@ export default function ProductCard({ p, i, boxed = false }: { p: Product; i: nu
               `fallback` is transparent so the frame shows the first image, not
               a grey plate, while this one decodes. */}
           {p.hover && (
-            <span className="pointer-events-none absolute inset-0 block opacity-0 transition-opacity duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100">
+            <span className="pointer-events-none absolute inset-0 block opacity-0 transition-opacity [@media(hover:none)]:hidden duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100">
               <Img
                 src={p.hover}
                 alt=""
@@ -73,7 +73,7 @@ export default function ProductCard({ p, i, boxed = false }: { p: Product; i: nu
               : 'contents'
           }
         >
-        <div className={`${boxed ? '' : 'mt-4 '}flex items-start justify-between gap-4`}>
+        <div className={`${boxed ? '' : 'mt-4 '}flex items-start justify-between gap-4 max-[359px]:flex-wrap max-[359px]:gap-1`}>
           <h3 className="font-display text-[22px] uppercase leading-[1.2] text-ink">{p.name}</h3>
           <span className="shrink-0 text-[16px] leading-[1.3] text-ink">
             {formatPrice(p.price, p.currency)}

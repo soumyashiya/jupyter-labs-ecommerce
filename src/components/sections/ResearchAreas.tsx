@@ -26,7 +26,7 @@ import { useReducedMotion } from '../../lib/useReducedMotion'
  */
 const LAYOUT = [
   {
-    sizes: '(min-width: 1024px) 58vw, 100vw',
+    sizes: '(min-width: 1024px) 58vw, 105vw',
     // Spans: 1 column on mobile, feature card full-width on tablet, 7/12 on desktop.
     span: 'sm:col-span-2 lg:col-span-7',
     // Pairs with Cellular on the desktop row, so both share the taller height.
@@ -35,25 +35,25 @@ const LAYOUT = [
     depth: 9,
   },
   {
-    sizes: '(min-width: 1024px) 38vw, (min-width: 640px) 50vw, 100vw',
+    sizes: '(min-width: 1024px) 38vw, (min-width: 640px) 50vw, 105vw',
     span: 'lg:col-span-5',
     height: 'h-[17rem] xs:h-[20rem] sm:h-[22rem] lg:h-[30rem] xl:h-[33rem]',
     depth: 6,
   },
   {
-    sizes: '(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw',
+    sizes: '(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 105vw',
     span: 'lg:col-span-4',
     height: 'h-[17rem] xs:h-[20rem] sm:h-[22rem] lg:h-[22rem] xl:h-[24rem]',
     depth: 5,
   },
   {
-    sizes: '(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw',
+    sizes: '(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 105vw',
     span: 'lg:col-span-4',
     height: 'h-[17rem] xs:h-[20rem] sm:h-[22rem] lg:h-[22rem] xl:h-[24rem]',
     depth: 7,
   },
   {
-    sizes: '(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw',
+    sizes: '(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 105vw',
     span: 'lg:col-span-4',
     height: 'h-[17rem] xs:h-[20rem] sm:h-[22rem] lg:h-[22rem] xl:h-[24rem]',
     depth: 5,

@@ -30,7 +30,7 @@ export default function FeatureBand() {
     >
       <img
         src={FEATURE_IMG}
-        {...responsive(FEATURE_IMG, '100vw')}
+        {...responsive(FEATURE_IMG, '(min-width: 1024px) 100vw, (min-width: 640px) 115vw, 145vw')}
         alt="An ALLUVI Retatrutide 40 mg carton and pre-filled pen"
         loading="lazy"
         decoding="async"

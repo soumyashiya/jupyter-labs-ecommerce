@@ -219,7 +219,11 @@ export default function AboutUs() {
         <Science />
 
         <Testimonials />
-        <Products />
+        {/* Two white bands in a row: on phones their paddings read as one
+            96px hole, so the second drops its top half. */}
+        <div className="max-sm:[&>section]:pt-2">
+          <Products />
+        </div>
 
         {/* ───── QUALITY GUARANTEE ─────
             Back to a panel band, copy left: the reference's values section,

@@ -242,12 +242,12 @@ export default function Footer() {
                               scrollToHash(l.to)
                             }
                           }}
-                          className="text-[16px] text-white/80 max-sm:inline-block max-sm:py-2.5"
+                          className="text-[16px] text-white/80 max-sm:inline-block max-sm:py-[11px]"
                         >
                           <span className="link-sweep">{l.label}</span>
                         </a>
                       ) : (
-                        <Link to={l.to} className="text-[16px] text-white/80 max-sm:inline-block max-sm:py-2.5">
+                        <Link to={l.to} className="text-[16px] text-white/80 max-sm:inline-block max-sm:py-[11px]">
                           <span className="link-sweep">{l.label}</span>
                         </Link>
                       )}

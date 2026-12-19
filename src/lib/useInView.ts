@@ -124,7 +124,12 @@ export function useInView<T extends HTMLElement = HTMLElement>(
         // Pulls the trigger point up from the very bottom edge so content
         // starts animating slightly before it is scrolled to, rather than
         // popping once it is already on screen.
-        rootMargin: options?.rootMargin ?? '0px 0px -12% 0px',
+        // Phones and tablets start it just below the fold instead: a flick
+        // covers a whole screen before a late trigger has faded anything in,
+        // which reads as a blank section.
+        rootMargin:
+          options?.rootMargin ??
+          (window.matchMedia('(max-width: 1023.98px)').matches ? '0px 0px 15% 0px' : '0px 0px -12% 0px'),
         threshold: options?.threshold ?? 0,
       },
     )

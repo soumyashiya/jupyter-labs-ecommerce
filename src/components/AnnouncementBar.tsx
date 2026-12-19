@@ -81,7 +81,7 @@ function Chevron({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label={dir === 1 ? 'Next announcement' : 'Previous announcement'}
-      className={`absolute inset-y-0 grid w-10 place-items-center text-white/80 transition-colors hover:text-white ${
+      className={`absolute inset-y-0 grid w-10 max-sm:w-11 place-items-center text-white/80 transition-colors hover:text-white ${
         dir === 1 ? 'right-0' : 'left-0'
       }`}
     >

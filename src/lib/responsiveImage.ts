@@ -1,8 +1,5 @@
 import { IMAGE_WIDTHS } from './imageManifest'
 
-/** Widest variant we generate; also the width of the base file itself. */
-export const BASE_WIDTH = 2048
-
 /**
  * Builds a srcset for an image in public/images, using only the variants that
  * actually exist on disk (see imageManifest.ts). Returns undefined when the
@@ -17,8 +14,9 @@ export function responsive(src: string, sizes: string): { srcSet?: string; sizes
 
   const base = src.replace(/\.webp$/, '')
   const srcSet = widths
-    .map((w) => `${base}-${w}.webp ${w}w`)
-    .concat(`${src} ${BASE_WIDTH}w`)
+    // The last entry is the base file's own width. It has to be the true figure:
+    // calling a 1254px file 2048w makes 3x phones settle for the 1024 one.
+    .map((w, i) => (i === widths.length - 1 ? `${src} ${w}w` : `${base}-${w}.webp ${w}w`))
     .join(', ')
 
   return { srcSet, sizes }

@@ -23,7 +23,7 @@ export default function CTA() {
     <section id="cta" className="relative isolate overflow-hidden bg-ink text-white">
       <img
         src={CTA_IMG}
-        {...responsive(CTA_IMG, '100vw')}
+        {...responsive(CTA_IMG, '(min-width: 1024px) 100vw, (min-width: 640px) 230vw, 330vw')}
         alt=""
         aria-hidden="true"
         loading="lazy"

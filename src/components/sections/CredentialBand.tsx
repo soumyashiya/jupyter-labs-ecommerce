@@ -54,7 +54,7 @@ export default function CredentialBand() {
           {CREDENTIALS.map((c) => item(c, c))}
         </ul>
       ) : (
-        <div aria-hidden="true" className="group flex h-14 min-w-0 flex-1 items-center overflow-hidden lg:h-[86px]">
+        <div aria-hidden="true" className="group flex h-14 max-sm:h-11 min-w-0 flex-1 items-center overflow-hidden lg:h-[86px]">
           <ul
             className="animate-marquee flex shrink-0 items-center"
             style={{ animationDuration: '38s' }}

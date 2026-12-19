@@ -126,7 +126,7 @@ export default function StoryBand({
         <div className={`order-2 ${photoLeft ? 'lg:order-2' : 'lg:order-1'}`}>{block}</div>
 
         <div className={`order-1 ${photoLeft ? 'lg:order-1' : 'lg:order-2'}`}>
-          <Reveal delay={0.12}>
+          <Reveal delay={0.12} className="img-ph">
             <img
               src={image}
               {...responsive(image, '(min-width: 1024px) 56vw, 92vw')}

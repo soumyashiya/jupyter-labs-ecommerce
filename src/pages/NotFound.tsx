@@ -81,9 +81,9 @@ export default function NotFound() {
     <>
       <Navbar />
 
-      {/* min-h-screen because there is no Footer to close the page off — without
+      {/* min-h-screen max-lg:min-h-svh because there is no Footer to close the page off — without
           it the content just stops and the viewport remainder is bare body. */}
-      <main id="main-content" className="relative z-10 min-h-screen bg-bg pt-28 lg:pt-32">
+      <main id="main-content" className="relative z-10 min-h-screen max-lg:min-h-svh bg-bg pt-28 lg:pt-32">
         <div className="container-x pb-12 sm:pb-20">
           <div className="max-w-3xl">
             <p className="eyebrow">Error 404</p>

@@ -65,7 +65,7 @@ export default function Img({
   return (
     <span
       ref={ref}
-      className={`relative block overflow-hidden ${className}`}
+      className={`relative block overflow-hidden ${fallback === 'transparent' ? '' : 'img-ph'} ${className}`}
       style={{ background: fallback, aspectRatio }}
     >
       {!failed && (
@@ -100,7 +100,7 @@ export default function Img({
       {panel && !failed && (
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-[1] bg-ink transition-opacity duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`pointer-events-none absolute inset-0 z-[1] bg-ink max-lg:hidden transition-opacity duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
             shown ? 'opacity-0' : 'opacity-100'
           }`}
         />

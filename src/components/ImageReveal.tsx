@@ -55,7 +55,46 @@ function show(img: HTMLImageElement, delay: number) {
   img.addEventListener('animationend', onEnd)
 }
 
+/**
+ * Touch screens only: start lazy images two screens early. Safari's built-in
+ * lazy loading waits until an image is nearly on screen, so on mobile data a
+ * flick always outran it.
+ */
+function usePreloadAhead() {
+  useLayoutEffect(() => {
+    if (!window.matchMedia('(hover: none)').matches) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          ;(e.target as HTMLImageElement).loading = 'eager'
+          io.unobserve(e.target)
+        }
+      },
+      { rootMargin: '200% 0px' },
+    )
+    const watch = (root: ParentNode) =>
+      root.querySelectorAll('img[loading="lazy"]').forEach((img) => io.observe(img))
+    watch(document)
+    const mo = new MutationObserver((records) => {
+      for (const r of records)
+        r.addedNodes.forEach((n) => {
+          if (!(n instanceof Element)) return
+          if (n.matches('img[loading="lazy"]')) io.observe(n)
+          watch(n)
+        })
+    })
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      mo.disconnect()
+      io.disconnect()
+    }
+  }, [])
+}
+
 export default function ImageReveal() {
+  usePreloadAhead()
+
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -77,7 +116,7 @@ export default function ImageReveal() {
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: window.matchMedia('(max-width: 1023.98px)').matches ? '0px 0px 15% 0px' : '0px 0px -8% 0px' },
     )
 
     const register = (root: ParentNode) => {

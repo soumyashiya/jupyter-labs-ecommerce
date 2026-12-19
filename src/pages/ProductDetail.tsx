@@ -142,7 +142,7 @@ export default function ProductDetail() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="relative z-10 bg-bg pt-28 lg:pt-32">
+      <main id="main-content" className="relative z-10 bg-bg pt-28 max-lg:pb-12 lg:pt-32">
         <div className="container-x">
           <nav className="mb-3 flex min-w-0 items-center gap-2 text-xs uppercase text-muted sm:mb-8">
             <Link to="/" className="hover:text-ink max-sm:-my-3 max-sm:inline-block max-sm:py-3">Home</Link>
@@ -214,7 +214,7 @@ export default function ProductDetail() {
                 type="button"
                 onClick={() => setDescOpen((o) => !o)}
                 aria-expanded={descOpen}
-                className="mt-1 block py-2.5 text-xs uppercase text-ink underline underline-offset-4 sm:hidden"
+                className="mt-1 block py-3.5 text-xs uppercase text-ink underline underline-offset-4 sm:hidden"
               >
                 {descOpen ? 'Show less' : 'Read more'}
               </button>

@@ -320,26 +320,27 @@
   /* ── Horizontal container ──
      The reference caps the page at 1420px and gutters it at 20px on mobile,
      widening to the 40px that its header uses at desktop. Everything on the
-     page aligns to this one grid — the logo, the section headings and the
+     page aligns to this one grid (the env() terms only matter on a notched phone
+     held sideways; they are 0 everywhere else) — the logo, the section headings and the
      first card of every carousel all start on the same vertical line. */
   .container-x {
-    padding-inline: 1.25rem; /* 20px */
+    padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right)); /* 20px */
     max-width: 1420px;
     margin-inline: auto;
   }
   @media (min-width: 480px) {
     .container-x {
-      padding-inline: 1.5rem; /* 24px */
+      padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right)); /* 24px */
     }
   }
   @media (min-width: 720px) {
     .container-x {
-      padding-inline: 2rem; /* 32px */
+      padding-inline: max(2rem, env(safe-area-inset-left)) max(2rem, env(safe-area-inset-right)); /* 32px */
     }
   }
   @media (min-width: 1024px) {
     .container-x {
-      padding-inline: 2.5rem; /* 40px — matches the header */
+      padding-inline: max(2.5rem, env(safe-area-inset-left)) max(2.5rem, env(safe-area-inset-right)); /* 40px — matches the header */
     }
   }
 
@@ -351,24 +352,24 @@
      heading above it at every width. `100%` (not 100vw) excludes the
      scrollbar, the same basis container-x is centred against. */
   .rail-x {
-    --rail-gutter: 1.25rem;
+    --rail-gutter: max(1.25rem, env(safe-area-inset-left));
     --rail-edge: calc(max(0px, (100% - 1420px) / 2) + var(--rail-gutter));
     padding-inline-start: var(--rail-edge);
     scroll-padding-inline-start: var(--rail-edge);
   }
   @media (min-width: 480px) {
     .rail-x {
-      --rail-gutter: 1.5rem;
+      --rail-gutter: max(1.5rem, env(safe-area-inset-left));
     }
   }
   @media (min-width: 720px) {
     .rail-x {
-      --rail-gutter: 2rem;
+      --rail-gutter: max(2rem, env(safe-area-inset-left));
     }
   }
   @media (min-width: 1024px) {
     .rail-x {
-      --rail-gutter: 2.5rem;
+      --rail-gutter: max(2.5rem, env(safe-area-inset-left));
     }
   }
 
@@ -701,6 +702,34 @@
    loading treats an image clipped to nothing as off-screen and never fetches
    it, so a clipped placeholder would wait forever for a load that never
    starts. The clip exists only inside the keyframes, after the image loaded. */
+
+/* Phones and tablets: an image that has not arrived yet shows a soft brand
+   tint. The default near-white plate reads as a hole in the page there, and
+   the banner's solid black one as a broken image. */
+@media (max-width: 1023.98px) {
+  .img-ph {
+    background: linear-gradient(120deg, #efe9ff 0%, #f9e8f2 100%) !important;
+  }
+  /* Shorter entrances, so content is settled by the time a flick stops. */
+  .reveal-rise.is-in,
+  .reveal-heading.is-in {
+    animation-duration: 480ms;
+  }
+}
+
+/* iPhone Safari draws an empty date field centred and shorter than the inputs
+   around it. This query matches iOS only. */
+@supports (-webkit-touch-callout: none) {
+  input[type='date'] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    min-height: 3rem;
+  }
+  input[type='date']::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
 
 /* ── Mobile rail ──
    Below 640px a card grid stacked one-per-row runs two or three screens tall.

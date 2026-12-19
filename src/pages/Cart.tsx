@@ -112,7 +112,7 @@ export default function Cart() {
                         <button
                           type="button"
                           onClick={() => remove(product.id)}
-                          className="-mr-2 -mt-2 grid h-9 w-9 shrink-0 place-items-center text-muted hover:text-ink sm:hidden"
+                          className="-mr-2 -mt-2 grid h-9 w-9 min-[360px]:max-sm:h-11 min-[360px]:max-sm:w-11 shrink-0 place-items-center text-muted hover:text-ink sm:hidden"
                           aria-label={`Remove ${product.name}`}
                         >
                           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -126,7 +126,7 @@ export default function Cart() {
                           <button
                             type="button"
                             onClick={() => setQty(product.id, qty - 1)}
-                            className="grid h-9 w-9 place-items-center text-ink hover:text-ink sm:h-10 sm:w-10"
+                            className="grid h-9 w-9 min-[360px]:max-sm:h-11 min-[360px]:max-sm:w-11 place-items-center text-ink hover:text-ink sm:h-10 sm:w-10"
                             aria-label="Decrease quantity"
                           >
                             −
@@ -135,7 +135,7 @@ export default function Cart() {
                           <button
                             type="button"
                             onClick={() => setQty(product.id, qty + 1)}
-                            className="grid h-9 w-9 place-items-center text-ink hover:text-ink sm:h-10 sm:w-10"
+                            className="grid h-9 w-9 min-[360px]:max-sm:h-11 min-[360px]:max-sm:w-11 place-items-center text-ink hover:text-ink sm:h-10 sm:w-10"
                             aria-label="Increase quantity"
                           >
                             +

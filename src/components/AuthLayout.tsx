@@ -271,7 +271,7 @@ function AuthTabs() {
             to={t.to}
             replace
             aria-current={active ? 'page' : undefined}
-            className={`grid h-10 place-items-center text-[14px] uppercase transition-colors duration-200 ${
+            className={`grid h-10 max-sm:h-11 place-items-center text-[14px] uppercase transition-colors duration-200 ${
               active ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
             }`}
           >

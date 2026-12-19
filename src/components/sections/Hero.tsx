@@ -36,7 +36,8 @@ const HERO_SIZES = '160vw'
 /**
  * The hero — laid out to the reference's first screen.
  *
- * One viewport tall, split into the photograph and the gradient credential
+ * One viewport tall (on phones 9rem less, so the heading of the next section shows
+ * on load instead of a blank strip), split into the photograph and the gradient credential
  * strip at its foot, so the strip is always visible on load. The photograph
  * runs up behind the fixed header (which has no background over it, so this
  * section must start at y=0). Copy sits left on the container margin and is
@@ -48,7 +49,7 @@ const HERO_SIZES = '160vw'
  */
 export default function Hero() {
   return (
-    <section id="top" className="sec-hero flex min-h-[94svh] flex-col bg-ink sm:h-auto sm:min-h-[100svh] wide:h-[100svh] wide:min-h-[560px]">
+    <section id="top" className="sec-hero flex min-h-[calc(100svh-9rem)] [@media(max-width:639.98px)_and_(max-height:600px)]:min-h-[100svh] flex-col bg-ink sm:h-auto sm:min-h-[100svh] wide:h-[100svh] wide:min-h-[560px]">
       <div className="relative isolate flex flex-1 flex-col justify-between overflow-hidden sm:justify-normal wide:flex-row">
         <img
           src={HERO_IMG}
@@ -70,7 +71,7 @@ export default function Hero() {
              tablets it is 16:10. Framed at ~73% so face, pen and carton are all in shot (and
              the man in the background mostly out of it), then
              fades into ink where the copy begins. */
-          className="relative mt-[108px] aspect-[4/3] tall-phone:aspect-[5/4] max-h-[calc(100svh-108px-17rem)] min-h-[10rem] w-full flex-none object-cover object-[76%_center] [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.55)_84%,transparent)] sm:[mask-image:linear-gradient(to_bottom,black_72%,transparent)] sm:aspect-[16/10] sm:max-h-none sm:min-h-0 sm:flex-none sm:basis-auto sm:object-[72%_40%] wide:absolute wide:inset-0 wide:-z-10 wide:mt-0 wide:aspect-auto wide:h-full wide:object-center wide:[mask-image:none] [@media(min-width:640px)_and_(max-width:1023px)_and_(orientation:landscape)]:object-[20%_center]"
+          className="relative mt-[108px] aspect-[4/3] tall-phone:aspect-[5/4] max-h-[calc(100svh-108px-22.5rem)] min-h-[10rem] w-full flex-none object-cover object-[76%_center] [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.55)_84%,transparent)] sm:[mask-image:linear-gradient(to_bottom,black_72%,transparent)] sm:aspect-[16/10] sm:max-h-none sm:min-h-0 sm:flex-none sm:basis-auto sm:object-[72%_40%] wide:absolute wide:inset-0 wide:-z-10 wide:mt-0 wide:aspect-auto wide:h-full wide:object-center wide:[mask-image:none] [@media(min-width:640px)_and_(max-width:1023px)_and_(orientation:landscape)]:object-[20%_center]"
         />
 
         {/* Legibility scrims — desktop only; below lg the copy sits on plain
@@ -86,7 +87,7 @@ export default function Hero() {
 
         {/* wide: top padding clears the fixed announcement bar + header. Below
             lg the copy follows the photograph, pulled up into its fade. */}
-        <div className="container-x relative -mt-16 flex w-full flex-1 flex-col justify-center max-sm:justify-end pb-7 tall-phone:pb-11 sm:-mt-10 sm:flex-1 sm:pb-14 wide:mt-0 wide:pb-10 wide:pt-[132px]">
+        <div className="container-x relative -mt-16 [@media(max-width:639.98px)_and_(min-height:740px)]:-mt-9 flex w-full flex-1 flex-col justify-center max-sm:justify-end pb-5 tall-phone:pb-8 sm:-mt-10 sm:flex-1 sm:pb-14 wide:mt-0 wide:pb-10 wide:pt-[132px]">
           <div className="max-w-[30rem] wide:max-w-[34rem]">
             <Reveal className="max-sm:hidden">
               <p className="text-[14px] font-medium uppercase leading-none text-white">
@@ -137,7 +138,7 @@ export default function Hero() {
             </Reveal>
 
             <Reveal delay={0.3}>
-              <div className="mt-6 tall-phone:mt-8 sm:mt-8">
+              <div className="mt-5 tall-phone:mt-6 sm:mt-8">
                 <CtaLink to="/products" variant="solid-light" arrow className="max-sm:!h-[52px] max-sm:min-w-[15rem] max-sm:!pr-12 max-sm:!rounded-[12px] max-sm:!bg-[linear-gradient(90deg,#ff3d8a_0%,#c040c8_50%,#7a4cf0_100%)] max-sm:!text-[16px] max-sm:!font-semibold max-sm:!tracking-[0.005em] max-sm:!normal-case max-sm:[&>span:not(:last-child)]:!pl-7 max-sm:[&>span:not(:last-child)]:!pr-2 max-sm:[&>span:last-child]:!w-12 max-sm:[&_svg]:-rotate-45 max-sm:[&_svg]:!h-[18px] max-sm:[&_svg]:!w-[18px] [&_path]:[stroke-width:1.8] [&_svg]:h-[22px] [&_svg]:w-[22px] wide:h-14 wide:pr-14 wide:[&>span:first-child]:pl-9 wide:[&>span:last-child]:w-14">
                   Shop Peptides Now
                 </CtaLink>

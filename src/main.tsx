@@ -57,7 +57,7 @@ function ScrollToTop() {
 function RouteFallback() {
   return (
     <div
-      className="grid min-h-screen place-items-center bg-bg"
+      className="grid min-h-screen max-lg:min-h-svh place-items-center bg-bg"
       role="status"
       aria-live="polite"
       aria-label="Loading"
@@ -69,6 +69,22 @@ function RouteFallback() {
     </div>
   )
 }
+
+/**
+ * After a deploy, a phone still holding the previous page asks for script files
+ * that are gone, and every section in them renders as nothing. Reload once to
+ * pick up the current build; the timestamp stops it looping when offline.
+ */
+window.addEventListener('vite:preloadError', (e) => {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem('jl:reloaded') ?? 0) < 60_000) return
+    sessionStorage.setItem('jl:reloaded', String(Date.now()))
+  } catch {
+    return
+  }
+  e.preventDefault()
+  window.location.reload()
+})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

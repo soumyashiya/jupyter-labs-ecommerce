@@ -42,14 +42,14 @@ export default function Benefits() {
         {/* Centred, not top-aligned: the photograph and the card stack are
             different heights by nature, and hanging both from the top leaves
             the taller one running on alone past the end of the other. */}
-        <div className="mt-6 grid items-center gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-2 lg:gap-12">
+        <div className="mt-6 grid items-center gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:gap-12">
           <Reveal>
             <Img
-              src="/images/alluvi/alluvi-retatrutide-research-standard.webp"
-              alt="An ALLUVI Retatrutide 40 mg carton and pre-filled pen held by a researcher"
+              src="/images/alluvi/alluvi-retatrutide-sunlit-lounge.webp"
+              alt="An ALLUVI Retatrutide 40 mg carton and pre-filled pen on a walnut table in front of a smiling man in a sunlit lounge"
               aspectRatio="1/1"
-              sizes="(min-width: 1024px) 46vw, 92vw"
-              className="w-full max-sm:aspect-[16/9]! max-sm:[&>img]:object-[50%_12%]"
+              sizes="(min-width: 640px) 46vw, 92vw"
+              className="w-full max-sm:aspect-[10/9]! max-sm:[&>img]:object-[50%_20%]"
               reveal="panel"
             />
           </Reveal>
