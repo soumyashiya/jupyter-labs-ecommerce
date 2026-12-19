@@ -1,4 +1,3 @@
-import CategoryTiles from './sections/CategoryTiles'
 import FeatureBand from './sections/FeatureBand'
 import Benefits from './sections/Benefits'
 import Testimonials from './sections/Testimonials'
@@ -14,7 +13,8 @@ import Faq from './sections/Faq'
 // import Journey from './sections/Journey'
 
 /**
- * Every section below the hero, in one lazily-loaded chunk.
+ * Every section below the hero and CategoryTiles, in one lazily-loaded chunk.
+ * (App renders CategoryTiles itself: on phones it starts on the first screen.)
  *
  * None of this is on screen at first paint, but bundling it with the hero meant
  * the browser had to download, parse and execute all of it before React could
@@ -73,7 +73,6 @@ export default function BelowFold() {
           (lavender) · Testimonials (white) · AboutBand (colour) · Verify
           (lavender) · CTA (photo) · FAQ (lavender). WhyChoose and Science now
           live on /about. */}
-      <CategoryTiles />
       <FeatureBand />
       <Products />
       <Proof />

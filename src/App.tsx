@@ -7,6 +7,9 @@ import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 
 import Hero from './components/sections/Hero'
+// Not in the lazy chunk below: on phones its heading is on the first screen, and
+// waiting for that chunk left a blank white strip under the hero.
+import CategoryTiles from './components/sections/CategoryTiles'
 
 // Everything under the fold ships as its own chunk so the hero — the LCP
 // element — is not stuck behind parsing and executing the whole page.
@@ -58,6 +61,7 @@ function App() {
 
       <main id="main-content" className="relative z-10">
         <Hero />
+        <CategoryTiles />
         <Suspense fallback={null}>
           <BelowFold />
         </Suspense>

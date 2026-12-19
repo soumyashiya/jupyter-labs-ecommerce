@@ -30,7 +30,7 @@ const TILES = RESEARCH_AREAS.slice(0, 3)
 export default function CategoryTiles() {
   const rail = useRef<HTMLDivElement>(null)
   return (
-    <section id="areas" className="section-pad relative bg-bg max-sm:pt-5! lg:py-14">
+    <section id="areas" className="phone-instant section-pad relative bg-bg max-sm:pt-5! lg:py-14">
       <div className="container-x">
         <Heading
           eyebrow="Browse Jupyter Labs"

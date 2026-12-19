@@ -717,6 +717,19 @@
   }
 }
 
+/* Sections that start on a phone's first screen: shown at once, with no reveal,
+   so there is never a blank strip under the hero. */
+@media (max-width: 639.98px) {
+  .phone-instant :is(.reveal-rise, .reveal-heading, img) {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
 /* iPhone Safari draws an empty date field centred and shorter than the inputs
    around it. This query matches iOS only. */
 @supports (-webkit-touch-callout: none) {
